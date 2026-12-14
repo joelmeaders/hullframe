@@ -12,7 +12,7 @@ Read the live [Storybook guide](https://joelmeaders.github.io/hullframe/). Chang
 
 ## Install from GitHub Packages
 
-The package name is `@joelmeaders/hullframe`. Registry installation requires a published release under this name. Before the first Hullframe release, use the local package archive described below.
+The package name is `@joelmeaders/hullframe`. See the [changelog](CHANGELOG.md) for version history.
 
 GitHub Packages requires authentication even for public packages. Use your GitHub username and a classic personal access token with `read:packages` permission when npm asks you to sign in:
 
@@ -196,7 +196,7 @@ import '@joelmeaders/hullframe/components/button';
 import '@joelmeaders/hullframe/themes.css';
 ```
 
-The current version is `0.1.4`. To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-0.1.4.tgz` in the other repository. Importing the package root registers all 57 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
+To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 57 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
 
 The build also creates TypeScript declarations, a Custom Elements Manifest, a component catalog, and VS Code HTML metadata. Storybook reads the generated manifest. See [framework integration](docs/frameworks.md) for editor configuration and [release preparation](docs/releasing.md) for package verification and publication boundaries.
 

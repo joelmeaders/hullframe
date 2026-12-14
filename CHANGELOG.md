@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.2.0
+
+- feat(button): add hold-to-confirm actions
+- test: move the Storybook test server outside the Windows dynamic port range
+- docs: map agent tasks to the source, tests, and release guide
+- ci: require a changelog entry and a matching version for each update
+
+## 0.1.4
+
+- chore: rename the package to `@joelmeaders/hullframe` and move Storybook to the Hullframe URL
+
+## 0.1.3
+
+- fix: correct Linux accessibility checks for the previous package
+
+## 0.1.2
+
+- ci: update Actions and improve browser failure reports
+
+## 0.1.1
+
+- fix: keep enlarged alert icons visible
+
+## 0.1.0
+
+- ci: add Storybook deployment and package releases

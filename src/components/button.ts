@@ -1,4 +1,4 @@
-import { css, html } from 'lit';
+import { css, html, nothing } from 'lit';
 import { baseStyles, HullframeElement } from '../internal/base';
 
 /**
@@ -11,6 +11,8 @@ import { baseStyles, HullframeElement } from '../internal/base';
 export class TButton extends HullframeElement {
   static formAssociated = true;
   static properties = {
+    hold: { type: Boolean, reflect: true },
+    prompt: { state: true },
     variant: { reflect: true },
     disabled: { type: Boolean, reflect: true },
     loading: { type: Boolean, reflect: true },
@@ -20,6 +22,13 @@ export class TButton extends HullframeElement {
     value: {},
     fieldsetDisabled: { state: true },
   };
+  /** Require a one-second pointer hold or two separate keyboard activations. */
+  hold = false;
+  private prompt = 'Hold to confirm';
+  private pointer?: { id: number; start: number };
+  private timer?: ReturnType<typeof setTimeout>;
+  private released = false;
+  private listeners?: AbortController;
   variant = 'primary';
   disabled = false;
   loading = false;
@@ -39,6 +48,7 @@ export class TButton extends HullframeElement {
   }
   constructor() {
     super();
+    this.addEventListener('click', this.checkConfirmation, true);
     this.addEventListener('click', (event) => {
       if (this.isDisabled) {
         event.preventDefault();
@@ -65,6 +75,83 @@ export class TButton extends HullframeElement {
       }, 0);
     });
   }
+  private cancel = () => {
+    this.listeners?.abort();
+    clearTimeout(this.timer);
+    this.pointer = undefined;
+    this.released = false;
+    this.prompt = 'Hold to confirm';
+  };
+
+  private watchCancellation() {
+    this.listeners = new AbortController();
+    const { signal } = this.listeners;
+    const document = this.ownerDocument;
+    document.defaultView?.addEventListener('blur', this.cancel, { signal });
+    document.addEventListener('visibilitychange', this.cancel, { signal });
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape') this.cancel();
+      },
+      { signal },
+    );
+    document.addEventListener('pointerdown', this.cancel, { signal, capture: true });
+  }
+
+  private startHold(event: PointerEvent) {
+    if (!this.hold || this.isDisabled || !event.isPrimary || event.button !== 0) return;
+    this.cancel();
+    this.watchCancellation();
+    this.pointer = { id: event.pointerId, start: event.timeStamp };
+    this.prompt = 'Keep holding';
+    this.timer = setTimeout(() => {
+      this.prompt = 'Release to confirm';
+    }, 1000);
+  }
+
+  private trackHold(event: PointerEvent) {
+    if (event.pointerId !== this.pointer?.id) return;
+    // Touch can keep delivering events after the finger leaves the button.
+    const rect = (event.currentTarget as HTMLButtonElement).getBoundingClientRect();
+    if (
+      event.clientX < rect.left ||
+      event.clientX >= rect.right ||
+      event.clientY < rect.top ||
+      event.clientY >= rect.bottom
+    ) {
+      this.cancel();
+    } else if (event.type === 'pointerup') {
+      const elapsed = event.timeStamp - this.pointer.start;
+      this.cancel();
+      this.released = elapsed >= 1000;
+    }
+  }
+
+  private checkConfirmation = (event: MouseEvent) => {
+    if (!this.hold || this.isDisabled) return;
+    const keyboard = event.detail === 0 && !(event as PointerEvent).pointerType;
+    const confirmed = keyboard ? this.prompt === 'Press again' : this.released;
+    this.cancel();
+    if (confirmed) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (keyboard) {
+      this.focus();
+      this.watchCancellation();
+      this.prompt = 'Press again';
+    }
+  };
+
+  protected willUpdate() {
+    if (!this.hold || this.isDisabled) this.cancel();
+  }
+
+  disconnectedCallback() {
+    this.cancel();
+    super.disconnectedCallback();
+  }
+
   formDisabledCallback(disabled: boolean) {
     this.fieldsetDisabled = disabled;
     const button = this.renderRoot?.querySelector('button');
@@ -128,6 +215,30 @@ export class TButton extends HullframeElement {
         min-height: 50px;
         padding: 12px 24px;
       }
+      :host([hold]) button {
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+        transform: none;
+      }
+      .prompt {
+        display: grid;
+        font-weight: 400;
+        text-transform: none;
+      }
+      .prompt > * {
+        grid-area: 1 / 1;
+      }
+      button:focus-visible .idle {
+        visibility: hidden;
+      }
+      button:focus-visible .prompt:has(.idle)::after {
+        content: 'Press twice';
+        grid-area: 1 / 1;
+      }
+      .reserve {
+        visibility: hidden;
+      }
       .spinner {
         width: 12px;
         height: 12px;
@@ -152,16 +263,31 @@ export class TButton extends HullframeElement {
   }
   render() {
     return html`<button
-      part="button"
-      type="button"
-      ?disabled=${this.isDisabled}
-      aria-busy=${this.loading ? 'true' : 'false'}
-    >
-      ${this.loading ? html`<span class="spinner" aria-hidden="true"></span>` : ''}<slot
-        name="start"
-      ></slot
-      ><span class="label"><slot></slot></span><slot name="end"></slot>
-    </button>`;
+        part="button"
+        aria-describedby=${this.hold ? 'instructions' : nothing}
+        @pointerdown=${this.startHold}
+        @pointermove=${this.trackHold}
+        @pointerup=${this.trackHold}
+        @pointerleave=${() => {
+          if (this.pointer) this.cancel();
+        }}
+        @pointercancel=${this.cancel}
+        @blur=${this.cancel}
+        @keydown=${(event: KeyboardEvent) => {
+          if (this.hold && event.repeat && event.key === 'Enter') event.preventDefault();
+        }}
+        type="button"
+        ?disabled=${this.isDisabled}
+        aria-busy=${this.loading ? 'true' : 'false'}
+      >
+        ${this.loading ? html`<span class="spinner" aria-hidden="true"></span>` : ''}<slot
+          name="start"
+        ></slot
+        ><span class="label"
+          ><slot></slot
+          >${this.hold ? html`<span class="prompt" aria-hidden="true"><span class="reserve">Release to confirm</span><span class=${this.prompt === 'Hold to confirm' ? 'idle' : ''}>${this.prompt}</span></span>` : nothing}</span
+        ><slot name="end"></slot></button
+      >${this.hold ? html`<span id="instructions" hidden>Hold for one second and release, or activate twice with the keyboard. Escape cancels.</span><span class="visually-hidden" role="status">${this.prompt}</span>` : nothing}`;
   }
 }
 if (!customElements.get('t-button')) customElements.define('t-button', TButton);
