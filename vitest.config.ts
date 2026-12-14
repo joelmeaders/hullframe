@@ -10,6 +10,8 @@ export default defineConfig({
     name: 'storybook',
     browser: {
       enabled: true,
+      // Keep the browser server outside the Windows dynamic port range.
+      api: { port: 6331 },
       headless: true,
       provider: playwright(),
       instances: [{ browser: 'chromium' }],

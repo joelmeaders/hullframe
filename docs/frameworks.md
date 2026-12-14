@@ -8,12 +8,12 @@ npm login --scope=@joelmeaders --auth-type=legacy --registry=https://npm.pkg.git
 npm install @joelmeaders/hullframe
 ```
 
-Registry installation requires a published Hullframe release. Before the first publication, or for local development, install a tarball, an archive containing the package:
+For local development, install the archive. Replace VERSION with the version printed by npm.
 
 ```sh
 npm run build
 npm pack
-npm install /path/to/joelmeaders-hullframe-0.1.4.tgz
+npm install /path/to/joelmeaders-hullframe-VERSION.tgz
 ```
 
 When migrating from `@joelmeaders/terminalui`, replace the dependency and all import prefixes. The `t-*` elements and events, `T*` component and React wrapper names, and CSS names remain unchanged. See the [rename and migration notes](https://github.com/joelmeaders/hullframe#migrating-to-hullframe).

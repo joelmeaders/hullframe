@@ -7,7 +7,15 @@ The package name is `@joelmeaders/hullframe`. Version tags publish to GitHub Pac
 
 Hullframe replaces the Terminal Kit and Terminal UI product names. The package name changes from `@joelmeaders/terminalui` to `@joelmeaders/hullframe`, and the preferred standalone browser bundle changes from `dist/terminal.js` to `dist/hullframe.js`. The build also retains the previous standalone filename for compatibility. Public `t-*` APIs remain unchanged. See the [migration notes](https://github.com/joelmeaders/hullframe#migrating-to-hullframe) for the new framework helper names and their compatibility aliases.
 
-Changing the source does not publish the new package or redirect installations of the old package. Use a local package archive until a Hullframe release is published. For the first publication, follow the version-release steps below with a new version and tag; do not reuse an existing tag.
+## Record each update
+
+Treat one squash merge into main as one update. A source version does not publish a package. Only a version tag starts publication.
+
+1. Write a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) subject for the PR title and squash commit. Use `type(scope): summary`. The scope is optional. Mark breaking changes with `!` before the colon.
+2. Apply [Semantic Versioning](https://semver.org/). Use a major bump for breaking changes, even before 1.0. Use a minor bump for `feat`. Use a patch bump for `fix`, `perf`, `docs`, `test`, `ci`, `build`, `chore`, `refactor`, `style`, or `revert`. Lead with the largest bump.
+3. Run `npm version minor --no-git-tag-version` for a feature. Use `major` or `patch` for other changes. Commit both version files.
+4. Add a section such as `## 0.2.0` at the top of the [changelog](../CHANGELOG.md). Copy the title into the first bullet. Add one subject per extra bullet. Keep earlier sections intact.
+5. Update the branch if main advances. Check the version again. Squash with the PR title. CI checks the PR against its base and the merged commit against its parent. A failed check blocks deployment and publication.
 
 ## Local verification
 
@@ -27,8 +35,7 @@ The test preserves its temporary consumer path in the output for inspection.
 
 The runtime package depends only on Lit. Framework peers are optional and remain outside the core and standalone bundles.
 The standalone bundle includes Lit. Report the complete catalog size without a fixed ceiling. Preserve features and use measurements to find unnecessary code.
-The separate button and original three-control form scenarios use 8.5 KB and 10.5 KB gzip guards. The 2026-09-26 document-adoption and form fixes raised measured imports from 7,968 to 8,155 bytes and from 9,904 to 10,112 bytes. This is reviewed shared behavior; all component dependency closures remain independently checked from the installed package.
-The React button scenarios use a 9,500-byte gzip guard for both direct and named barrel imports. They include Lit and the React adapter, but exclude the shared React runtime. Review these guards when features change; preserve features and use measurements to identify unnecessary code or unrelated retained modules.
+The gzip limits are 9,300 bytes for the button, 9,900 bytes for the React button, and 10,500 bytes for the three form controls. The button limits include hold confirmation. React measurements exclude the React runtime.
 These budgets exclude theme CSS and fonts. Run `npm run size` for current measurements.
 
 ## CI
@@ -40,7 +47,7 @@ On `main`, all browser jobs and the Windows job must pass before the built Story
 
 ## Publish a version
 
-1. Update the version in `package.json` and `package-lock.json`.
+1. Follow the update steps above.
 2. Run `npm run check` and inspect `npm pack --dry-run`.
 3. Commit the version change and merge it into `main`.
 4. Create and push a new tag named `v<version>` that matches the package version.

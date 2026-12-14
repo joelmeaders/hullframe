@@ -208,6 +208,8 @@ export const guides: Record<string, ComponentGuide> = {
       'Use type="submit" or type="reset" inside a form. The default type is button.',
       'Variants are primary, secondary, ghost, and danger. Sizes are small, medium, and large.',
       'Set loading while an action is pending. Loading also blocks repeat activation.',
+      'Add hold to any variant, for example <t-button hold variant="danger">Discard draft</t-button>. Hold for one second, then release. Move away or release early to cancel.',
+      'With a keyboard or screen reader, activate twice. Escape or moving focus cancels. Handle the bubbling click. Capture listeners can see attempts before confirmation. Other ways to submit a form are independent of this button.',
     ],
     accessibility: [
       'Use a specific action label in the default slot. Native keyboard and disabled behavior are preserved.',

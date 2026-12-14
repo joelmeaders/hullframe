@@ -12,6 +12,7 @@ const meta = {
     label: 'Initialize',
     variant: 'primary',
     size: 'medium',
+    hold: false,
     disabled: false,
     loading: false,
     onClick: fn(),
@@ -33,6 +34,7 @@ const meta = {
     html`<t-button
       variant=${a.variant}
       size=${a.size}
+      ?hold=${a.hold}
       ?disabled=${a.disabled}
       ?loading=${a.loading}
       @click=${a.onClick}
@@ -94,5 +96,22 @@ export const FormActions: Story = {
       canvasElement.querySelector('t-button')!.shadowRoot!.querySelector('button')!,
     );
     await expect(canvasElement.querySelector('output')).toHaveTextContent('"action":"save"');
+  },
+};
+export const HoldToConfirm: Story = {
+  args: { hold: true, variant: 'danger', label: 'Discard draft' },
+  render: (args) => {
+    let count = 0;
+    return html`<div
+      @click=${(event: MouseEvent) => {
+        const container = event.currentTarget as HTMLElement;
+        if (event.composedPath().includes(container.querySelector('t-button')!)) {
+          container.querySelector('output')!.value = String(++count);
+        }
+      }}
+    >
+      ${meta.render(args)}
+      <p>Confirmed actions <output aria-label="Confirmed actions">0</output></p>
+    </div>`;
   },
 };

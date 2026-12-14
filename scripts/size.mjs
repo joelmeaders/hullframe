@@ -23,11 +23,11 @@ const scenarios = {
 const importBudgets = {
   // Document adoption restores library CSS and native form behavior. The reviewed
   // 2026-09-26 imports are 8,155 B and 10,112 B; package tests enforce dependency closure.
-  'One button': 8500,
+  'One button': 9300,
   'Form controls': 10500,
   'One Ionicons icon': 12000,
-  'React button (component import)': 9500,
-  'React button (barrel import)': 9500,
+  'React button (component import)': 9900,
+  'React button (barrel import)': 9900,
 };
 console.log('Production JS including Lit. CSS themes and fonts excluded.');
 console.log('React scenarios include the adapter and exclude the shared React framework runtime.');
