@@ -143,6 +143,8 @@ for (const theme of ['amber', 'phosphor', 'ice', 'lunar', 'signal', 'paper']) {
       contentType: 'application/json',
     });
     await page.setViewportSize({ width: 390, height: 844 });
+    // WebKit can report the previous scroll width until the first frame after a resize.
+    await page.evaluate(() => new Promise(requestAnimationFrame));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );

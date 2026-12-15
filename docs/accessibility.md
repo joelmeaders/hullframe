@@ -432,6 +432,12 @@ Use a physical touch device to operate compact controls, menus, tabs, pagination
 
 ## Manual evidence register
 
+### Entrance contrast and resizing on 2026-12-15
+
+The Menu gave focus to an action while the panel was still fading in. Chromium on Windows measured 1.34:1 contrast when the test paused the animation one tenth of the way through. Popovers now animate the border. Dialogs and toasts move without fading their text. Check speech and focus timing with NVDA and VoiceOver on real devices.
+
+In 22 WebKit trials, the demo fit a 390-pixel viewport by the first animation frame after resizing. The layout check now measures at that frame.
+
 ### Instrumentation review on 2026-12-15
 
 On Windows, Playwright checked all 81 components at 320 CSS pixels, with larger text and with adjusted text spacing in Chromium, Firefox and WebKit. Chromium also checked actual 400% browser zoom. The instrument checks cover keyboard sampling, radar selection and focus recovery, and filtering while the event list is paused.

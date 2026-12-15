@@ -58,23 +58,18 @@ export const baseStyles = css`
       var(--_t-motion-duration, var(--t-motion-normal, 180ms)) var(--t-motion-ease, ease);
   }
   [popover]:popover-open {
-    animation-name: var(--_t-motion-name, t-fade);
+    animation-name: var(--_t-motion-name, t-popover);
   }
-  @keyframes t-fade {
+  @keyframes t-popover {
     from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
+      border-color: var(--t-accent);
     }
   }
   @keyframes t-enter {
     from {
-      opacity: 0;
       transform: translateY(4px);
     }
     to {
-      opacity: 1;
       transform: translateY(0);
     }
   }
