@@ -12,7 +12,7 @@ export default {
         slot="navigation"
         .items=${[{ label: 'Inbox', icon: 'folder', value: 'inbox' }]}
       ></t-sidebar>
-      <p>Choose a recording</p>
+      <p style="margin: 14px">Choose a recording</p>
       <t-status-bar slot="footer" message="Ready"></t-status-bar
     ></t-app-shell>`,
 } satisfies Meta;

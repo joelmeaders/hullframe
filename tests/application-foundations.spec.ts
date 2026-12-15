@@ -116,11 +116,55 @@ test('context menu supports secondary click, nested commands, focus return and d
   await expect(trigger).toBeFocused();
 });
 
+test('vertical actions share clickable edges after labels change and the group narrows', async ({
+  page,
+}) => {
+  const group = page.locator('t-button-group');
+  await group.evaluate((el) => {
+    el.setAttribute('vertical', '');
+    el.insertAdjacentHTML('beforeend', '<t-button disabled>Pause recording</t-button>');
+  });
+  const actions = group.getByRole('button');
+  await expect(actions).toHaveCount(4);
+  for (const width of [720, 320]) {
+    await page.setViewportSize({ width, height: 700 });
+    if (width === 320)
+      await group
+        .locator('t-button')
+        .last()
+        .evaluate((el) => (el.textContent = 'Pause this recording until tomorrow'));
+    const [primary, menu, print, pause] = await actions.evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const { left, right, top, bottom } = button.getBoundingClientRect();
+        return { left, right, top, bottom };
+      }),
+    );
+    expect(print.top).toBeGreaterThanOrEqual(primary.bottom);
+    expect(pause.top).toBeGreaterThanOrEqual(print.bottom);
+    for (const action of [print, pause]) {
+      expect(action.left).toBeCloseTo(primary.left, 0);
+      expect(action.right).toBeCloseTo(menu.right, 0);
+      expect(action.right).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
 test('application shell stacks at narrow widths and keeps all controls reachable', async ({
   page,
 }, info) => {
   const nav = page.getByRole('navigation', { name: 'Navigation' });
   const workspace = page.getByRole('region', { name: 'Files' });
+  const shell = page.locator('t-app-shell');
+  const title = await shell.getByText('Library', { exact: true }).evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const text = range.getBoundingClientRect();
+    const frame = el.closest('t-app-shell')!.getBoundingClientRect();
+    return { inset: text.left - frame.left, top: text.top - frame.top, bottom: text.bottom };
+  });
+  expect(title.inset).toBeGreaterThan(1);
+  expect(title.top).toBeGreaterThan(1);
+  expect(title.bottom).toBeLessThan((await nav.boundingBox())!.y);
   expect((await workspace.boundingBox())!.x).toBeGreaterThan((await nav.boundingBox())!.x);
   await page.setViewportSize({ width: 320, height: 800 });
   expect((await workspace.boundingBox())!.y).toBeGreaterThan((await nav.boundingBox())!.y);

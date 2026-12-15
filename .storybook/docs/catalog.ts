@@ -67,7 +67,7 @@ export const guides: Record<string, ComponentGuide> = {
       children: [
         { tag: 'strong', attrs: { slot: 'header' }, children: ['Signal archive'] },
         { tag: 'span', attrs: { slot: 'navigation' }, children: ['Library'] },
-        'Recording 04',
+        { tag: 'p', attrs: { style: 'margin:14px' }, children: ['Recording 04'] },
         { tag: 't-status-bar', attrs: { slot: 'footer' }, props: { message: 'Ready' } },
       ],
     },
@@ -106,7 +106,7 @@ export const guides: Record<string, ComponentGuide> = {
   't-button-group': {
     purpose: 'Keep related actions together.',
     usage: [
-      'Slot buttons in reading order. Set vertical to stack them. Each action keeps its own click handler.',
+      'Slot buttons in reading order. Set vertical to stack buttons with equal widths. Each action keeps its own click handler.',
     ],
     accessibility: ['Name the group and each button. Tab moves through enabled actions.'],
     example: {
