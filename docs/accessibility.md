@@ -540,3 +540,7 @@ Hold buttons still need manual checks with NVDA on Windows, VoiceOver on macOS, 
 
 Continue authorized fixes and automated checks when a manual testing environment is unavailable. Record that gap explicitly.
 For framework examples, verify that labels, focus, values, and events survive the integration.
+
+Manual application checks remain pending on Windows with NVDA and Firefox, macOS with VoiceOver and Safari, and physical touch devices. Check sidebar names in compact mode, menu focus return, breadcrumb expansion, long presses, and status announcements.
+
+In the Signal Archive example, axe flagged the menu arrows and the labels over the waveform grid for color contrast review in all six palettes. A separate Chromium check compared the computed text colors with both grid colors and the trigger surface. The lowest ratio was 11.74:1. Keep the axe findings for visual review.

@@ -5,6 +5,7 @@ export function observeFloating(
   anchor: HTMLElement,
   panel: HTMLElement,
   preferred: Placement = 'bottom',
+  point?: { x: number; y: number },
 ) {
   const view = anchor.ownerDocument.defaultView ?? window;
   const update = () => {
@@ -17,7 +18,7 @@ export function observeFloating(
       gap = 8;
     panel.style.maxWidth = `${Math.max(0, width - margin * 2)}px`;
     panel.style.maxHeight = `${Math.max(0, height - margin * 2)}px`;
-    const target = anchor.getBoundingClientRect();
+    const target = point ? new DOMRect(point.x, point.y, 0, 0) : anchor.getBoundingClientRect();
     let box = panel.getBoundingClientRect();
     const room = {
       top: target.top - y,

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- feat(app): add application layouts, navigation, and action menus
+- feat(breadcrumb): let users expand intermediate locations
+- docs: show the application components together in Storybook
+- test: remove duplicate checks and verify user outcomes across the catalog
+
 ## 0.2.0
 
 - feat(button): add hold-to-confirm actions

@@ -56,6 +56,107 @@ const field = (
   ...extra,
 });
 export const guides: Record<string, ComponentGuide> = {
+  't-app-shell': {
+    purpose: 'Arrange navigation and content in a responsive application frame.',
+    usage: [
+      'Place your header, navigation and footer in named slots. Below 40 rem of container width the navigation moves above the workspace.',
+    ],
+    accessibility: ['Give each workspace a distinct label. Keep controls in reading order.'],
+    example: {
+      props: { label: 'Recordings' },
+      children: [
+        { tag: 'strong', attrs: { slot: 'header' }, children: ['Signal archive'] },
+        { tag: 'span', attrs: { slot: 'navigation' }, children: ['Library'] },
+        'Recording 04',
+        { tag: 't-status-bar', attrs: { slot: 'footer' }, props: { message: 'Ready' } },
+      ],
+    },
+  },
+  't-sidebar': {
+    purpose: 'Switch application views from a sidebar.',
+    usage: [
+      'Give each item a unique value, label and icon. Use section for groups and badge for a count. Set collapsed for icons only. Read t-toggle detail.collapsed to save this preference.',
+    ],
+    accessibility: [
+      'Tab to a destination and press Enter or Space. Names and counts remain available in the compact view.',
+    ],
+    example: {
+      props: {
+        label: 'Library',
+        value: 'inbox',
+        items: [
+          { value: 'inbox', label: 'Inbox', icon: 'folder', badge: '4' },
+          { value: 'saved', label: 'Saved', icon: 'file', section: 'Personal' },
+        ],
+      },
+    },
+    event: selectEvent,
+  },
+  't-status-bar': {
+    purpose: 'Show connection state, progress and secondary details.',
+    usage: [
+      'Update message when a task finishes. Put metrics in the default slot and shortcuts or details in the end slot.',
+    ],
+    accessibility: ['Only the message is a live region. Keep frequent updates outside it.'],
+    example: {
+      props: { message: 'Connected' },
+      children: ['4 channels', { tag: 'span', attrs: { slot: 'end' }, children: ['48 kHz'] }],
+    },
+  },
+  't-button-group': {
+    purpose: 'Keep related actions together.',
+    usage: [
+      'Slot buttons in reading order. Set vertical to stack them. Each action keeps its own click handler.',
+    ],
+    accessibility: ['Name the group and each button. Tab moves through enabled actions.'],
+    example: {
+      props: { label: 'Playback' },
+      children: [
+        { tag: 't-button', children: ['Play'] },
+        { tag: 't-button', children: ['Pause'] },
+      ],
+    },
+  },
+  't-split-button': {
+    purpose: 'Offer one main action and a menu of alternatives.',
+    usage: [
+      'Listen for t-action on primary activation and t-select on menu selection. Set loading or disabled to block both controls.',
+    ],
+    accessibility: [
+      'Give menuLabel a specific name. Arrow Down opens the alternatives. Escape returns focus.',
+    ],
+    example: {
+      props: {
+        label: 'Export',
+        menuLabel: 'Export formats',
+        options: [
+          { value: 'csv', label: 'Export CSV' },
+          { value: 'json', label: 'Export JSON' },
+        ],
+      },
+    },
+    event: selectEvent,
+  },
+  't-context-menu': {
+    purpose: 'Offer commands for one object.',
+    usage: [
+      'Place non-interactive content in the default slot. Right-click it or hold it for 600 ms. Supply children for nested actions and unique values for siblings. Only leaf actions emit t-select.',
+    ],
+    accessibility: [
+      'Use the visible button or Shift+F10. Right Arrow enters a group. Left Arrow returns. Escape closes the menu.',
+    ],
+    example: {
+      props: {
+        label: 'Recording actions',
+        options: [
+          { value: 'move', label: 'Move', children: [{ value: 'archive', label: 'Archive' }] },
+          { value: 'delete', label: 'Delete', disabled: true },
+        ],
+      },
+      children: ['Channel 04'],
+    },
+    event: selectEvent,
+  },
   't-dock': {
     purpose: 'Arrange application controls in one adjustable row or column.',
     usage: [
@@ -177,6 +278,7 @@ export const guides: Record<string, ComponentGuide> = {
   't-breadcrumb': {
     purpose: 'Show the current location within a hierarchy.',
     usage: [
+      'Set collapsible to hide intermediate locations until the user expands the path. The current page remains visible.',
       'Supply items with label and optional href/current. The final item is current by default.',
       'Use real application URLs for preceding locations. Replace the items array when navigation changes.',
       'Long labels and filenames wrap without truncation. Native links retain their complete names and URLs.',

@@ -62,34 +62,6 @@ test('form values, validation, reset, disabled fieldset, and reactive properties
   );
 });
 
-test('tabs skip disabled items, wrap, and maintain one tab stop', async ({ page }) => {
-  await fixture(
-    page,
-    '<t-tabs label="Sections"><p slot="one">First panel</p><p slot="two">Second panel</p><p slot="three">Third panel</p></t-tabs>',
-  );
-  await page.locator('t-tabs').evaluate(
-    (el: any) =>
-      (el.tabs = [
-        { id: 'one', label: 'One' },
-        { id: 'two', label: 'Two', disabled: true },
-        { id: 'three', label: 'Three' },
-      ]),
-  );
-  await page.getByRole('tab', { name: 'One', exact: true }).focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab', { name: 'Three', exact: true })).toBeFocused();
-  await expect(page.getByRole('tabpanel', { name: 'Three', exact: true })).toBeVisible();
-  await expect(page.getByText('Third panel', { exact: true })).toBeVisible();
-  await expect(page.getByText('First panel', { exact: true })).not.toBeVisible();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab', { name: 'One', exact: true })).toBeFocused();
-  await page.keyboard.press('End');
-  await expect(page.getByRole('tab', { name: 'Three', exact: true })).toBeFocused();
-  await page.keyboard.press('Home');
-  await expect(page.getByRole('tab', { name: 'One', exact: true })).toBeFocused();
-  await expect(page.locator('t-tabs [role=tab][tabindex="0"]')).toHaveCount(1);
-});
-
 test('dialog moves focus to its actions, closes on Escape, and restores focus', async ({
   page,
 }) => {

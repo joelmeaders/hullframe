@@ -38,6 +38,33 @@ type HandlerEvent<Props, Name extends keyof Props> =
   NonNullable<Props[Name]> extends (event: infer E) => void ? E : never;
 
 export type CustomEventContracts = [
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TSidebar>, 'onTSelect'>,
+      CustomEvent<{ value: string }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TSidebar>, 'onTToggle'>,
+      CustomEvent<{ collapsed: boolean }>
+    >
+  >,
+  Assert<
+    Equal<HandlerEvent<ComponentProps<typeof Barrel.TSplitButton>, 'onTAction'>, CustomEvent<null>>
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TSplitButton>, 'onTSelect'>,
+      CustomEvent<{ value: string; option: MenuOption }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TContextMenu>, 'onTSelect'>,
+      CustomEvent<{ value: string; option: MenuOption }>
+    >
+  >,
   Assert<Equal<HandlerEvent<ComponentProps<typeof TDock>, 'onTInput'>, CustomEvent<DockChange>>>,
   Assert<Equal<HandlerEvent<ComponentProps<typeof TDock>, 'onTChange'>, CustomEvent<DockChange>>>,
   Assert<Equal<HandlerEvent<ComponentProps<typeof TDock>, 'onTEdit'>, CustomEvent<DockEditChange>>>,

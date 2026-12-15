@@ -1,6 +1,6 @@
 # Hullframe
 
-Hullframe is a library of 57 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
+Hullframe is a library of 63 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
 
 Storybook is the component guide. It shows how to use each component, lets you try its controls, and includes browser interaction tests. The package also includes typed framework adapters, editor metadata, and optional icon providers. You can install it from a local tarball.
 
@@ -158,6 +158,12 @@ Import the optional [image effects stylesheet](docs/image-effects.md) for scanli
 | `t-description-list`  | Semantic term/value pairs        | `items`, `label`                                                                            |
 | `t-link`              | Native navigation link           | `href`, `target`, `rel`, `download`, default slot                                           |
 | `t-toolbar`           | Arrow-key action group           | `label`, `orientation`, slotted buttons and links                                           |
+| `t-app-shell`         | Responsive workspace             | Header, navigation, content, footer                                                         |
+| `t-sidebar`           | Section navigation               | Collapsible icon rail, counts, current destination                                          |
+| `t-status-bar`        | Application feedback             | Live message, metrics, shortcuts                                                            |
+| `t-button-group`      | Related actions                  | Horizontal or vertical layout                                                               |
+| `t-split-button`      | Primary and alternative commands | t-action, t-select, loading                                                                 |
+| `t-context-menu`      | Object actions                   | Right click, touch hold, keyboard, nested actions                                           |
 | `t-dock`              | Single-row or column workspace   | `orientation`, `align`, `order`, edit handles, edge snapping, width and height              |
 | `t-split-pane`        | Resizable two-pane layout        | `size`, `min`, `max`, `step`, `orientation`, `stackAt`, named slots                         |
 | `t-copy-button`       | Clipboard action and status      | `value`, `label`, `disabled`, `t-copy`, `t-copy-error`                                      |
@@ -196,7 +202,7 @@ import '@joelmeaders/hullframe/components/button';
 import '@joelmeaders/hullframe/themes.css';
 ```
 
-To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 57 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
+To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 63 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
 
 The build also creates TypeScript declarations, a Custom Elements Manifest, a component catalog, and VS Code HTML metadata. Storybook reads the generated manifest. See [framework integration](docs/frameworks.md) for editor configuration and [release preparation](docs/releasing.md) for package verification and publication boundaries.
 
@@ -366,7 +372,7 @@ See [icon provider setup and licensing](docs/icons.md) for the other formats, se
 
 Controls use short state transitions. Overlays use finite entrance effects, while loading indicators can repeat during work. Device reduced-motion preferences disable these effects. Set `data-motion="off"` on a page or subtree to disable them explicitly, or `auto` to follow the device. Focus, closing, and form actions remain immediate. See [motion settings and tokens](docs/motion.md).
 
-The local size check measures about 8.2 KB gzip for one button and 10.1 KB for the original three form controls. Registration of all 57 components measures about 63 KB. A native dock import measures about 16.5 KB; its React wrapper measures about 17.1 KB with React itself excluded. One selected Ionicons example, its registry, and `t-icon` measure about 10.8 KB. These figures include Lit and exclude theme CSS and fonts. Six-theme CSS measures about 2.2 KB gzip.
+Run `npm run size` to measure current gzip and Brotli sizes for individual imports and the full catalog. The measurements include Lit. Theme CSS and fonts are separate.
 
 A selective React button wrapper measures about 8.7 KB, excluding the shared React runtime. Import individual component subpaths to avoid registering the full catalog. Importing and using more exported APIs adds their code.
 
@@ -376,7 +382,7 @@ Import guards are 8,500 bytes for one native button and 10,500 for the original 
 
 ## Storybook and verification
 
-Storybook includes stories for all 57 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
+Storybook includes stories for all 63 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
 
 ```sh
 npm run build

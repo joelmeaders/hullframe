@@ -7,6 +7,7 @@ import { extensions } from './extensions';
 import { dockDemo } from './dock';
 import type { TDialog } from '../src/index';
 
+const componentCount = Object.keys(import.meta.glob('../src/components/*.ts')).length;
 const themes = [
   { id: 'amber', name: 'Amber', color: '#f5ba5b', code: '01' },
   { id: 'phosphor', name: 'Phosphor', color: '#a6ed91', code: '02' },
@@ -142,7 +143,7 @@ function draw() {
                 websites and applications.
               </p>
               <div class="hero-meta">
-                <span>57 COMPONENTS</span><b>+</b><span>06 THEMES</span><b>+</b
+                <span>${componentCount} COMPONENTS</span><b>+</b><span>06 THEMES</span><b>+</b
                 ><span>ONE SHARED SYSTEM</span>
               </div>
             </div>

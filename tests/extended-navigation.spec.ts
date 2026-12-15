@@ -388,7 +388,9 @@ test('split pane keeps its separator name with the primary pane and honors expli
   await fixture(page, '<t-split-pane primary-label="Files"></t-split-pane>');
   const split = page.locator('t-split-pane');
   const separator = page.getByRole('separator', { name: 'Files' });
-  await expect(separator).toHaveAttribute('aria-controls', 'primary');
+  const pane = split.locator('[part=primary]');
+  await expect(pane).toHaveAttribute('id', /\S+/);
+  await expect(separator).toHaveAttribute('aria-controls', (await pane.getAttribute('id'))!);
   await split.evaluate((element: import('../src/components/split-pane').TSplitPane) => {
     element.primaryLabel = 'Projects';
   });

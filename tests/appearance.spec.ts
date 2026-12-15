@@ -20,8 +20,9 @@ async function fixture(page: Page) {
         </section>
         <section id="clear" class="t-screen"><p>Clear screen</p></section>
       </section>`;
+    let activations = 0;
     el.querySelector('#screen-action')!.addEventListener('click', () => {
-      el.querySelector('#screen-action')!.textContent = 'Action received';
+      el.querySelector('#screen-action')!.textContent = 'Action ' + ++activations;
     });
   });
 }
@@ -102,10 +103,10 @@ test('scanlines use independent opaque screens and allow pointer and keyboard in
   await expect(page.locator('#nested')).toHaveCSS('background-color', 'rgb(18, 20, 17)');
   expect((await overlay('#clear')).display).toBe('none');
   await page.getByRole('button', { name: 'Screen action', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Action received', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Action received', exact: true }).focus();
+  await expect(page.getByRole('button', { name: 'Action 1', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Action 1', exact: true }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'Action received', exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Action 2', exact: true })).toBeFocused();
   await page.locator('#screen').evaluate((el) => {
     el.dataset.scanlines = 'off';
   });

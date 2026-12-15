@@ -225,6 +225,9 @@ assert(
 );
 // Keep allowed dependencies explicit so an accidental import cannot redefine the expectation.
 const componentDependencies = {
+  sidebar: ['icon'],
+  'context-menu': ['menu'],
+  'split-button': ['button', 'menu'],
   'copy-button': ['icon'],
   'date-picker': ['calendar', 'dialog'],
   'date-range-picker': ['calendar', 'dialog'],

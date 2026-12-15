@@ -30,6 +30,17 @@ Read the [component review rules](docs/accessibility.md#component-review-rules) 
 - Follow [release preparation](docs/releasing.md#record-each-update) for every PR. Update the changelog and both version files. Use a Conventional Commit subject for the squash merge.
 - Run `npm run check` before handoff. Report failures and checks you could not run. Do not publish or push a tag unless asked.
 
+## What makes a test useful
+
+- Name the failure the test must catch. Start with a user action or public API call. Check the visible result, focus, accessible name, submitted data, event payload, or installed import.
+- Use the smallest test that can catch that failure. Extend an existing test when the setup and behavior match. Keep separate browser, palette, build, and framework cases when each covers a distinct risk.
+- Prefer roles, labels, and public parts. Check that ARIA references reach the right element. Avoid fixed generated IDs, private class names, and internal call counts.
+- Test Hullframe's behavior at framework boundaries. Wait for the result. Do not assert Lit update counts, framework warnings, or the return value of a render promise.
+- Check that the expected controls exist before looping over them. Make sure the test fails if the behavior breaks. For a bug fix, reproduce the failure before applying the fix when possible.
+- Remove duplicate checks after you locate the remaining coverage. Keep each distinct accessibility and compatibility guarantee.
+
+See [Playwright best practices](https://playwright.dev/docs/best-practices) and [Google's guidance on behavior tests](https://testing.googleblog.com/2013/08/testing-on-toilet-test-behavior-not.html).
+
 ## Documentation is part of each component
 
 - Use Storybook as the component documentation entry point. Do not add a second documentation system without a demonstrated need.

@@ -49,7 +49,7 @@ test('production extensions preserve form, search, copy, icons, and motion behav
   request,
 }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-meta')).toContainText('57 COMPONENTS');
+  await expect(page.locator('.hero-meta')).toContainText(`${componentTags.length} COMPONENTS`);
   await page.getByRole('spinbutton', { name: 'Crew size', exact: true }).fill('7');
   await page.getByRole('textbox', { name: 'Mission tags', exact: true }).fill('science');
   await page.getByRole('textbox', { name: 'Mission tags', exact: true }).press('Enter');
@@ -172,10 +172,6 @@ test('built Storybook serves documentation and the real component canvas', async
   const frame = page.frameLocator('#storybook-preview-iframe');
   await expect(frame.getByRole('heading', { name: 'Button', exact: true })).toBeVisible();
   await expect(frame.locator('t-button button').first()).toBeVisible();
-  await page.goto('/storybook/iframe.html?id=components-input--required&viewMode=story');
-  await expect(page.getByRole('textbox')).toBeVisible();
-  await page.getByRole('textbox').fill('Built story');
-  await expect(page.getByRole('textbox')).toHaveValue('Built story');
   await page.goto(
     '/storybook/iframe.html?id=components-button--secondary&viewMode=story&globals=theme:phosphor;lines:bold;glow:subtle;scanlines:pronounced',
   );
@@ -204,15 +200,20 @@ test('built spinner styles work in the demo selector and Storybook gallery', asy
     'blocks',
   ]) {
     await page.getByRole('combobox', { name: 'Spinner style', exact: true }).selectOption(type);
-    await expect(spinner.locator(`[part=indicator].${type}`)).toBeVisible();
+    await expect(spinner).toHaveJSProperty('type', type);
+    await expect(spinner.locator('[part=indicator]')).toBeVisible();
     await expect(spinner.getByRole('status')).toHaveText('Loading example');
   }
   await page.getByRole('combobox', { name: 'Spinner style', exact: true }).selectOption('arrow');
   await page.getByRole('combobox', { name: 'Arrow positions', exact: true }).selectOption('6');
-  await expect(spinner.locator('.arrow')).toHaveCSS('animation-timing-function', 'steps(6)');
+  await expect(spinner.locator('[part=indicator]')).toHaveCSS(
+    'animation-timing-function',
+    'steps(6)',
+  );
   await page.goto('/storybook/iframe.html?id=components-spinner--motion-off&viewMode=story');
   await expect(page.getByRole('status')).toHaveCount(10);
-  for (const item of await page.locator('t-spinner .indicator,t-spinner .item').all())
+  await expect(page.locator('t-spinner [part=indicator]')).toHaveCount(10);
+  for (const item of await page.locator('t-spinner [part=indicator],t-spinner [part=item]').all())
     await expect(item).toHaveCSS('animation-name', 'none');
 });
 

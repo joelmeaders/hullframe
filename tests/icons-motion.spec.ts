@@ -51,7 +51,12 @@ test('real data from seven free icon providers renders with names and provider g
     const icon = page.locator(`t-icon[name="${name}"]`);
     await expect(icon.getByRole('img', { name: provider, exact: true })).toBeVisible();
     await expect(icon.locator('svg')).toHaveAttribute('data-provider', '');
-    expect(await icon.locator('svg path,svg rect,svg circle').count()).toBeGreaterThan(0);
+    const bounds = await icon.locator('svg').evaluate((el: SVGSVGElement) => {
+      const box = el.getBBox();
+      return { width: box.width, height: box.height };
+    });
+    expect(bounds.width, provider).toBeGreaterThan(0);
+    expect(bounds.height, provider).toBeGreaterThan(0);
   }
   await expect(page.locator('t-icon[name="fa:rocket"] svg')).toHaveAttribute(
     'viewBox',

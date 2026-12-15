@@ -116,7 +116,9 @@ export const LongLabels: Story = {
     await userEvent.click(input);
     await userEvent.keyboard('{ArrowDown}{End}');
     await expect(host.shadowRoot!.activeElement).toBe(input);
-    await expect(input).toHaveAttribute('aria-activedescendant', 'option-3');
+    const active = host.shadowRoot!.getElementById(input.getAttribute('aria-activedescendant')!);
+    await expect(active).toHaveRole('option');
+    await expect(active).toHaveTextContent(reports.at(-1)!);
     const list = host.shadowRoot!.querySelector<HTMLElement>('[role=listbox]')!;
     await expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth + 1);
     await expect(host.value).toBe('');

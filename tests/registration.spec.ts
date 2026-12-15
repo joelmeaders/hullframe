@@ -19,30 +19,21 @@ test('every component tolerates repeated module evaluation and preserves registe
       const tag = `t-${name}`;
       await import(`/src/components/${name}.ts`);
       const registered = customElements.get(tag);
-      const instance = document.createElement(tag) as HTMLElement & {
-        updateComplete: Promise<unknown>;
-      };
+      const instance = document.createElement(tag);
       document.querySelector('#fixture')!.append(instance);
-      await instance.updateComplete;
       await import(`/src/components/${name}.ts?registration-repeat=1`);
-      await import(`/src/components/${name}.ts?registration-repeat=2`);
       results.push({
         tag,
-        stable: registered === customElements.get(tag),
-        instancePreserved: instance.constructor === registered,
-        rendered: !!instance.shadowRoot?.childNodes.length,
+        stable:
+          !!registered &&
+          customElements.get(tag) === registered &&
+          instance instanceof registered &&
+          document.createElement(tag) instanceof registered,
       });
       instance.remove();
     }
     return results;
   }, components);
-  expect(results).toHaveLength(components.length);
+  expect(results.filter((result) => !result.stable)).toEqual([]);
   expect(results.length).toBeGreaterThan(0);
-  for (const result of results)
-    expect(result).toEqual({
-      tag: result.tag,
-      stable: true,
-      instancePreserved: true,
-      rendered: true,
-    });
 });

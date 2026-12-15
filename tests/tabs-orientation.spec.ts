@@ -38,10 +38,17 @@ test('horizontal tabs follow reading direction and skip disabled choices', async
   await page.keyboard.press('ArrowRight');
   await expect(tabs.getByRole('tab', { name: 'Settings' })).toBeFocused();
   await expect(tabs).toHaveAttribute('data-selection', 'settings');
+  await expect(page.getByRole('tabpanel', { name: 'Settings' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save settings' })).toBeVisible();
+  await expect(page.getByText('Overview content.')).not.toBeVisible();
   await page.keyboard.press('End');
   await expect(tabs.getByRole('tab', { name: 'History' })).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await expect(tabs.getByRole('tab', { name: 'Overview' })).toBeFocused();
+  await page.keyboard.press('End');
+  await page.keyboard.press('Home');
+  await expect(tabs.getByRole('tab', { name: 'Overview' })).toBeFocused();
+  await expect(tabs.locator('[role=tab][tabindex="0"]')).toHaveCount(1);
   await tabs.evaluate((element) => element.setAttribute('dir', 'rtl'));
   await page.keyboard.press('ArrowRight');
   await expect(tabs.getByRole('tab', { name: 'History' })).toBeFocused();

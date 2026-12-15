@@ -977,6 +977,26 @@ try {
         );
         assert.equal(await host.evaluate((element) => element.value), 'survey');
       }
+      if (['t-sidebar', 't-context-menu', 't-split-button'].includes(tag)) {
+        const host = page.locator(tag);
+        const sidebar = tag === 't-sidebar';
+        const context = tag === 't-context-menu';
+        const trigger = host.getByRole('button', {
+          name: sidebar ? 'Saved' : (expected.menuLabel ?? expected.label),
+          exact: true,
+        });
+        const logged = page.waitForEvent('console', {
+          predicate: (message) =>
+            message.text() === (sidebar ? 'saved' : context ? 'archive' : 'csv'),
+          timeout: 5000,
+        });
+        await trigger.press('Enter');
+        if (context) await page.keyboard.press('ArrowRight');
+        if (!sidebar) await page.keyboard.press('Enter');
+        await logged;
+        assert(await trigger.evaluate((el) => el === el.getRootNode().activeElement));
+        if (sidebar) assert.equal(await host.evaluate((el) => el.value), 'saved');
+      }
       if (tag === 't-menu') {
         const host = page.locator(tag);
         const viewport = page.viewportSize();
