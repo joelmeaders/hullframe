@@ -55,6 +55,16 @@ async function catalog(page: Page) {
         <t-dock label="Record tools"><button type="button" data-dock-id="dock-refresh" data-dock-label="Refresh" style="color:var(--t-text);background:var(--t-surface);border:1px solid var(--t-control-border);font:inherit;min-height:32px;padding:4px 8px">Refresh records</button><hr data-dock-id="dock-separator" data-dock-label="Tools separator"><t-input data-dock-id="dock-query" data-dock-label="Search" label="Dock search" value="missions"></t-input></t-dock>
         <t-split-pane label="Archive divider" primary-label="Record list" secondary-label="Record details"><p slot="primary">Atmospheric survey</p><p slot="secondary">Survey details and metadata.</p></t-split-pane>
       </section>
+      <t-app-shell label="Record workspace">
+        <strong slot="header">Survey workspace</strong>
+        <t-sidebar slot="navigation" label="Sections" value="archive"></t-sidebar>
+        <t-button-group label="Recording commands">
+          <t-split-button label="Save recording" menu-label="Other formats"></t-split-button>
+          <t-button>Cancel</t-button>
+        </t-button-group>
+        <t-context-menu label="File commands">Survey recording</t-context-menu>
+        <t-status-bar slot="footer" message="Ready"><span slot="end">4 channels</span></t-status-bar>
+      </t-app-shell>
       <section><h2>Overlays</h2><t-tooltip label="More help" message="Review the information before you continue."></t-tooltip><t-popover label="Quick settings" heading="Quick settings"><t-checkbox label="Show metadata"></t-checkbox></t-popover>
         <t-dialog heading="Review workspace settings"><p>Review all settings before saving.</p><t-input label="Dialog workspace name" value="Mission archive"></t-input><t-button slot="footer">Save dialog settings</t-button></t-dialog>
         <t-drawer heading="Workspace configuration details"><p>Review all settings before saving.</p><t-input label="Drawer workspace name" value="Mission archive"></t-input><t-button slot="footer">Save drawer settings</t-button></t-drawer>
@@ -65,6 +75,14 @@ async function catalog(page: Page) {
       { value: 'engineering', label: 'Engineering' },
       { value: 'observatory', label: 'Observatory' },
     ];
+    document.querySelector('t-sidebar')!.items = options.map((item) => ({
+      ...item,
+      icon: 'folder',
+      section: 'Projects',
+      badge: '3',
+    }));
+    document.querySelector('t-split-button')!.options = options;
+    document.querySelector('t-context-menu')!.options = options;
     document.querySelector('t-select')!.options = options;
     document.querySelector('t-combobox')!.options = options;
     document.querySelector('t-multi-select')!.options = options;

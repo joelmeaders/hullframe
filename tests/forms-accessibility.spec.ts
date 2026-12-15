@@ -1,3 +1,4 @@
+import { expectActiveOption } from './helpers/active-option';
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -358,9 +359,9 @@ test('editable combobox preserves text cursor and selection keys before list nav
   expect(await input.evaluate((element: HTMLInputElement) => element.selectionStart)).toBe(2);
   await expect(input).not.toHaveAttribute('aria-activedescendant');
   await page.keyboard.press('ArrowDown');
-  await expect(input).toHaveAttribute('aria-activedescendant', 'option-0');
+  await expectActiveOption(input, 'Alpha');
   await page.keyboard.press('End');
-  await expect(input).toHaveAttribute('aria-activedescendant', 'option-1');
+  await expectActiveOption(input, 'Alpine');
   await page.keyboard.press('Shift+ArrowLeft');
   await expect(input).not.toHaveAttribute('aria-activedescendant');
   await page.keyboard.press('ArrowDown');

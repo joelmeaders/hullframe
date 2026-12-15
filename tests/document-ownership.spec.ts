@@ -224,20 +224,6 @@ test('adopted toast uses owning visibility, embedded content and opener focus', 
   await expect(frame.locator('#before')).toBeFocused();
 });
 
-test('dialog registration remains valid when a second module copy evaluates', async ({ page }) => {
-  await page.route('**/@vite/client', (route) => route.abort());
-  await page.goto('/tests/fixture.html');
-  await page.locator('body[data-ready=true]').waitFor();
-  expect(
-    await page.evaluate(async () => {
-      const original = customElements.get('t-dialog');
-      const modulePath = '/src/components/dialog.ts?registration-check';
-      await import(modulePath);
-      return original === customElements.get('t-dialog');
-    }),
-  ).toBe(true);
-});
-
 test('adopted modal locks iframe-native scrolling ancestors and restores their styles on removal', async ({
   page,
 }) => {

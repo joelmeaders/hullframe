@@ -1,0 +1,65 @@
+.archive {
+  max-width: 1100px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.archive .mast,
+.archive .line,
+.archive strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.archive .mast {
+  padding: 16px 20px;
+  background: var(--t-surface);
+  border-bottom: 1px solid var(--t-border);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+.archive strong,
+.archive small,
+.archive .trace {
+  color: var(--t-accent);
+}
+.archive .online {
+  margin-inline-start: auto;
+  color: var(--t-success);
+}
+.archive .desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: clamp(12px, 3vw, 36px);
+}
+.archive .line {
+  justify-content: space-between;
+}
+.archive small {
+  letter-spacing: 0.16em;
+}
+.archive h2 {
+  font: 600 clamp(21px, 3vw, 32px)/1.25 var(--t-font);
+  margin: 6px 0 0;
+}
+.archive .trace {
+  border: 1px solid var(--t-border);
+  padding: 16px;
+  background:
+    linear-gradient(var(--t-surface) 1px, transparent 1px),
+    linear-gradient(90deg, var(--t-surface) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.archive .trace svg {
+  width: 100%;
+  display: block;
+  margin-top: 10px;
+}
+.archive .trace .line {
+  color: var(--t-text);
+  font-size: 12px;
+}
+.archive t-sidebar {
+  height: 100%;
+}

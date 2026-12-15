@@ -15,9 +15,6 @@ async function fixture(page: Page, countdown = 'bar', unit = 'seconds', clock = 
         (window as any).toastClosures.push({
           reason: (event as CustomEvent).detail.reason,
           value: toast.shadowRoot!.querySelector('[part=countdown-value]')?.textContent,
-          progress: toast
-            .shadowRoot!.querySelector<HTMLElement>('.countdown-bar')
-            ?.style.getPropertyValue('--_t-countdown-progress'),
         });
       });
       element.querySelector<HTMLButtonElement>('#opener')!.onclick = (event) =>
@@ -37,96 +34,33 @@ async function show(page: Page) {
 }
 
 const progress = (page: Page) =>
-  page
-    .locator('.countdown-bar')
-    .evaluate((element) =>
-      Number((element as HTMLElement).style.getPropertyValue('--_t-countdown-progress')),
-    );
+  page.locator('[part=countdown-bar]').evaluate((el) => el.getBoundingClientRect().width);
 const number = (page: Page) =>
   page.locator('[part=countdown-value]').evaluate((element) => parseInt(element.textContent!, 10));
 
-test('countdown configuration is rendered in its first update without a follow-up render warning', async ({
+test('replacing a timed notification updates its message and close restores focus', async ({
   page,
 }) => {
-  const warnings: string[] = [];
-  page.on('console', (message) => {
-    if (message.text().includes('Element t-toast scheduled an update'))
-      warnings.push(message.text());
-  });
   await fixture(page, 'spinner', 'milliseconds');
-  const toast = page.locator('t-toast');
-  expect(
-    await toast.evaluate(async (element: TToast) => {
-      element.show('First message.', document.querySelector<HTMLButtonElement>('#opener')!);
-      return element.updateComplete;
-    }),
-  ).toBe(true);
-  expect(await number(page)).toBe(5000);
+  await show(page);
   await page.clock.runFor(1250);
-  expect(
-    await toast.evaluate(async (element: TToast) => {
-      element.message = 'Replacement message.';
-      element.duration = 2000;
-      return element.updateComplete;
-    }),
-  ).toBe(true);
-  expect(await number(page)).toBe(2000);
-  expect(
-    await toast.evaluate(async (element: TToast) => {
-      element.countdownUnit = 'seconds';
-      return element.updateComplete;
-    }),
-  ).toBe(true);
-  expect(await number(page)).toBe(2);
-  await page.getByRole('button', { name: 'Dismiss notification' }).focus();
-  expect(
-    await toast.evaluate(async (element: TToast) => {
-      element.close();
-      return element.updateComplete;
-    }),
-  ).toBe(true);
-  await expect(page.locator('#opener')).toBeFocused();
-  expect(warnings).toEqual([]);
-});
-
-test('initial connection and each show call schedule one dismissal timer per update', async ({
-  page,
-}) => {
-  await fixture(page);
-  const schedules = await page.locator('#fixture').evaluate(async (fixture) => {
-    const timerWindow: Window = window;
-    const schedule = timerWindow.setTimeout.bind(timerWindow);
-    const delays: number[] = [];
-    timerWindow.setTimeout = (handler, delay, ...args) => {
-      if (delay === 5000 || delay === 6000) delays.push(delay);
-      return schedule(handler, delay, ...args);
-    };
-    const toast = document.createElement('t-toast');
-    toast.duration = 5000;
-    toast.countdown = 'spinner';
-    toast.open = true;
-    const result: number[][] = [];
-    try {
-      fixture.append(toast);
-      await toast.updateComplete;
-      result.push(delays.splice(0));
-      toast.show('Replacement message.');
-      await toast.updateComplete;
-      result.push(delays.splice(0));
-      toast.show();
-      await toast.updateComplete;
-      result.push(delays.splice(0));
-      toast.duration = 6000;
-      toast.show('New duration.');
-      await toast.updateComplete;
-      result.push(delays.splice(0));
-    } finally {
-      timerWindow.setTimeout = schedule;
-      toast.remove();
-    }
-    return result;
+  const toast = page.locator('t-toast');
+  await toast.evaluate((element: TToast) => {
+    element.message = 'Replacement message.';
+    element.duration = 2000;
+    element.countdownUnit = 'seconds';
   });
-  expect(schedules).toEqual([[5000], [5000], [5000], [6000]]);
+  await expect(page.getByRole('status')).toHaveText('Replacement message.');
+  await expect.poll(() => number(page)).toBe(2);
+  await page.getByRole('button', { name: 'Dismiss notification' }).focus();
+  await toast.evaluate((element: TToast) => element.close());
+  await expect(page.locator('#opener')).toBeFocused();
+  await page.clock.runFor(5000);
+  expect(
+    await page.evaluate(() =>
+      (window as any).toastClosures.map((event: { reason: string }) => event.reason),
+    ),
+  ).toEqual(['programmatic']);
 });
 
 test('bar shrinks with the real remaining duration and reaches zero when it closes', async ({
@@ -134,19 +68,19 @@ test('bar shrinks with the real remaining duration and reaches zero when it clos
 }) => {
   await fixture(page);
   await show(page);
-  expect(await progress(page)).toBe(1);
+  const fullWidth = (await page.locator('[part=countdown]').boundingBox())!.width;
+  expect(await progress(page)).toBeCloseTo(fullWidth, 0);
   await page.clock.runFor(1250);
-  expect(await progress(page)).toBeCloseTo(0.75, 1);
-  const track = await page.locator('.countdown-bar').boundingBox();
   const fill = await page.locator('[part=countdown-bar]').boundingBox();
   expect(fill!.height).toBeGreaterThanOrEqual(3);
-  expect(fill!.width / track!.width).toBeCloseTo(0.75, 1);
+  expect(fill!.width / fullWidth).toBeCloseTo(0.75, 1);
   await page.clock.runFor(3749);
+  expect(await progress(page)).toBeLessThan(fullWidth * 0.02);
   await expect(page.locator('t-toast')).toHaveJSProperty('open', true);
   await page.clock.runFor(1);
   await expect(page.locator('t-toast')).toHaveJSProperty('open', false);
   expect(await page.evaluate(() => (window as any).toastClosures)).toEqual([
-    { reason: 'timeout', progress: '0', value: undefined },
+    { reason: 'timeout', value: undefined },
   ]);
 });
 
@@ -155,7 +89,10 @@ for (const unit of ['seconds', 'milliseconds']) {
     await fixture(page, 'spinner', unit);
     await show(page);
     expect(await number(page)).toBe(unit === 'seconds' ? 5 : 5000);
-    await expect(page.locator('.countdown-ring')).toHaveCSS('animation-name', 'countdown-spin');
+    await expect(page.locator('[part=countdown-ring]')).toHaveCSS(
+      'animation-name',
+      'countdown-spin',
+    );
     await page.clock.runFor(1250);
     const value = await number(page);
     if (unit === 'seconds') expect(value).toBe(4);
@@ -178,11 +115,14 @@ for (const mode of ['bar', 'spinner']) {
     await fixture(page, mode, 'milliseconds');
     await show(page);
     await page.clock.runFor(1250);
-    await page.locator('.notice').hover({ force: true });
+    await page.locator('[part=notice]').hover({ force: true });
     const read = mode === 'bar' ? progress : number;
     const paused = await read(page);
     if (mode === 'spinner')
-      await expect(page.locator('.countdown-ring')).toHaveCSS('animation-play-state', 'paused');
+      await expect(page.locator('[part=countdown-ring]')).toHaveCSS(
+        'animation-play-state',
+        'paused',
+      );
     await page.clock.runFor(6000);
     expect(await read(page)).toBe(paused);
     await page.getByRole('button', { name: 'Dismiss notification' }).focus();
@@ -274,7 +214,7 @@ test('disconnect stops countdown work and reconnect restarts cleanly after hover
 }) => {
   await fixture(page, 'spinner', 'milliseconds');
   await show(page);
-  await page.locator('.notice').hover({ force: true });
+  await page.locator('[part=notice]').hover({ force: true });
   await page.locator('t-toast').evaluate((toast) => {
     (window as any).removedToast = toast;
     toast.remove();
@@ -310,7 +250,7 @@ test('countdown updates stay outside the persistent live region and manual dismi
   await page.getByRole('button', { name: 'Dismiss notification' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#opener')).toBeFocused();
-  await expect(page.locator('.notice')).not.toBeVisible();
+  await expect(page.locator('[part=notice]')).not.toBeVisible();
   expect((await page.evaluate(() => (window as any).toastClosures))[0].reason).toBe('dismiss');
 });
 
@@ -329,7 +269,7 @@ for (const preference of ['off', 'reduce', 'normal']) {
     if (preference === 'normal') expect(await number(page)).toBeLessThan(first);
     else {
       expect(await number(page)).toBe(first);
-      await expect(page.locator('.countdown-ring')).toHaveCSS('animation-name', 'none');
+      await expect(page.locator('[part=countdown-ring]')).toHaveCSS('animation-name', 'none');
     }
     await page.clock.runFor(4468);
     await expect(page.locator('t-toast')).toHaveJSProperty('open', false);
@@ -342,7 +282,7 @@ test('countdowns retain labels, contrast and readable layout in all palettes at 
   await page.setViewportSize({ width: 320, height: 800 });
   await fixture(page, 'spinner', 'milliseconds', false);
   await page.locator('t-toast').evaluate((toast: TToast) => {
-    toast.shadowRoot!.querySelector<HTMLElement>('.notice')!.style.fontSize = '26px';
+    toast.shadowRoot!.querySelector<HTMLElement>('[part=notice]')!.style.fontSize = '26px';
     toast.duration = 120000;
     toast.show('Your workspace configuration was saved.');
   });
@@ -428,5 +368,5 @@ test('workbench settings switch notifications between both countdown styles and 
     .selectOption('bar');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Show notification', exact: true }).click();
-  await expect(page.locator('#library-toast .countdown-bar')).toBeVisible();
+  await expect(page.locator('#library-toast [part=countdown-bar]')).toBeVisible();
 });

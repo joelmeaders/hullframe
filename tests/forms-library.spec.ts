@@ -1,3 +1,4 @@
+import { expectActiveOption } from './helpers/active-option';
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { expectAxeReport } from './helpers/axe-evidence';
@@ -115,7 +116,7 @@ test('combobox handles constrained keyboard selection, async options, and empty 
   const input = page.getByRole('combobox');
   await input.focus();
   await page.keyboard.press('ArrowDown');
-  await expect(input).toHaveAttribute('aria-activedescendant', 'option-1');
+  await expectActiveOption(input, 'Beta');
   await page.keyboard.press('Enter');
   await expect(input).toHaveValue('Beta');
   expect(
@@ -444,7 +445,7 @@ test('combobox escapes clipping, follows its anchor, and stays within viewport e
   await expect.poll(async () => (await panel.boundingBox())!.y).toBeLessThan(box!.y - 10);
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('End');
-  await expect(input).toHaveAttribute('aria-activedescendant', 'option-19');
+  await expectActiveOption(input, 'Station 19');
   await page.keyboard.press('Enter');
   await expect(input).toHaveValue('Station 19');
   await expect(input).toBeFocused();

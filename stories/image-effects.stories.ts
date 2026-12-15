@@ -46,7 +46,6 @@ export const Pixelation: Story = {
     const image = within(canvasElement).getByRole('img', {
       name: 'Dark square and gray circle on a light background',
     });
-    await expect(image).toBeInTheDocument();
     await waitFor(() =>
       expect(image.parentElement).toHaveAttribute('data-image-effect-ready', 'pixelate'),
     );
@@ -58,7 +57,6 @@ export const Ascii: Story = {
     const image = within(canvasElement).getByRole('img', {
       name: 'Dark square and gray circle on a light background',
     });
-    await expect(image).toBeInTheDocument();
     await waitFor(() =>
       expect(image.parentElement).toHaveAttribute('data-image-effect-ready', 'ascii'),
     );

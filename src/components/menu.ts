@@ -9,6 +9,7 @@ export interface MenuOption {
   label: string;
   disabled?: boolean;
   separator?: boolean;
+  children?: MenuOption[];
 }
 
 /**
@@ -28,6 +29,8 @@ export interface MenuOption {
  */
 export class TMenu extends HullframeElement {
   static properties = {
+    compact: { type: Boolean },
+    path: { state: true },
     label: {},
     options: { attribute: false },
     disabled: { type: Boolean, reflect: true },
@@ -36,6 +39,37 @@ export class TMenu extends HullframeElement {
   };
   /** Accessible trigger text. */
   label = 'Actions';
+  /** Visually hide the label on an adjacent menu trigger. */
+  compact = false;
+  private path: MenuOption[] = [];
+  private point?: { x: number; y: number };
+  /** Open at a viewport position for a context action. */
+  openAt(x: number, y: number) {
+    if (this.disabled) return;
+    this.cleanup?.();
+    this.cleanup = undefined;
+    this.path = [];
+    this.point = { x, y };
+    this.open = true;
+    this.requestUpdate();
+  }
+  private get actions() {
+    return this.path.at(-1)?.children ?? this.options;
+  }
+  private async changeLevel(path: MenuOption[], returnTo?: string) {
+    this.path = path;
+    this.search = '';
+    await this.updateComplete;
+    if (!this.open) return;
+    const buttons = this.buttons();
+    this.focusAction(
+      (returnTo
+        ? buttons.find((button) => button.dataset.value === returnTo)
+        : buttons.find((button) => button.dataset.value !== undefined)) ??
+        buttons[0] ??
+        this.renderRoot.querySelector<HTMLElement>('#menu')!,
+    );
+  }
   /** Actions with unique values. Replace the array to update the menu. Focus follows a surviving value. A separator entry displays a divider. */
   options: MenuOption[] = [];
   /** Prevents opening the menu. */
@@ -132,6 +166,7 @@ export class TMenu extends HullframeElement {
     this.focusBeforeUpdate = undefined;
   }
   protected willUpdate(changed: PropertyValues) {
+    if ((!this.open || changed.has('options')) && this.path.length) this.path = [];
     if (!changed.has('options') || !this.open) return;
     const active = this.shadowRoot?.activeElement;
     const panel = this.renderRoot.querySelector<HTMLElement>('#menu');
@@ -155,8 +190,11 @@ export class TMenu extends HullframeElement {
       this.cleanup = observeFloating(
         this.renderRoot.querySelector<HTMLButtonElement>('.trigger')!,
         panel,
+        'bottom',
+        this.point,
       );
     if (!this.open) {
+      this.point = undefined;
       this.cleanup?.();
       this.cleanup = undefined;
       this.menuHadFocus = false;
@@ -209,6 +247,10 @@ export class TMenu extends HullframeElement {
   }
   private choose(option: MenuOption) {
     if (option.disabled || option.separator) return;
+    if (option.children?.length) {
+      void this.changeLevel([...this.path, option]);
+      return;
+    }
     this.dismiss();
     this.emit('t-select', { value: option.value, option });
   }
@@ -218,6 +260,19 @@ export class TMenu extends HullframeElement {
       this.renderRoot.querySelector('[role=menuitem]:focus') as HTMLButtonElement,
     );
     let next = index;
+    if (event.key === 'ArrowLeft' && this.path.length) {
+      event.preventDefault();
+      void this.changeLevel(this.path.slice(0, -1), this.path.at(-1)?.value);
+      return;
+    }
+    if (event.key === 'ArrowRight' && buttons[index]) {
+      const option = this.actions.find((item) => item.value === buttons[index].dataset.value);
+      if (option?.children?.length) {
+        event.preventDefault();
+        this.choose(option);
+      }
+      return;
+    }
     if (event.key === 'Escape') {
       event.preventDefault();
       event.stopPropagation();
@@ -258,7 +313,7 @@ export class TMenu extends HullframeElement {
     if (buttons[next]) this.focusAction(buttons[next]);
   }
   render() {
-    const hasActions = this.options.some((option) => !option.separator);
+    const hasActions = this.actions.some((option) => !option.separator);
     return html` <button
         class="trigger"
         part="trigger"
@@ -274,7 +329,10 @@ export class TMenu extends HullframeElement {
           }
         }}
       >
-        <slot name="start"></slot>${this.label}<slot name="end"></slot>
+        <slot name="start"></slot
+        >${this.compact ? html`<span class="visually-hidden">${this.label}</span>` : this.label}<slot
+          name="end"
+        ></slot>
         <span aria-hidden="true">▾</span>
       </button>
       <div
@@ -286,8 +344,9 @@ export class TMenu extends HullframeElement {
         aria-label=${this.label}
         @keydown=${this.onKey}
       >
+        ${this.path.length ? html`<button type="button" role="menuitem" tabindex="-1" @focus=${(event: FocusEvent) => this.syncTabStops(event.currentTarget as HTMLElement)} @click=${() => this.changeLevel(this.path.slice(0, -1), this.path.at(-1)?.value)}>‹ Back to ${this.path.at(-2)?.label ?? this.label}</button>` : nothing}
         ${repeat(
-          this.options,
+          this.actions,
           (option) => option.value,
           (option) =>
             option.separator
@@ -302,7 +361,7 @@ export class TMenu extends HullframeElement {
                   @focus=${(event: FocusEvent) => this.syncTabStops(event.currentTarget as HTMLElement)}
                   @click=${() => this.choose(option)}
                 >
-                  ${option.label}
+                  ${option.label}${option.children?.length ? html`<span aria-hidden="true"> ›</span><span class="visually-hidden"> more actions</span>` : nothing}
                 </button>`,
         )}
         ${hasActions ? nothing : html`<p class="empty" role="status">${this.emptyMessage}</p>`}

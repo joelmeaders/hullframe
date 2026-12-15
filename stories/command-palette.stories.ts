@@ -74,7 +74,8 @@ export const Empty: Story = {
     palette.commands = commands;
     await palette.updateComplete;
     await expect(input).toHaveAttribute('aria-expanded', 'true');
-    await expect(input).toHaveAttribute('aria-controls', 'commands');
+    const controlled = palette.shadowRoot!.getElementById(input.getAttribute('aria-controls')!);
+    await expect(controlled).toHaveRole('listbox');
     await userEvent.keyboard('{Escape}');
     await expect(document.activeElement).toBe(trigger);
   },

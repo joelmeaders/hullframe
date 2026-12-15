@@ -105,3 +105,10 @@ export const ShortNames: Story = {
     }
   },
 };
+export const Collapsible: Story = {
+  render: () =>
+    html`<t-breadcrumb
+      collapsible
+      .items=${[{ label: 'Home', href: '#home' }, { label: 'Projects', href: '#projects' }, { label: 'Archive', href: '#archive' }, { label: 'Channel 04' }]}
+    ></t-breadcrumb>`,
+};
