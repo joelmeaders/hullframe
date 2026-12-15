@@ -40,6 +40,12 @@ type HandlerEvent<Props, Name extends keyof Props> =
 export type CustomEventContracts = [
   Assert<
     Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TRadar>, 'onTSelect'>,
+      CustomEvent<{ value: string }>
+    >
+  >,
+  Assert<
+    Equal<
       HandlerEvent<ComponentProps<typeof Barrel.TSidebar>, 'onTSelect'>,
       CustomEvent<{ value: string }>
     >

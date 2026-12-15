@@ -4,6 +4,8 @@ import { readFile, readdir } from 'node:fs/promises';
 const count = (await readdir('src/components')).filter((file) => file.endsWith('.ts')).length;
 const scenarios = {
   'One button': 'import "./src/components/button.ts";',
+  'One sparkline': 'import "./src/components/sparkline.ts";',
+  'One line chart': 'import "./src/components/line-chart.ts";',
   'One dock': 'import "./src/components/dock.ts";',
   'Form controls':
     'import "./src/components/input.ts"; import "./src/components/select.ts"; import "./src/components/checkbox.ts";',

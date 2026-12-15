@@ -638,6 +638,17 @@ try {
         await page.getByRole('textbox', { name: 'Callsign', exact: false }).fill('DOCUMENTED');
         assert.equal(await page.locator(tag).evaluate((el) => el.value), 'DOCUMENTED');
       }
+      if (tag === 't-radar') {
+        const logged = page.waitForEvent('console', {
+          predicate: (m) => m.text() === 'b',
+          timeout: 5000,
+        });
+        const point = page.locator(tag).getByRole('button', { name: '2 Delta' });
+        await point.press('Enter');
+        await logged;
+        assert.equal(await point.getAttribute('aria-pressed'), 'true');
+        assert(await point.evaluate((el) => el === el.getRootNode().activeElement));
+      }
       if (tag === 't-breadcrumb') {
         const host = page.locator(tag);
         const viewport = page.viewportSize();

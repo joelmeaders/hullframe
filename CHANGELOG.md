@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- feat(instrumentation): add charts, displays, and an operations center
+- perf(instrumentation): reuse chart paths and skip updates to paused event lists
+- test: check instrument keyboard access, live updates and narrow layouts
+
 ## 0.3.1
 
 - fix(layout): align app shell titles and equalize vertical button widths
