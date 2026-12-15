@@ -220,16 +220,21 @@ test('menu exposes popup state without an unresolved ID reference', async ({ pag
   const closed = await new AxeBuilder({ page }).include('t-menu').analyze();
   await expectAxeReport(closed, 'closed-menu-axe-review');
   expect(closed.incomplete.filter((result) => result.id === 'aria-valid-attr-value')).toEqual([]);
+  await page
+    .locator('t-menu')
+    .evaluate((menu: HTMLElement) => menu.style.setProperty('--t-motion-normal', '10s'));
   await trigger.click();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   expect(await trigger.getAttribute('aria-controls')).toBeNull();
   await expect(page.locator('t-menu #menu')).toBeVisible();
-  // Contrast is a property of the final colors, not the entrance fade.
-  await page
-    .locator('t-menu #menu')
-    .evaluate((element) =>
-      Promise.all(element.getAnimations().map((animation) => animation.finished)),
-    );
+  // Inspect the focused action while the panel is opening.
+  await page.getByRole('menu').evaluate((panel) => {
+    for (const animation of panel.getAnimations()) {
+      animation.pause();
+      animation.currentTime = 1000;
+    }
+  });
+  await expect(page.getByRole('menuitem', { name: 'Open' })).toBeFocused();
   const open = await new AxeBuilder({ page }).include('t-menu').analyze();
   await expectAxeReport(open, 'open-menu-axe-review');
   expect(open.incomplete.filter((result) => result.id === 'aria-valid-attr-value')).toEqual([]);

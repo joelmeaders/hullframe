@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- fix(a11y): keep text readable throughout entrance animations
+- test(layout): measure demo width after the first resize frame
+
 ## 0.4.0
 
 - feat(instrumentation): add charts, displays, and an operations center

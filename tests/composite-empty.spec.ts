@@ -32,10 +32,6 @@ for (const tag of ['t-tree', 't-menu', 't-combobox', 't-command-palette']) {
       await expect(popup).toBeFocused();
       await expect(host.getByRole('button')).not.toHaveAttribute('aria-haspopup');
       await expect(host.getByRole('status')).toHaveText('No actions available.');
-      // Measure the final colors after the entrance fade.
-      await popup.evaluate((element) =>
-        Promise.all(element.getAnimations().map((animation) => animation.finished)),
-      );
     }
     if (tag === 't-combobox' || tag === 't-command-palette') {
       const search = host.getByRole('combobox');
