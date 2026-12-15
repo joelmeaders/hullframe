@@ -1,6 +1,6 @@
 # Hullframe
 
-Hullframe is a library of 63 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
+Hullframe is a library of 81 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
 
 Storybook is the component guide. It shows how to use each component, lets you try its controls, and includes browser interaction tests. The package also includes typed framework adapters, editor metadata, and optional icon providers. You can install it from a local tarball.
 
@@ -9,6 +9,8 @@ Storybook is the component guide. It shows how to use each component, lets you t
 Hullframe uses the [MIT License](LICENSE). The source is public on [GitHub](https://github.com/joelmeaders/hullframe). See [license guidance](docs/licensing.md). Third-party assets keep their own licenses in [icon credits](docs/icons.md).
 
 Read the live [Storybook guide](https://joelmeaders.github.io/hullframe/). Changes to `main` deploy after the GitHub Actions checks pass.
+
+Try the [Operations Center](https://joelmeaders.github.io/hullframe/?path=/story/application-operations-center--dashboard). Select a station on the radar, then run the simulation or step through one second at a time. Use the chart slider to read a sample. Press Escape to return to the latest reading.
 
 ## Install from GitHub Packages
 
@@ -102,71 +104,89 @@ Import the optional [image effects stylesheet](docs/image-effects.md) for scanli
 
 ## Components
 
-| Element               | Purpose                          | Main API                                                                                    |
-| --------------------- | -------------------------------- | ------------------------------------------------------------------------------------------- |
-| `t-button`            | Action and form button           | `variant`, `size`, `disabled`, `loading`, `type`, `name`, `value`, `form`, native `click`   |
-| `t-input`             | Text and numeric input           | `value`, `name`, `label`, `type`, `required`, `readonly`, `disabled`, `help`, `error`       |
-| `t-select`            | Native select                    | `options` property, `value`, `name`, `label`, `required`, `disabled`                        |
-| `t-multi-select`      | Multiple labeled choices         | `options`, `values`, JSON string `value`, `searchable`, `name`, `required`                  |
-| `t-checkbox`          | Checkbox or switch               | `checked`, `switch`, `value`, `name`, `label`, `required`, `disabled`                       |
-| `t-textarea`          | Multiline input                  | `value`, `rows`, `readonly`, `resize`, `minlength`, `maxlength`                             |
-| `t-radio-group`       | Single-choice field              | `options`, `value`, `orientation`, `label`                                                  |
-| `t-range`             | Numeric slider                   | String `value`, `min`, `max`, `step`, `showValue`                                           |
-| `t-switch`            | Boolean toggle                   | `checked`, `value`, `name`, `label`, `required`, `disabled`                                 |
-| `t-combobox`          | Searchable choice                | `options`, `value`, `placeholder`, `loading`, `emptyMessage`                                |
-| `t-file-input`        | Native file picker               | `files`, `accept`, `multiple`, `capture`, `name`, `label`                                   |
-| `t-card`              | Content panel                    | Default, `heading`, and `footer` slots                                                      |
-| `t-badge`             | Text status                      | `variant`, default slot                                                                     |
-| `t-chip`              | Selectable or removable token    | `label`, `selectable`, `selected`, `removable`, `t-toggle`, `t-remove`                      |
-| `t-alert`             | Inline notice                    | `variant`, `dismissible`, `urgent`, `t-dismiss`                                             |
-| `t-progress`          | Native progress                  | `label`, `value`, `max`; omit value for indeterminate                                       |
-| `t-accordion`         | Native disclosure                | `label`, `open`, `t-toggle` with `detail.open`                                              |
-| `t-tabs`              | Keyboard-operated tabs           | `tabs` property, `active`, `label`, named slots, `t-change` with `detail.value`             |
-| `t-dialog`            | Modal dialog                     | `heading`, `open`, `show(opener?)`, `close()`, `t-close`                                    |
-| `t-tooltip`           | Help button and tooltip          | `label`, `message`; focus, hover, click, and Escape                                         |
-| `t-menu`              | Action menu                      | `label`, `options`, `open`, `disabled`, `t-select`                                          |
-| `t-breadcrumb`        | Navigation path                  | `items`, `label`                                                                            |
-| `t-pagination`        | Page navigation                  | `page`, `total`, `pageSize`, `label`, `disabled`, `t-change`                                |
-| `t-table`             | Searchable, pageable table       | `columns`, `rows`, `query`, `filterable`, `page`, `pageSize`, `selectedKeys`, `loading`     |
-| `t-drawer`            | Modal side panel                 | `heading`, `open`, `placement`, `show(opener?)`, `close()`                                  |
-| `t-tree`              | Hierarchical navigation          | `items`, `value`, `expandedIds`, `label`                                                    |
-| `t-icon`              | Built-in or registered SVG icon  | `name`, `label`, `size`                                                                     |
-| `t-icon-button`       | Icon action                      | `name`, `label`, `size`, `pressed`, `disabled`                                              |
-| `t-spinner`           | Loading indicator                | `label`, `size`, `type`, `steps`                                                            |
-| `t-skeleton`          | Loading placeholder              | `shape`, `animated`                                                                         |
-| `t-divider`           | Content separator                | `vertical`                                                                                  |
-| `t-avatar`            | Image or initials                | `name`, `src`, `size`                                                                       |
-| `t-toast`             | Dismissible notification         | `duration`, `countdown`, `countdownUnit`, `show(message?, opener?)`, `close()`              |
-| `t-empty-state`       | Empty content panel              | `heading`, default and action slots                                                         |
-| `t-stack`             | Flex layout                      | `direction`, `align`, `justify`, `wrap`                                                     |
-| `t-grid`              | Grid layout                      | `columns`, default slot                                                                     |
-| `t-popover`           | Interactive floating panel       | `label`, `heading`, `open`, `disabled`, `placement`, `show()`, `close()`                    |
-| `t-password-input`    | Password with visibility control | String `value`, `revealed`, `t-visibility-change`                                           |
-| `t-number-input`      | Number with step buttons         | String `value`, `min`, `max`, `step`, `stepUp()`, `stepDown()`                              |
-| `t-segmented-control` | Segmented radio choices          | `label`, `options`, `value`, `disabled`                                                     |
-| `t-rating`            | Native radio rating              | String `value`, `max`, `clearable`, `clear()`                                               |
-| `t-tags-input`        | Multiple text values             | `values`, JSON string `value`, `name`, `required`                                           |
-| `t-color-picker`      | Native color input and hex field | `value`, named `swatches`, `required`, `disabled`                                           |
-| `t-calendar`          | Inline date selection grid       | `value`, `month`, `min`, `max`, `locale`, `firstDayOfWeek`, `t-change`                      |
-| `t-date-picker`       | Form date picker                 | `value`, `name`, `min`, `max`, `required`, `show()`, `t-change`                             |
-| `t-date-range-picker` | Form date interval               | `value` as `START/END`, `start`, `end`, `min`, `max`, `show()`, `t-change`                  |
-| `t-time-picker`       | Form time picker                 | `value` as `HH:mm`, `name`, `min`, `max`, `required`, `show()`, `t-change`                  |
-| `t-command-palette`   | Modal command search             | `commands`, `query`, `heading`, `loading`, `show()`, `close()`, `t-select`                  |
-| `t-steps`             | Ordered step navigation          | `items`, `value`, `orientation`, `t-select`                                                 |
-| `t-timeline`          | Ordered event history            | `items`, `label`, `emptyText`                                                               |
-| `t-meter`             | Native scalar measurement        | `value`, `min`, `max`, `low`, `high`, `optimum`, `valueText`, `variant`, `size`, `animated` |
-| `t-description-list`  | Semantic term/value pairs        | `items`, `label`                                                                            |
-| `t-link`              | Native navigation link           | `href`, `target`, `rel`, `download`, default slot                                           |
-| `t-toolbar`           | Arrow-key action group           | `label`, `orientation`, slotted buttons and links                                           |
-| `t-app-shell`         | Responsive workspace             | Header, navigation, content, footer                                                         |
-| `t-sidebar`           | Section navigation               | Collapsible icon rail, counts, current destination                                          |
-| `t-status-bar`        | Application feedback             | Live message, metrics, shortcuts                                                            |
-| `t-button-group`      | Related actions                  | Horizontal or vertical layout                                                               |
-| `t-split-button`      | Primary and alternative commands | t-action, t-select, loading                                                                 |
-| `t-context-menu`      | Object actions                   | Right click, touch hold, keyboard, nested actions                                           |
-| `t-dock`              | Single-row or column workspace   | `orientation`, `align`, `order`, edit handles, edge snapping, width and height              |
-| `t-split-pane`        | Resizable two-pane layout        | `size`, `min`, `max`, `step`, `orientation`, `stackAt`, named slots                         |
-| `t-copy-button`       | Clipboard action and status      | `value`, `label`, `disabled`, `t-copy`, `t-copy-error`                                      |
+| Element               | Purpose                                         | Main API                                                                                    |
+| --------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `t-button`            | Action and form button                          | `variant`, `size`, `disabled`, `loading`, `type`, `name`, `value`, `form`, native `click`   |
+| `t-input`             | Text and numeric input                          | `value`, `name`, `label`, `type`, `required`, `readonly`, `disabled`, `help`, `error`       |
+| `t-select`            | Native select                                   | `options` property, `value`, `name`, `label`, `required`, `disabled`                        |
+| `t-multi-select`      | Multiple labeled choices                        | `options`, `values`, JSON string `value`, `searchable`, `name`, `required`                  |
+| `t-checkbox`          | Checkbox or switch                              | `checked`, `switch`, `value`, `name`, `label`, `required`, `disabled`                       |
+| `t-textarea`          | Multiline input                                 | `value`, `rows`, `readonly`, `resize`, `minlength`, `maxlength`                             |
+| `t-radio-group`       | Single-choice field                             | `options`, `value`, `orientation`, `label`                                                  |
+| `t-range`             | Numeric slider                                  | String `value`, `min`, `max`, `step`, `showValue`                                           |
+| `t-switch`            | Boolean toggle                                  | `checked`, `value`, `name`, `label`, `required`, `disabled`                                 |
+| `t-combobox`          | Searchable choice                               | `options`, `value`, `placeholder`, `loading`, `emptyMessage`                                |
+| `t-file-input`        | Native file picker                              | `files`, `accept`, `multiple`, `capture`, `name`, `label`                                   |
+| `t-card`              | Content panel                                   | Default, `heading`, and `footer` slots                                                      |
+| `t-badge`             | Text status                                     | `variant`, default slot                                                                     |
+| `t-chip`              | Selectable or removable token                   | `label`, `selectable`, `selected`, `removable`, `t-toggle`, `t-remove`                      |
+| `t-alert`             | Inline notice                                   | `variant`, `dismissible`, `urgent`, `t-dismiss`                                             |
+| `t-progress`          | Native progress                                 | `label`, `value`, `max`; omit value for indeterminate                                       |
+| `t-accordion`         | Native disclosure                               | `label`, `open`, `t-toggle` with `detail.open`                                              |
+| `t-tabs`              | Keyboard-operated tabs                          | `tabs` property, `active`, `label`, named slots, `t-change` with `detail.value`             |
+| `t-dialog`            | Modal dialog                                    | `heading`, `open`, `show(opener?)`, `close()`, `t-close`                                    |
+| `t-tooltip`           | Help button and tooltip                         | `label`, `message`; focus, hover, click, and Escape                                         |
+| `t-menu`              | Action menu                                     | `label`, `options`, `open`, `disabled`, `t-select`                                          |
+| `t-breadcrumb`        | Navigation path                                 | `items`, `label`                                                                            |
+| `t-pagination`        | Page navigation                                 | `page`, `total`, `pageSize`, `label`, `disabled`, `t-change`                                |
+| `t-table`             | Searchable, pageable table                      | `columns`, `rows`, `query`, `filterable`, `page`, `pageSize`, `selectedKeys`, `loading`     |
+| `t-drawer`            | Modal side panel                                | `heading`, `open`, `placement`, `show(opener?)`, `close()`                                  |
+| `t-tree`              | Hierarchical navigation                         | `items`, `value`, `expandedIds`, `label`                                                    |
+| `t-icon`              | Built-in or registered SVG icon                 | `name`, `label`, `size`                                                                     |
+| `t-icon-button`       | Icon action                                     | `name`, `label`, `size`, `pressed`, `disabled`                                              |
+| `t-spinner`           | Loading indicator                               | `label`, `size`, `type`, `steps`                                                            |
+| `t-skeleton`          | Loading placeholder                             | `shape`, `animated`                                                                         |
+| `t-divider`           | Content separator                               | `vertical`                                                                                  |
+| `t-avatar`            | Image or initials                               | `name`, `src`, `size`                                                                       |
+| `t-toast`             | Dismissible notification                        | `duration`, `countdown`, `countdownUnit`, `show(message?, opener?)`, `close()`              |
+| `t-empty-state`       | Empty content panel                             | `heading`, default and action slots                                                         |
+| `t-stack`             | Flex layout                                     | `direction`, `align`, `justify`, `wrap`                                                     |
+| `t-grid`              | Grid layout                                     | `columns`, default slot                                                                     |
+| `t-popover`           | Interactive floating panel                      | `label`, `heading`, `open`, `disabled`, `placement`, `show()`, `close()`                    |
+| `t-password-input`    | Password with visibility control                | String `value`, `revealed`, `t-visibility-change`                                           |
+| `t-number-input`      | Number with step buttons                        | String `value`, `min`, `max`, `step`, `stepUp()`, `stepDown()`                              |
+| `t-segmented-control` | Segmented radio choices                         | `label`, `options`, `value`, `disabled`                                                     |
+| `t-rating`            | Native radio rating                             | String `value`, `max`, `clearable`, `clear()`                                               |
+| `t-tags-input`        | Multiple text values                            | `values`, JSON string `value`, `name`, `required`                                           |
+| `t-color-picker`      | Native color input and hex field                | `value`, named `swatches`, `required`, `disabled`                                           |
+| `t-calendar`          | Inline date selection grid                      | `value`, `month`, `min`, `max`, `locale`, `firstDayOfWeek`, `t-change`                      |
+| `t-date-picker`       | Form date picker                                | `value`, `name`, `min`, `max`, `required`, `show()`, `t-change`                             |
+| `t-date-range-picker` | Form date interval                              | `value` as `START/END`, `start`, `end`, `min`, `max`, `show()`, `t-change`                  |
+| `t-time-picker`       | Form time picker                                | `value` as `HH:mm`, `name`, `min`, `max`, `required`, `show()`, `t-change`                  |
+| `t-command-palette`   | Modal command search                            | `commands`, `query`, `heading`, `loading`, `show()`, `close()`, `t-select`                  |
+| `t-steps`             | Ordered step navigation                         | `items`, `value`, `orientation`, `t-select`                                                 |
+| `t-timeline`          | Ordered event history                           | `items`, `label`, `emptyText`                                                               |
+| `t-sparkline`         | Compare recent samples against a limit.         | `label`, `values`, `threshold`                                                              |
+| `t-line-chart`        | Compare time series at the same instant.        | `label`, `series`, `labels`                                                                 |
+| `t-bar-chart`         | Compare categories side by side or as totals.   | `label`, `series`, `labels`, `horizontal`, `stacked`                                        |
+| `t-area-chart`        | Compare contributions to a changing total.      | `label`, `series`, `stacked`                                                                |
+| `t-donut-chart`       | Show how categories divide a total.             | `label`, `items`, `center`                                                                  |
+| `t-histogram`         | Count readings in equal intervals.              | `label`, `values`, `bins`                                                                   |
+| `t-heatmap`           | Show activity by day or by location.            | `label`, `columns`, `cells`                                                                 |
+| `t-network-graph`     | Map connected services.                         | `label`, `nodes`                                                                            |
+| `t-gauge`             | Read a measurement against a fixed range.       | `label`, `value`, `unit`, `variant`                                                         |
+| `t-stat`              | Compare a current reading to a previous one.    | `label`, `value`, `previous`, `unit`, `history`                                             |
+| `t-radar`             | Find a station by bearing and distance.         | `label`, `points`, `value`                                                                  |
+| `t-waveform`          | Inspect a signed signal or recording.           | `label`, `samples`, `rate`                                                                  |
+| `t-segment-display`   | Show a counter or time using seven segments.    | `label`, `value`                                                                            |
+| `t-dot-matrix`        | Display a short message on a dot grid.          | `label`, `value`                                                                            |
+| `t-indicator`         | Report a change in connection or service state. | `label`, `state`, `message`                                                                 |
+| `t-signal-strength`   | Show the strength of a connection.              | `label`, `value`                                                                            |
+| `t-resource-monitor`  | Compare utilization across resources.           | `label`, `resources`                                                                        |
+| `t-event-stream`      | Review a stream of timestamped events.          | `label`, `events`, `limit`                                                                  |
+| `t-meter`             | Native scalar measurement                       | `value`, `min`, `max`, `low`, `high`, `optimum`, `valueText`, `variant`, `size`, `animated` |
+| `t-description-list`  | Semantic term/value pairs                       | `items`, `label`                                                                            |
+| `t-link`              | Native navigation link                          | `href`, `target`, `rel`, `download`, default slot                                           |
+| `t-toolbar`           | Arrow-key action group                          | `label`, `orientation`, slotted buttons and links                                           |
+| `t-app-shell`         | Responsive workspace                            | Header, navigation, content, footer                                                         |
+| `t-sidebar`           | Section navigation                              | Collapsible icon rail, counts, current destination                                          |
+| `t-status-bar`        | Application feedback                            | Live message, metrics, shortcuts                                                            |
+| `t-button-group`      | Related actions                                 | Horizontal or vertical layout                                                               |
+| `t-split-button`      | Primary and alternative commands                | t-action, t-select, loading                                                                 |
+| `t-context-menu`      | Object actions                                  | Right click, touch hold, keyboard, nested actions                                           |
+| `t-dock`              | Single-row or column workspace                  | `orientation`, `align`, `order`, edit handles, edge snapping, width and height              |
+| `t-split-pane`        | Resizable two-pane layout                       | `size`, `min`, `max`, `step`, `orientation`, `stackAt`, named slots                         |
+| `t-copy-button`       | Clipboard action and status                     | `value`, `label`, `disabled`, `t-copy`, `t-copy-error`                                      |
 
 Use `t-chip` for a standalone token or filter. `selectable` adds a pressed button and `removable` adds a separate named action. A `t-remove` event asks the application to remove the chip and move focus to a logical next control. Use `t-tags-input` when editable tokens must participate in FormData.
 
@@ -202,7 +222,7 @@ import '@joelmeaders/hullframe/components/button';
 import '@joelmeaders/hullframe/themes.css';
 ```
 
-To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 63 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
+To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 81 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
 
 The build also creates TypeScript declarations, a Custom Elements Manifest, a component catalog, and VS Code HTML metadata. Storybook reads the generated manifest. See [framework integration](docs/frameworks.md) for editor configuration and [release preparation](docs/releasing.md) for package verification and publication boundaries.
 
@@ -382,7 +402,7 @@ Import guards are 8,500 bytes for one native button and 10,500 for the original 
 
 ## Storybook and verification
 
-Storybook includes stories for all 63 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
+Storybook includes stories for all 81 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
 
 ```sh
 npm run build

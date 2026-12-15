@@ -432,6 +432,14 @@ Use a physical touch device to operate compact controls, menus, tabs, pagination
 
 ## Manual evidence register
 
+### Instrumentation review on 2026-12-15
+
+On Windows, Playwright checked all 81 components at 320 CSS pixels, with larger text and with adjusted text spacing in Chromium, Firefox and WebKit. Chromium also checked actual 400% browser zoom. The instrument checks cover keyboard sampling, radar selection and focus recovery, and filtering while the event list is paused.
+
+I reviewed the Operations Center in Chromium at 1280 pixels in Amber and at 320 pixels in Paper. At phone width, the panels stack and the user can select a station without aiming at a marker. In all six themes, axe could not judge the single letter N on the radar. Its computed color against the panel measured at least 8.04:1.
+
+Manual checks with NVDA on Windows, VoiceOver on macOS and physical touch devices remain open. Check the slider readings, changes to the selected station and focus after data disappears. Confirm that live samples do not interrupt speech.
+
 The 2026-11-11 Linux release checks found that the Alert dismiss symbol could exceed its button box with simulated 200% text enlargement. Font-relative padding now leaves room for the glyph. The focused regression failed before the fix in Linux Chromium and Firefox, then passed in Chromium, Firefox, and WebKit. The existing enlarged catalog and narrow modal focus checks also passed in the isolated Linux run.
 
 This is automated evidence from the Playwright 1.63.0 Ubuntu 24.04 image. The full Linux accessibility run passed 1,497 tests and skipped 12. The skips remain coverage gaps. Actual browser zoom and screen-reader speech are separate checks. Manual NVDA and VoiceOver results for this scenario remain pending.

@@ -56,6 +56,303 @@ const field = (
   ...extra,
 });
 export const guides: Record<string, ComponentGuide> = {
+  't-sparkline': {
+    purpose: 'Compare recent samples against a limit.',
+    usage: ['Set values in time order. The dashed line marks the threshold.'],
+    accessibility: ['The text reports the last reading, change, range and limit.'],
+    example: {
+      props: {
+        label: 'Latency (ms)',
+        values: [18, 26, 21, 42, 38, 58, 44, 67, 54, 64, 78, 72],
+        threshold: 60,
+      },
+    },
+  },
+  't-line-chart': {
+    purpose: 'Compare time series at the same instant.',
+    usage: [
+      'Use equally long series with finite readings. Replace the array to update the plot. Hover or drag across the chart to inspect samples.',
+    ],
+    accessibility: [
+      'Use the slider arrows to hear each value. Escape or Latest returns to the newest sample.',
+    ],
+    example: {
+      props: {
+        label: 'Traffic (MB/s)',
+        series: [
+          { label: 'Inbound', values: [18, 26, 21, 42, 38, 58, 44, 67, 54, 64, 78, 72] },
+          { label: 'Outbound', values: [8, 13, 7, 17, 9, 12, 28, 16, 24, 14, 22, 31] },
+        ],
+        labels: [
+          '12:00',
+          '12:05',
+          '12:10',
+          '12:15',
+          '12:20',
+          '12:25',
+          '12:30',
+          '12:35',
+          '12:40',
+          '12:45',
+          '12:50',
+          '12:55',
+        ],
+      },
+    },
+  },
+  't-bar-chart': {
+    purpose: 'Compare categories side by side or as totals.',
+    usage: [
+      'Use equal-length series of nonnegative values. Set horizontal to turn the bars or stacked to combine them.',
+    ],
+    accessibility: [
+      'Read the values under the plot in category order. Each row lists series in drawing order.',
+    ],
+    example: {
+      props: {
+        label: 'Requests',
+        series: [
+          { label: 'Read', values: [23, 54, 35] },
+          { label: 'Write', values: [14, 17, 29] },
+        ],
+        labels: ['North', 'East', 'West'],
+        horizontal: false,
+        stacked: false,
+      },
+    },
+  },
+  't-area-chart': {
+    purpose: 'Compare contributions to a changing total.',
+    usage: [
+      'Supply equal-length series. Use stacked with nonnegative samples for cumulative bands. Replace series for a new window.',
+    ],
+    accessibility: [
+      'Move the slider to inspect each contribution. Press Escape to follow the latest sample.',
+    ],
+    example: {
+      props: {
+        label: 'Memory (GB)',
+        series: [
+          { label: 'Inbound', values: [18, 26, 21, 42, 38, 58, 44, 67, 54, 64, 78, 72] },
+          { label: 'Outbound', values: [8, 13, 7, 17, 9, 12, 28, 16, 24, 14, 22, 31] },
+        ],
+        stacked: true,
+      },
+    },
+  },
+  't-donut-chart': {
+    purpose: 'Show how categories divide a total.',
+    usage: [
+      'Supply nonnegative amounts in clockwise order from the top. Set center to a short summary.',
+    ],
+    accessibility: ['The list gives each name, amount and percentage in drawing order.'],
+    example: {
+      props: {
+        label: 'Disk space (GB)',
+        items: [
+          { label: 'Media', value: 54 },
+          { label: 'System', value: 18 },
+          { label: 'Free', value: 28 },
+        ],
+        center: '72% used',
+      },
+    },
+  },
+  't-histogram': {
+    purpose: 'Count readings in equal intervals.',
+    usage: [
+      'Choose 1 to 64 bins. Each includes its lower edge. Only the last includes its upper edge.',
+    ],
+    accessibility: ['Open Bin counts to read the exact intervals and totals.'],
+    example: {
+      props: {
+        label: 'Response time (ms)',
+        values: [3, 5, 6, 7, 7, 8, 9, 9, 10, 11, 13, 15, 17, 23],
+        bins: 6,
+      },
+    },
+  },
+  't-heatmap': {
+    purpose: 'Show activity by day or by location.',
+    usage: [
+      'Supply labeled cells in row order. Set columns to seven for weeks or choose another grid width up to 31.',
+    ],
+    accessibility: ['Larger marks mean higher activity. Open Cell values for the full list.'],
+    example: {
+      props: {
+        label: 'Daily activity',
+        columns: 7,
+        cells: [
+          { label: 'Dec 1', value: 18 },
+          { label: 'Dec 2', value: 26 },
+          { label: 'Dec 3', value: 21 },
+          { label: 'Dec 4', value: 42 },
+          { label: 'Dec 5', value: 38 },
+          { label: 'Dec 6', value: 58 },
+          { label: 'Dec 7', value: 44 },
+          { label: 'Dec 8', value: 67 },
+          { label: 'Dec 9', value: 54 },
+          { label: 'Dec 10', value: 64 },
+          { label: 'Dec 11', value: 78 },
+          { label: 'Dec 12', value: 72 },
+          { label: 'Dec 13', value: 32 },
+          { label: 'Dec 14', value: 12 },
+        ],
+      },
+    },
+  },
+  't-network-graph': {
+    purpose: 'Map connected services.',
+    usage: ['Use unique IDs. Set x and y as percentages. List outgoing IDs in links.'],
+    accessibility: [
+      'Numbered nodes match the rows below. Each row names the outgoing connections.',
+    ],
+    example: {
+      props: {
+        label: 'Service dependencies',
+        nodes: [
+          { id: 'web', label: 'Client', x: 5, y: 50, links: ['api'] },
+          { id: 'api', label: 'Gateway', x: 47, y: 50, links: ['cache', 'db'] },
+          { id: 'cache', label: 'Cache', x: 90, y: 12 },
+          { id: 'db', label: 'Database', x: 90, y: 88 },
+        ],
+      },
+    },
+  },
+  't-gauge': {
+    purpose: 'Read a measurement against a fixed range.',
+    usage: [
+      'Set min and max in the same units as value. Choose circle, semicircle, segmented or needle.',
+    ],
+    accessibility: ['The meter exposes the value and range. Display the unit as text.'],
+    example: { props: { label: 'Processor', value: 72, unit: '%', variant: 'semicircle' } },
+  },
+  't-stat': {
+    purpose: 'Compare a current reading to a previous one.',
+    usage: [
+      'Set previous to show the numeric difference. Pass history in time order for a trend line.',
+    ],
+    accessibility: ['Include the unit. The signed change remains readable without the chart.'],
+    example: {
+      props: {
+        label: 'Requests',
+        value: 72,
+        previous: 58,
+        unit: 'req/s',
+        history: [18, 26, 21, 42, 38, 58, 44, 67, 54, 64, 78, 72],
+      },
+    },
+  },
+  't-radar': {
+    purpose: 'Find a station by bearing and distance.',
+    usage: [
+      'Use unique IDs, clockwise degrees from north and a distance of 0 to 100 percent. Set value to the selected ID.',
+    ],
+    accessibility: [
+      'Use the point selector for overlapping markers. Selection announces the name, bearing and distance.',
+    ],
+    example: {
+      props: {
+        label: 'Stations',
+        points: [
+          { id: 'a', label: 'North', angle: 20, distance: 72 },
+          { id: 'b', label: 'Delta', angle: 115, distance: 66 },
+          { id: 'c', label: 'West', angle: 248, distance: 58 },
+        ],
+        value: 'a',
+      },
+    },
+    event: selectEvent,
+  },
+  't-waveform': {
+    purpose: 'Inspect a signed signal or recording.',
+    usage: [
+      'Replace samples to stream a window. Supply rate in samples per second for duration. The trace keeps column peaks.',
+    ],
+    accessibility: [
+      'The summary gives peak amplitude, sample count and duration. Provide a transcript for speech.',
+    ],
+    example: {
+      props: {
+        label: 'Audio channel',
+        samples: [
+          0, 0.1, -0.15, 0.34, -0.7, 0.5, -0.25, 0.24, -0.12, 0.1, -0.5, 0.82, -0.6, 0.2, -0.1, 0,
+        ],
+        rate: 80,
+      },
+    },
+  },
+  't-segment-display': {
+    purpose: 'Show a counter or time using seven segments.',
+    usage: [
+      'Pass digits as a string to keep leading zeros. Use a colon, decimal point or minus sign as needed.',
+    ],
+    accessibility: [
+      'A text equivalent preserves the whole reading. Include the unit in the label.',
+    ],
+    example: { props: { label: 'Elapsed time', value: '03:48:21' } },
+  },
+  't-dot-matrix': {
+    purpose: 'Display a short message on a dot grid.',
+    usage: [
+      'Use letters A to Z, numbers, spaces and simple punctuation. Letters render in capitals.',
+    ],
+    accessibility: ['The original message is available as text. Keep messages short.'],
+    example: { props: { label: 'Destination', value: 'GATE 07' } },
+  },
+  't-indicator': {
+    purpose: 'Report a change in connection or service state.',
+    usage: [
+      'Set state to neutral, success, warning or danger. Set message to the state in plain language.',
+    ],
+    accessibility: ['The status is announced politely. Use this for occasional transitions.'],
+    example: { props: { label: 'Uplink', state: 'success', message: 'Online' } },
+  },
+  't-signal-strength': {
+    purpose: 'Show the strength of a connection.',
+    usage: [
+      'Set value from zero to 100. Zero means offline. Values above 40 are fair and above 70 are strong.',
+    ],
+    accessibility: ['A percentage and quality label accompany the bars.'],
+    example: { props: { label: 'Receiver', value: 78 } },
+  },
+  't-resource-monitor': {
+    purpose: 'Compare utilization across resources.',
+    usage: [
+      'Provide a positive max and the same unit for each row’s value and capacity. Replace resources to refresh.',
+    ],
+    accessibility: ['Each meter has a name and a text reading. Include the capacity and unit.'],
+    example: {
+      props: {
+        label: 'Node 04',
+        resources: [
+          { label: 'CPU', value: 32, max: 100, unit: '%' },
+          { label: 'Memory', value: 11, max: 16, unit: 'GB' },
+          { label: 'Storage', value: 72, max: 128, unit: 'GB' },
+          { label: 'Network', value: 128, max: 500, unit: 'Mb/s' },
+        ],
+      },
+    },
+  },
+  't-event-stream': {
+    purpose: 'Review a stream of timestamped events.',
+    usage: [
+      'Replace events with a newest-first array of unique IDs. Filter by level or message. Set limit from 1 to 500.',
+    ],
+    accessibility: [
+      'Pause to read a snapshot. Resume restores current events. Rows do not interrupt screen readers.',
+    ],
+    example: {
+      props: {
+        label: 'Activity',
+        events: [
+          { id: 'b', time: '12:04', level: 'INFO', message: 'Snapshot complete' },
+          { id: 'a', time: '12:01', level: 'WARN', message: 'Backup delayed' },
+        ],
+        limit: 50,
+      },
+    },
+  },
   't-app-shell': {
     purpose: 'Arrange navigation and content in a responsive application frame.',
     usage: [

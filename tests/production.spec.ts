@@ -289,3 +289,23 @@ for (const profile of [
     });
   });
 }
+
+test('Operations Center keeps the selected station and clock in sync at phone width', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(
+    '/storybook/iframe.html?id=application-operations-center--dashboard&viewMode=story',
+  );
+  const demo = page.locator('operations-center');
+  await demo.getByRole('button', { name: /Step/i }).click();
+  await expect(demo.locator('time')).toHaveText('12:01:25 UTC');
+  await demo.getByRole('combobox').selectOption('02');
+  await expect(demo.getByText('STN 02 / Vega')).toBeVisible();
+  await expect(demo.getByRole('listitem').first()).toContainText('Vega received');
+  await demo.getByRole('button', { name: /Run simulation/i }).click();
+  await expect(demo.locator('time')).not.toHaveText('12:01:25 UTC');
+  await demo.getByRole('button', { name: /Pause simulation/i }).click();
+  await expect(demo.getByRole('button', { name: /Step/i })).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
