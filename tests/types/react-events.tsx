@@ -40,6 +40,35 @@ type HandlerEvent<Props, Name extends keyof Props> =
 export type CustomEventContracts = [
   Assert<
     Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TTerminal>, 'onTCommand'>,
+      CustomEvent<{ value: string; command: string; args: string[] }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TCommandInput>, 'onTCommand'>,
+      CustomEvent<{ value: string; command: string; args: string[] }>
+    >
+  >,
+
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TBootSequence>, 'onTComplete'>,
+      CustomEvent<null>
+    >
+  >,
+  Assert<
+    Equal<HandlerEvent<ComponentProps<typeof Barrel.TTypewriter>, 'onTComplete'>, CustomEvent<null>>
+  >,
+
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TConnectionStatus>, 'onTRetry'>,
+      CustomEvent<null>
+    >
+  >,
+  Assert<
+    Equal<
       HandlerEvent<ComponentProps<typeof Barrel.TRadar>, 'onTSelect'>,
       CustomEvent<{ value: string }>
     >

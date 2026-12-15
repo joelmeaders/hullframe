@@ -432,6 +432,16 @@ Use a physical touch device to operate compact controls, menus, tabs, pagination
 
 ## Manual evidence register
 
+### Terminal Experience on 2026-12-15
+
+On Windows, I reviewed the Developer Workbench in Chromium at 1280 pixels in Amber and 320 pixels in Paper. I checked command output, the side-by-side diff and the stacked phone layout. Playwright drove the console, packet views, disconnection, retry and simulated stream.
+
+At 320 pixels, axe could not determine the background of some log text at the edge of the scrolling panel. The computed text colors against the log background measured at least 6.47:1 across the six palettes. Review the partially visible rows at the scroll boundary with magnification. The automated checks do not establish screen-reader support.
+
+The first target-size check found 14-pixel-wide JSON buttons. Toggle and select buttons now have a minimum width and height of 30 pixels. Chromium, Firefox and WebKit checked target spacing, narrow reflow, text enlargement and selected-key focus during live updates. Chromium also checked the 93-component catalog at actual 400% browser zoom.
+
+Manual checks with NVDA and Firefox on Windows, VoiceOver and Safari on macOS, and physical touch devices remain open. Check spoken command responses, path selection, pause and replay. Confirm that the complete typewriter message is read once.
+
 ### Entrance contrast and resizing on 2026-12-15
 
 The Menu gave focus to an action while the panel was still fading in. Chromium on Windows measured 1.34:1 contrast when the test paused the animation one tenth of the way through. Popovers now animate the border. Dialogs and toasts move without fading their text. Check speech and focus timing with NVDA and VoiceOver on real devices.

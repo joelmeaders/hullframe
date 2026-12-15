@@ -638,6 +638,17 @@ try {
         await page.getByRole('textbox', { name: 'Callsign', exact: false }).fill('DOCUMENTED');
         assert.equal(await page.locator(tag).evaluate((el) => el.value), 'DOCUMENTED');
       }
+      if (tag === 't-terminal' || tag === 't-command-input') {
+        const field = page.locator(tag).getByRole('textbox');
+        const logged = page.waitForEvent('console', {
+          predicate: (message) => message.text() === 'status',
+          timeout: 5000,
+        });
+        await field.fill('status');
+        await field.press('Enter');
+        await logged;
+        assert.equal(await field.inputValue(), '');
+      }
       if (tag === 't-radar') {
         const logged = page.waitForEvent('console', {
           predicate: (m) => m.text() === 'b',

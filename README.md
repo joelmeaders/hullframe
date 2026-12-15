@@ -1,6 +1,6 @@
 # Hullframe
 
-Hullframe is a library of 81 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
+Hullframe is a library of 93 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
 
 Storybook is the component guide. It shows how to use each component, lets you try its controls, and includes browser interaction tests. The package also includes typed framework adapters, editor metadata, and optional icon providers. You can install it from a local tarball.
 
@@ -11,6 +11,8 @@ Hullframe uses the [MIT License](LICENSE). The source is public on [GitHub](http
 Read the live [Storybook guide](https://joelmeaders.github.io/hullframe/). Changes to `main` deploy after the GitHub Actions checks pass.
 
 Try the [Operations Center](https://joelmeaders.github.io/hullframe/?path=/story/application-operations-center--dashboard). Select a station on the radar, then run the simulation or step through one second at a time. Use the chart slider to read a sample. Press Escape to return to the latest reading.
+
+In Storybook, open **Application > Developer Workbench**. Run `help` for commands, `ping` for a new packet or `inspect hex` to read its bytes. Run `stream` to receive samples and `stop` to pause them. Use `disconnect` to try the Retry button. The demo uses simulated data. The terminal sends a `t-command` event to your application. It has no shell access.
 
 ## Install from GitHub Packages
 
@@ -156,6 +158,18 @@ Import the optional [image effects stylesheet](docs/image-effects.md) for scanli
 | `t-command-palette`   | Modal command search                            | `commands`, `query`, `heading`, `loading`, `show()`, `close()`, `t-select`                  |
 | `t-steps`             | Ordered step navigation                         | `items`, `value`, `orientation`, `t-select`                                                 |
 | `t-timeline`          | Ordered event history                           | `items`, `label`, `emptyText`                                                               |
+| `t-terminal`          | Run application commands and read a transcript. | `label`, `prompt`, `suggestions`, `output`                                                  |
+| `t-command-input`     | Edit a command with suggestions and history.    | `label`, `prompt`, `suggestions`, `history`                                                 |
+| `t-log-viewer`        | Inspect a stream of timestamped messages.       | `label`, `entries`, `follow`                                                                |
+| `t-code-block`        | Read and copy a source listing.                 | `label`, `language`, `numbers`, `highlighted`, `code`                                       |
+| `t-diff-viewer`       | Compare two versions of text.                   | `original`, `modified`, `split`                                                             |
+| `t-json-viewer`       | Explore JSON values and copy a property path.   | `data`                                                                                      |
+| `t-hex-viewer`        | Inspect bytes in hexadecimal and ASCII.         | `bytes`, `offset`                                                                           |
+| `t-ascii-art`         | Display text artwork with a description.        | `description`, `art`                                                                        |
+| `t-boot-sequence`     | Play a startup sequence with progress.          | `label`, `messages`, `interval`                                                             |
+| `t-typewriter`        | Reveal a message one character at a time.       | `text`, `speed`                                                                             |
+| `t-keyboard-shortcut` | Show a shortcut for the current platform.       | `keys`, `platform`                                                                          |
+| `t-connection-status` | Show a connection state and request a retry.    | `label`, `state`, `attempt`                                                                 |
 | `t-sparkline`         | Compare recent samples against a limit.         | `label`, `values`, `threshold`                                                              |
 | `t-line-chart`        | Compare time series at the same instant.        | `label`, `series`, `labels`                                                                 |
 | `t-bar-chart`         | Compare categories side by side or as totals.   | `label`, `series`, `labels`, `horizontal`, `stacked`                                        |
@@ -222,7 +236,7 @@ import '@joelmeaders/hullframe/components/button';
 import '@joelmeaders/hullframe/themes.css';
 ```
 
-To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 81 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
+To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 93 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
 
 The build also creates TypeScript declarations, a Custom Elements Manifest, a component catalog, and VS Code HTML metadata. Storybook reads the generated manifest. See [framework integration](docs/frameworks.md) for editor configuration and [release preparation](docs/releasing.md) for package verification and publication boundaries.
 
@@ -402,7 +416,7 @@ Import guards are 8,500 bytes for one native button and 10,500 for the original 
 
 ## Storybook and verification
 
-Storybook includes stories for all 81 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
+Storybook includes stories for all 93 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
 
 ```sh
 npm run build

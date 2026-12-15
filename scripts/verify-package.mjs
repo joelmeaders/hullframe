@@ -225,6 +225,9 @@ assert(
 );
 // Keep allowed dependencies explicit so an accidental import cannot redefine the expectation.
 const componentDependencies = {
+  terminal: ['command-input'],
+  'code-block': ['copy-button', 'icon'],
+  'json-viewer': ['copy-button', 'icon'],
   'resource-monitor': ['meter'],
   sidebar: ['icon'],
   'context-menu': ['menu'],

@@ -56,6 +56,205 @@ const field = (
   ...extra,
 });
 export const guides: Record<string, ComponentGuide> = {
+  't-terminal': {
+    purpose: 'Run application commands and read a transcript.',
+    usage: [
+      'Supply suggestions and output. Call write(text) to append a response or clear() to reset the transcript. The default limit is 500 entries. Listen for t-command and handle each command in your app.',
+    ],
+    accessibility: [
+      'Give the transcript a label. Output is announced politely. Keep high-volume traffic in a log viewer.',
+    ],
+    example: {
+      props: {
+        label: 'Relay console',
+        prompt: 'relay >',
+        suggestions: ['help', 'status', 'inspect node', 'inspect link', 'clear'],
+        output: ['Relay console ready.', 'Type ins to see suggestions.'],
+      },
+    },
+    event: {
+      name: 't-command',
+      read: 'detail.command',
+      description:
+        'Read the submitted value, command and args from event.detail. The console never executes shell commands.',
+    },
+  },
+  't-command-input': {
+    purpose: 'Edit a command with suggestions and history.',
+    usage: [
+      'Enter submits the line. Single or double quotes keep spaces in one argument. Replace history with up to 100 earlier lines, oldest first.',
+    ],
+    accessibility: [
+      'Use Up and Down for history. Right completes the first matching suggestion at the end of the line. Escape restores a draft or clears the line.',
+    ],
+    example: {
+      props: {
+        label: 'Command',
+        prompt: 'orbit $',
+        suggestions: ['inspect node', 'inspect link', 'status', 'help'],
+        history: ['help', 'status'],
+      },
+    },
+    event: {
+      name: 't-command',
+      read: 'detail.value',
+      description:
+        'Read value, command and args from event.detail. Handle the command in the application.',
+    },
+  },
+  't-log-viewer': {
+    purpose: 'Inspect a stream of timestamped messages.',
+    usage: [
+      'Replace entries with unique IDs in time order. Search messages or choose a severity. Follow moves to the newest entry. Choose Older entries to load 100 more rows.',
+    ],
+    accessibility: [
+      'Pause to hold the current snapshot while you search. The scroll area is keyboard accessible. New rows do not trigger speech.',
+    ],
+    example: {
+      props: {
+        label: 'Relay logs',
+        entries: [
+          { id: '1', time: '12:40:01', level: 'INFO', message: 'Relay ready' },
+          { id: '2', time: '12:40:03', level: 'WARN', message: 'High latency' },
+          { id: '3', time: '12:40:04', level: 'ERROR', message: 'Packet lost' },
+        ],
+        follow: true,
+      },
+    },
+  },
+  't-code-block': {
+    purpose: 'Read and copy a source listing.',
+    usage: [
+      'Use text for plain code or js, ts or json for basic token coloring. Set numbers and pass one-based line numbers in highlighted.',
+    ],
+    accessibility: [
+      'Highlighted lines have an edge marker and a spoken label. Copy code requires clipboard permission in a secure context.',
+    ],
+    example: {
+      props: {
+        label: 'relay.ts',
+        language: 'ts',
+        numbers: true,
+        highlighted: [2],
+        code: 'export function relay(id: string) {\n  return "Connected to " + id;\n}',
+      },
+    },
+  },
+  't-diff-viewer': {
+    purpose: 'Compare two versions of text.',
+    usage: [
+      'Pass original and modified strings. Use split for two columns. Large replacements may appear as one change.',
+    ],
+    accessibility: [
+      'Use Previous and Next to move between changes. Signs and text identify added and removed lines. Narrow panels use one column.',
+    ],
+    example: {
+      props: {
+        original: 'mode = standby\nrate = 20\nhost = relay\nretry = false',
+        modified: 'mode = active\nrate = 20\nhost = relay\nretry = true',
+        split: false,
+      },
+    },
+  },
+  't-json-viewer': {
+    purpose: 'Explore JSON values and copy a property path.',
+    usage: [
+      'Pass JSON data. Expand a branch or search paths, including collapsed branches. Select a key and use Copy path.',
+    ],
+    accessibility: [
+      'Use Toggle to expand or collapse a branch. The selected path is announced and stays visible when you filter.',
+    ],
+    example: {
+      props: {
+        data: { station: 'Vega', link: { state: 'ready', latency: 24 }, channels: ['A', 'B'] },
+      },
+    },
+  },
+  't-hex-viewer': {
+    purpose: 'Inspect bytes in hexadecimal and ASCII.',
+    usage: [
+      'Pass an array of bytes or a Uint8Array. The offset selects a 128-byte page. A dot represents a nonprintable byte.',
+    ],
+    accessibility: [
+      'Use Previous and Next for pages. Focus the region to scroll horizontally and keep byte columns aligned.',
+    ],
+    example: {
+      props: {
+        bytes: [72, 85, 76, 76, 70, 82, 65, 77, 69, 0, 18, 23, 241, 65, 66, 67, 10, 13],
+        offset: 0,
+      },
+    },
+  },
+  't-ascii-art': {
+    purpose: 'Display text artwork with a description.',
+    usage: ['Keep the spaces and line breaks in art. The font scales to fit the available width.'],
+    accessibility: [
+      'Provide a description that conveys the meaning of the picture. Wide art can scroll.',
+    ],
+    example: {
+      props: {
+        description: 'Mountain peaks under two stars',
+        art: '        *            +\n       /\\       /\\\n      /  \\  /\\/  \\\n ____/    \\/      \\____',
+      },
+    },
+  },
+  't-boot-sequence': {
+    purpose: 'Play a startup sequence with progress.',
+    usage: [
+      'Pass an ordered list of messages. Set interval in milliseconds. Zero shows the final result.',
+    ],
+    accessibility: [
+      'Pause, resume, skip or replay. Reduced motion shows the finished sequence immediately.',
+    ],
+    example: {
+      props: {
+        label: 'Initialize relay',
+        messages: ['Verify local configuration', 'Load channel map', 'Connect to relay', 'Ready'],
+        interval: 600,
+      },
+    },
+    event: {
+      name: 't-complete',
+      read: 'detail',
+      description: 'Playback ended or the user skipped it. No payload is required.',
+    },
+  },
+  't-typewriter': {
+    purpose: 'Reveal a message one character at a time.',
+    usage: ['Set speed in milliseconds per character. Set it to zero to show the full message.'],
+    accessibility: [
+      'The complete text is available to screen readers. Pause or finish at any time. Reduced motion displays the full text.',
+    ],
+    example: { props: { text: 'Telemetry restored. All stations are online.', speed: 55 } },
+    event: {
+      name: 't-complete',
+      read: 'detail',
+      description: 'Playback ended or the user finished it. No payload is required.',
+    },
+  },
+  't-keyboard-shortcut': {
+    purpose: 'Show a shortcut for the current platform.',
+    usage: [
+      'Use Mod for Command on Apple devices or Ctrl elsewhere. Set platform to auto, mac or pc.',
+    ],
+    accessibility: ['The shortcut has a plain text equivalent. Your app must handle the keys.'],
+    example: { props: { keys: ['Mod', 'Shift', 'P'], platform: 'auto' } },
+  },
+  't-connection-status': {
+    purpose: 'Show a connection state and request a retry.',
+    usage: [
+      'Set state to connecting, connected, degraded, disconnected or reconnecting. Update attempt as your app retries.',
+    ],
+    accessibility: [
+      'Status changes are announced politely. Retry is available for degraded or disconnected links.',
+    ],
+    example: { props: { label: 'Relay', state: 'disconnected', attempt: 2 } },
+    event: {
+      name: 't-retry',
+      read: 'detail',
+      description: 'Start a new connection attempt in the app. The event has no payload.',
+    },
+  },
   't-sparkline': {
     purpose: 'Compare recent samples against a limit.',
     usage: ['Set values in time order. The dashed line marks the threshold.'],

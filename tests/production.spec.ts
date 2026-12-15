@@ -309,3 +309,31 @@ test('Operations Center keeps the selected station and clock in sync at phone wi
   await expect(demo.getByRole('button', { name: /Step/i })).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+test('Developer Workbench routes commands to logs, packet views and retry at phone width', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto(
+    '/storybook/iframe.html?id=application-developer-workbench--workspace&viewMode=story',
+  );
+  const app = page.locator('developer-workbench');
+  const input = app.getByRole('textbox', { name: 'Command' });
+  const run = async (value: string) => {
+    await input.fill(value);
+    await input.press('Enter');
+  };
+  await run('ping');
+  await expect(app.getByRole('log')).toContainText('Reply from Aurora');
+  await expect(app.getByRole('listitem').last()).toContainText('Packet 43');
+  await run('inspect hex');
+  await expect(app.getByRole('tab', { name: 'Hex' })).toHaveAttribute('aria-selected', 'true');
+  await expect(app.getByText('00000000')).toBeVisible();
+  await run('disconnect');
+  await app.getByRole('button', { name: 'Retry' }).click();
+  await expect(app.getByRole('log')).toContainText('Relay connected.');
+  await app.getByRole('button', { name: /start stream/i }).click();
+  await expect(app.getByRole('listitem').last()).not.toContainText('Link restored');
+  await app.getByRole('button', { name: /stop stream/i }).click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});

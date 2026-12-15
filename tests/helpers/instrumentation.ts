@@ -21,3 +21,19 @@ export const instruments = (
     't-event-stream',
   ] as const
 ).map((tag) => ({ tag, props: guides[tag].example.props }));
+export const terminals = (
+  [
+    't-terminal',
+    't-command-input',
+    't-log-viewer',
+    't-code-block',
+    't-diff-viewer',
+    't-json-viewer',
+    't-hex-viewer',
+    't-ascii-art',
+    't-boot-sequence',
+    't-typewriter',
+    't-keyboard-shortcut',
+    't-connection-status',
+  ] as const
+).map((tag) => ({ tag, props: guides[tag].example.props }));

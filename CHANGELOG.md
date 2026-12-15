@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- feat(terminal): add terminal components and the Developer Workbench
+- perf(terminal): page large inputs and preserve JSON selection during live updates
+- fix(package): isolate the terminal React wrapper from other component imports
+- fix(docs): preserve whitespace in multiline framework examples
+- test(terminal): cover keyboard controls, motion preferences and live data
+
 ## 0.4.1
 
 - fix(a11y): keep text readable throughout entrance animations
