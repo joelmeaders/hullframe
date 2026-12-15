@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- fix(layout): align app shell titles and equalize vertical button widths
+
 ## 0.3.0
 
 - feat(app): add application layouts, navigation, and action menus

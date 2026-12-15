@@ -28,6 +28,9 @@ export class TButtonGroup extends HullframeElement {
       :host([vertical]) div {
         flex-direction: column;
       }
+      :host([vertical]) ::slotted(t-button) {
+        display: grid;
+      }
       ::slotted(*) {
         max-width: 100%;
         min-width: 0;

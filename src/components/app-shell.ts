@@ -22,6 +22,14 @@ export class TAppShell extends HullframeElement {
         background: var(--t-bg);
         border: 1px solid var(--t-border);
       }
+      ::slotted([slot='header']) {
+        display: block;
+        margin: 0;
+        padding: 12px 14px;
+        color: var(--t-accent);
+        background: var(--t-surface);
+        border-block-end: 1px solid var(--t-border);
+      }
       .layout {
         display: grid;
         grid-template-columns: fit-content(36%) minmax(0, 1fr);

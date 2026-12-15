@@ -35,6 +35,8 @@ export class TSplitButton extends HullframeElement {
         vertical-align: middle;
       }
       t-button {
+        display: grid;
+        flex: 1;
         min-width: 0;
       }
       t-menu {
