@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page, type TestInfo } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readdirSync, readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
@@ -296,9 +296,21 @@ for (const { tag, id } of entries) {
   });
 }
 
-test('API and Controls table text stays readable in every built component manual', async ({
-  page,
-}, testInfo) => {
+// Keep each browser session bounded as the catalog grows.
+const batchSize = 30;
+for (let start = 0; start < entries.length; start += batchSize) {
+  const manuals = entries.slice(start, start + batchSize);
+  const range = manuals[0].tag + ' through ' + manuals.at(-1)!.tag;
+  test('API and Controls table text stays readable for ' + range, async ({ page }, testInfo) => {
+    await checkTableContrast(manuals, page, testInfo);
+  });
+  test('Manuals reflow at actual 400% Chromium browser zoom for ' + range, async ({}, testInfo) => {
+    test.setTimeout(180_000);
+    await checkManualZoom(manuals, testInfo);
+  });
+}
+
+async function checkTableContrast(manuals: typeof entries, page: Page, testInfo: TestInfo) {
   await page.setViewportSize({ width: 320, height: 900 });
   const evidence: {
     tag: string;
@@ -312,7 +324,7 @@ test('API and Controls table text stays readable in every built component manual
     reachable: boolean;
     effects: string[];
   }[] = [];
-  for (const { tag, id } of entries) {
+  for (const { tag, id } of manuals) {
     await page.goto(`/storybook/iframe.html?id=${id}&viewMode=docs`);
     const pairs = await page.locator('.hf-docs').evaluate((article) => {
       type RGB = [number, number, number];
@@ -417,7 +429,7 @@ test('API and Controls table text stays readable in every built component manual
     contentType: 'application/json',
   });
   expect(evidence.length).toBeGreaterThan(0);
-  expect(new Set(evidence.map((pair) => pair.tag)).size).toBe(entries.length);
+  expect(new Set(evidence.map((pair) => pair.tag)).size).toBe(manuals.length);
   expect(evidence.some((pair) => pair.source === 'api')).toBe(true);
   expect(evidence.some((pair) => pair.source === 'controls')).toBe(true);
   expect(
@@ -428,7 +440,7 @@ test('API and Controls table text stays readable in every built component manual
         (pair.alpha === 0 ? !pair.categoryToggle : pair.ratio < 4.5),
     ),
   ).toEqual([]);
-});
+}
 
 test('global framework selection changes code and survives navigation and reload', async ({
   page,
@@ -748,8 +760,7 @@ test('Input documentation stays usable at actual 400% Chromium browser zoom', as
   }
 });
 
-test('all component manuals reflow at actual 400% Chromium browser zoom', async ({}, testInfo) => {
-  test.setTimeout(180_000);
+async function checkManualZoom(manuals: typeof entries, testInfo: TestInfo) {
   const zoomBrowser = await launchBrowserZoom(testInfo, 'http://127.0.0.1:4173', {
     width: 1280,
     height: 900,
@@ -773,11 +784,11 @@ test('all component manuals reflow at actual 400% Chromium browser zoom', async 
     keyboardScrollLeft: number;
   }[] = [];
   try {
-    await page.goto(`/storybook/iframe.html?id=${entries[0].id}&viewMode=docs`);
+    await page.goto(`/storybook/iframe.html?id=${manuals[0].id}&viewMode=docs`);
     await expect(page.locator('.hf-docs')).toBeVisible();
     const zoom = await zoomBrowser.setZoom(4);
     expect(zoom).toBeCloseTo(4, 3);
-    for (const { tag, id } of entries) {
+    for (const { tag, id } of manuals) {
       await page.goto(`/storybook/iframe.html?id=${id}&viewMode=docs`);
       const select = page.getByRole('combobox', { name: 'Documentation framework' });
       await expect(select).toBeVisible();
@@ -837,8 +848,8 @@ test('all component manuals reflow at actual 400% Chromium browser zoom', async 
       path: reportPath,
       contentType: 'application/json',
     });
-    expect(results).toHaveLength(entries.length * 4);
-    expect(scrollRegions.length).toBeGreaterThanOrEqual(entries.length);
+    expect(results).toHaveLength(manuals.length * 4);
+    expect(scrollRegions.length).toBeGreaterThanOrEqual(manuals.length);
     expect(errors).toEqual([]);
     expect(
       results.filter(
@@ -849,4 +860,4 @@ test('all component manuals reflow at actual 400% Chromium browser zoom', async 
   } finally {
     await context.close();
   }
-});
+}

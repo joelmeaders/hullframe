@@ -4,6 +4,7 @@
 
 - feat(instrumentation): add charts, displays, and an operations center
 - perf(instrumentation): reuse chart paths and skip updates to paused event lists
+- test(docs): check contrast and browser zoom in groups of up to 30 manuals
 - test: check instrument keyboard access, live updates and narrow layouts
 
 ## 0.3.1
