@@ -2,7 +2,9 @@
 
 ## 0.7.0
 
+- feat(hullframe): add terminal, productivity and interaction controls
 - feat(interaction): add 15 controls and a live Control Console
+- ci(release): validate each version in a combined pull request
 - docs(storybook): show how to use the controls in HTML, React, Vue and Angular
 - test(interaction): cover pointer cancellation, keyboard controls, form data and six palettes
 
