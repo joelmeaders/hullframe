@@ -1,6 +1,5 @@
 import { css, html, type PropertyValues } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { styleMap } from 'lit/directives/style-map.js';
 import { baseStyles, HullframeElement } from '../internal/base';
 import { activeElement, observeFloating, recoverFocus } from '../internal/floating';
 
@@ -1058,20 +1057,18 @@ export class TDock extends HullframeElement {
   render() {
     const ordered = this.orderedItems(),
       index = this.order.indexOf(this.selected);
-    const width = this.width ? this.clampDimension(this.width, 'width') : undefined;
-    const height = this.height ? this.clampDimension(this.height, 'height') : undefined;
+    const dimensions =
+      (this.width ? `width:${this.clampDimension(this.width, 'width')}px;` : '') +
+      (this.height ? `height:${this.clampDimension(this.height, 'height')}px;` : '') +
+      (this.availableWidth ? `max-width:${this.availableWidth}px;` : '') +
+      (this.availableHeight ? `max-height:${this.availableHeight}px;` : '');
     return html` <div
         class="dock"
         part="dock"
         role="group"
         aria-label=${this.label?.trim() || 'Dock'}
         tabindex="-1"
-        style=${styleMap({
-          width: width === undefined ? undefined : `${width}px`,
-          height: height === undefined ? undefined : `${height}px`,
-          maxWidth: this.availableWidth ? `${this.availableWidth}px` : undefined,
-          maxHeight: this.availableHeight ? `${this.availableHeight}px` : undefined,
-        })}
+        style=${dimensions}
         @focusin=${this.onFocusIn}
         @focusout=${this.onFocusOut}
         @pointermove=${this.previewDrag}

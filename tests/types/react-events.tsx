@@ -40,6 +40,84 @@ type HandlerEvent<Props, Name extends keyof Props> =
 export type CustomEventContracts = [
   Assert<
     Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TJoystick>, 'onTInput'>,
+      CustomEvent<{ x: number; y: number }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TSlideConfirm>, 'onTConfirm'>,
+      CustomEvent<null>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TDragDrop>, 'onTChange'>,
+      CustomEvent<{ id: string; from: number; to: number; items: { id: string; label: string }[] }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TUnitInput>, 'onTUnit'>,
+      CustomEvent<{ unit: string; value: string }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TDataGrid>, 'onTEdit'>,
+      CustomEvent<{ id: string; key: string; value: string | number }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TQueryBuilder>, 'onTQuery'>,
+      CustomEvent<{ rules: { field: string; operator: string; value: string }[] }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TDropZone>, 'onTFiles'>,
+      CustomEvent<{ files: File[] }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TInspector>, 'onTChange'>,
+      CustomEvent<{ group: string; key: string; value: string | boolean | number }>
+    >
+  >,
+
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TTerminal>, 'onTCommand'>,
+      CustomEvent<{ value: string; command: string; args: string[] }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TCommandInput>, 'onTCommand'>,
+      CustomEvent<{ value: string; command: string; args: string[] }>
+    >
+  >,
+
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TBootSequence>, 'onTComplete'>,
+      CustomEvent<null>
+    >
+  >,
+  Assert<
+    Equal<HandlerEvent<ComponentProps<typeof Barrel.TTypewriter>, 'onTComplete'>, CustomEvent<null>>
+  >,
+
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TConnectionStatus>, 'onTRetry'>,
+      CustomEvent<null>
+    >
+  >,
+  Assert<
+    Equal<
       HandlerEvent<ComponentProps<typeof Barrel.TRadar>, 'onTSelect'>,
       CustomEvent<{ value: string }>
     >

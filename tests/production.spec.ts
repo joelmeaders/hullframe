@@ -1,5 +1,43 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+test('Project Manager shares tasks across the board, schedule, inspector and statistics', async ({
+  page,
+}) => {
+  await page.goto(
+    '/storybook/iframe.html?id=application-project-manager--workspace&viewMode=story',
+  );
+  const app = page.locator('project-manager');
+  const board = app.locator('t-kanban');
+  const schedule = app.locator('t-scheduler');
+  await board.getByRole('combobox', { name: 'Move Verify ground link' }).selectOption('done');
+  await expect(app.locator('t-stat[label="Complete"]')).toContainText('2');
+  await expect(app.getByLabel('Task name')).toHaveValue('Verify ground link');
+  await schedule.getByRole('button', { name: /Add on 2026-12-16/ }).click();
+  const name = app.getByLabel('Task name');
+  await expect(name).toBeFocused();
+  await name.fill('Review telemetry');
+  await name.press('Tab');
+  await expect(board.getByRole('button', { name: 'Review telemetry', exact: true })).toBeVisible();
+  await expect(schedule.getByRole('button', { name: 'Review telemetry' })).toBeVisible();
+  await expect(app.locator('t-stat[label="Progress"]')).toContainText('40');
+});
+test('Control Console updates the signal and restores output after a confirmed reset', async ({
+  page,
+}) => {
+  await page.goto(
+    '/storybook/iframe.html?id=application-control-console--workspace&viewMode=story',
+  );
+  const app = page.locator('control-console');
+  const slider = app.getByRole('slider', { name: /Frequency/ });
+  await slider.press('ArrowUp');
+  await expect(app.locator('t-segment-display')).toContainText('0445');
+  await app.getByRole('button', { name: /Mute/ }).click();
+  await expect(app).toContainText('RMS 0.0%');
+  await app.getByRole('button', { name: 'Reset console' }).click();
+  await app.getByRole('button', { name: /Confirm · Reset console/ }).click();
+  await expect(slider).toHaveValue('440');
+  await expect(app).toContainText(/RMS [1-9]/);
+});
 const componentTags: string[] = JSON.parse(
   readFileSync(new URL('../dist/catalog.json', import.meta.url), 'utf8'),
 ).map((component: { tagName: string }) => component.tagName);
@@ -307,5 +345,33 @@ test('Operations Center keeps the selected station and clock in sync at phone wi
   await expect(demo.locator('time')).not.toHaveText('12:01:25 UTC');
   await demo.getByRole('button', { name: /Pause simulation/i }).click();
   await expect(demo.getByRole('button', { name: /Step/i })).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test('Developer Workbench routes commands to logs, packet views and retry at phone width', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto(
+    '/storybook/iframe.html?id=application-developer-workbench--workspace&viewMode=story',
+  );
+  const app = page.locator('developer-workbench');
+  const input = app.getByRole('textbox', { name: 'Command' });
+  const run = async (value: string) => {
+    await input.fill(value);
+    await input.press('Enter');
+  };
+  await run('ping');
+  await expect(app.getByRole('log')).toContainText('Reply from Aurora');
+  await expect(app.getByRole('listitem').last()).toContainText('Packet 43');
+  await run('inspect hex');
+  await expect(app.getByRole('tab', { name: 'Hex' })).toHaveAttribute('aria-selected', 'true');
+  await expect(app.getByText('00000000')).toBeVisible();
+  await run('disconnect');
+  await app.getByRole('button', { name: 'Retry' }).click();
+  await expect(app.getByRole('log')).toContainText('Relay connected.');
+  await app.getByRole('button', { name: /start stream/i }).click();
+  await expect(app.getByRole('listitem').last()).not.toContainText('Link restored');
+  await app.getByRole('button', { name: /stop stream/i }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

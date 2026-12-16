@@ -1,5 +1,4 @@
 import { css, html, nothing, type PropertyValues } from 'lit';
-import { ifDefined } from 'lit/directives/if-defined.js';
 import { FormControl, fieldStyles } from '../internal/form-control';
 import { observeFloating } from '../internal/floating';
 import type { SelectOption } from './select';
@@ -276,7 +275,7 @@ export class TCombobox extends FormControl {
             aria-expanded=${this.open && hasList ? 'true' : 'false'}
             aria-controls=${hasList ? 'options' : nothing}
             aria-autocomplete="list"
-            aria-activedescendant=${ifDefined(this.open && hasList && this.active >= 0 ? `option-${this.active}` : undefined)}
+            aria-activedescendant=${this.open && hasList && this.active >= 0 ? `option-${this.active}` : nothing}
             aria-describedby="help"
             aria-invalid=${this.hasVisibleError ? 'true' : 'false'}
             @input=${this.handleInput}

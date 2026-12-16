@@ -1,6 +1,16 @@
 # Accessibility evaluation
 
-Hullframe targets WCAG 2.2 Level AA for its 57 browser components and shipped themes. This is an engineering target, not a conformance claim. Component checks cannot establish conformance for an application that uses the library. Application content, labels, navigation, validation, timing, and workflows also require evaluation. Use the [WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) as the normative reference.
+Hullframe targets WCAG 2.2 Level AA for all 121 browser components and shipped themes. This is an engineering target, not a conformance claim. Component checks cannot establish conformance for an application that uses the library. Application content, labels, navigation, validation, timing, and workflows also require evaluation. Use the [WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) as the normative reference.
+
+## Productivity review, 2026-12-15
+
+In Chromium 153 on Windows, a visual review of Project Manager at 1440 and 320 CSS pixels showed the board, inspector, schedule and statistics without page overflow. At 320 pixels the columns stacked. A browser check moved a task to Complete, added one from the schedule and edited its name. Focus reached the new task name and both views reflected the edit.
+
+Chromium, Firefox and WebKit checks covered card focus, wizard errors, list navigation across 50,000 rows, and narrow layouts. The catalog passed actual 400% zoom in Chromium after virtual list rows gained room to wrap. Chromium also checked the 13 example components in all six palettes with axe. These checks used no screen reader. Manual NVDA and VoiceOver checks remain pending.
+
+## Earlier reviews
+
+On 2026-12-15, a visual review of the installed 0.5.1 bundle in Chromium 153 on Windows checked a 320 CSS pixel viewport. The grid stacked the fields, the dock fit the page, and the split pane kept its full focus outline after an arrow key resize. Automated checks confirmed that clearing field limits and capture hints removed the native attributes. Escape cleared the combobox's active option. The browser parsed equivalent source and packaged style rules for all 93 components in Chromium, Firefox and WebKit. This review used no screen reader. NVDA and VoiceOver checks remain pending.
 
 The 2026-09-26 Dock addition uses a named group with native Tab order. Its single row or column accepts existing custom elements and native controls. Editing requires an explicit action. Each drag handle also opens a native settings alternative with Enter or Space. Users can reorder with buttons, select a physical edge, and enter both dimensions. Move and resize handles also support arrow keys. Native `hr` elements retain separator semantics. Private slots change the rendered order without moving application-owned elements or resetting their state.
 
@@ -431,6 +441,24 @@ The library disables glow and texture under `prefers-contrast: more` and forced 
 Use a physical touch device to operate compact controls, menus, tabs, pagination, and dismiss actions. Check target size and spacing against the 24 by 24 CSS pixel requirement or an applicable exception. Confirm scrolling does not trigger an unintended action. See [Target Size Minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
 
 ## Manual evidence register
+
+### Advanced Interaction on 2026-12-16
+
+In Chromium on Windows, I reviewed the Control Console at 1360 and 320 CSS pixels. The panels stacked at 320 pixels without horizontal page scrolling. I checked that an arrow key changed the frequency display, Mute reduced the peak to zero and a confirmed reset restored 440 Hz.
+
+The controls include native sliders, move buttons and a two-press alternative to sliding. The catalog passed the automated 400% Chromium browser zoom check. Manual checks with screen readers, physical touch devices and 400% browser zoom in the console remain open.
+
+Axe could not assess the selected toggle check mark or the stepper minus sign in any palette. Separate checks of the rendered colors in Chromium, Firefox and WebKit measured minimum contrast ratios of 7.28:1 and 10.59:1, respectively.
+
+### Terminal Experience on 2026-12-15
+
+On Windows, I reviewed the Developer Workbench in Chromium at 1280 pixels in Amber and 320 pixels in Paper. I checked command output, the side-by-side diff and the stacked phone layout. Playwright drove the console, packet views, disconnection, retry and simulated stream.
+
+At 320 pixels, axe could not determine the background of some log text at the edge of the scrolling panel. The computed text colors against the log background measured at least 6.47:1 across the six palettes. Review the partially visible rows at the scroll boundary with magnification. The automated checks do not establish screen-reader support.
+
+The first target-size check found 14-pixel-wide JSON buttons. Toggle and select buttons now have a minimum width and height of 30 pixels. Chromium, Firefox and WebKit checked target spacing, narrow reflow, text enlargement and selected-key focus during live updates. Chromium also checked the 93-component catalog at actual 400% browser zoom.
+
+Manual checks with NVDA and Firefox on Windows, VoiceOver and Safari on macOS, and physical touch devices remain open. Check spoken command responses, path selection, pause and replay. Confirm that the complete typewriter message is read once.
 
 ### Entrance contrast and resizing on 2026-12-15
 

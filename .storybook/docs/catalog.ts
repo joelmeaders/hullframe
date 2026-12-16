@@ -56,6 +56,672 @@ const field = (
   ...extra,
 });
 export const guides: Record<string, ComponentGuide> = {
+  't-dial': field(
+    'Set a numeric value with a rotary dial.',
+    { label: 'Frequency', name: 'frequency', value: '62', min: 0, max: 100, step: '1' },
+    ['Turn the pointer on the face or use the slider. Choose min, max and step to set limits.'],
+  ),
+  't-knob': field(
+    'Adjust a compact rotary control.',
+    { label: 'Gain', name: 'gain', value: '40', min: 0, max: 100, step: '5' },
+    ['Set step to any for continuous control. Use the slider for precise keyboard adjustment.'],
+  ),
+  't-fader': field(
+    'Mix levels with a horizontal or vertical slider.',
+    { label: 'Volume', name: 'volume', value: '70', vertical: false },
+    ['Use vertical for a bottom-to-top scale. Arrow keys adjust one step.'],
+  ),
+  't-joystick': {
+    purpose: 'Steer two axes with optional spring return.',
+    usage: ['Each axis ranges from -100 to 100. Set autoCenter to return to zero after release.'],
+    accessibility: ['Use the two named sliders or the Center button instead of dragging.'],
+    example: { props: { label: 'Pan', x: -24, y: 36, autoCenter: true } },
+    event: {
+      name: 't-input',
+      read: 'detail',
+      description: 'Use x and y for live movement. Listen for t-change when the user commits.',
+    },
+  },
+  't-xy-pad': {
+    purpose: 'Choose a pair of coordinates.',
+    usage: ['Press or drag within the pad. Positive X points right. Positive Y points up.'],
+    accessibility: ['Use the sliders to set each coordinate independently. Center resets both.'],
+    example: { props: { label: 'Focus', x: 28, y: -16 } },
+    event: {
+      name: 't-change',
+      read: 'detail',
+      description: 'Read x and y from -100 to 100. Listen for t-input for previews.',
+    },
+  },
+  't-toggle-button': {
+    purpose: 'Switch a persistent action on or off.',
+    usage: ['Set pressed for the initial state. Use the default slot to replace the text.'],
+    accessibility: ['Keep the action name stable. Space or Enter toggles the pressed state.'],
+    example: { props: { label: 'Monitor', pressed: true } },
+    event: { name: 't-change', read: 'detail', description: 'Read the pressed boolean.' },
+  },
+  't-toggle-group': {
+    purpose: 'Select one or more independent modes.',
+    usage: [
+      'Set multiple to allow several choices. Use unique option values. Activating a selected option clears it.',
+    ],
+    accessibility: ['Tab between enabled choices and use Space to toggle one.'],
+    example: {
+      props: {
+        label: 'Channels',
+        multiple: true,
+        options: [
+          { value: 'a', label: 'Alpha' },
+          { value: 'b', label: 'Bravo' },
+          { value: 'c', label: 'Charlie', disabled: true },
+        ],
+        values: ['a'],
+      },
+    },
+    event: {
+      name: 't-change',
+      read: 'detail',
+      description: 'Read the selected identifiers in values.',
+    },
+  },
+  't-slide-confirm': {
+    purpose: 'Require a deliberate confirmation.',
+    usage: [
+      'Drag the handle to the right edge and release. Only a completed gesture triggers the action.',
+    ],
+    accessibility: [
+      'Activate the button twice without dragging. Escape or Cancel stops confirmation.',
+    ],
+    example: { props: { label: 'Reset console' } },
+    event: {
+      name: 't-confirm',
+      read: 'detail',
+      description: 'Run the confirmed action. The event has no payload.',
+    },
+  },
+  't-stepper': field(
+    'Adjust a number with compact step buttons.',
+    { label: 'Channels', name: 'channels', value: '4', min: '1', max: '16', step: '1' },
+    ['Set min, max and step. Type a value, use arrow keys, or press a named step button.'],
+  ),
+  't-hotkey-input': field(
+    'Record a keyboard shortcut.',
+    { label: 'Open monitor', name: 'shortcut', value: 'Shift+M', reserved: ['Alt+P'] },
+    [
+      'Focus the field and press a combination. List shortcuts already in use in reserved. Tab leaves the field. Delete clears it. The application registers the shortcut.',
+    ],
+  ),
+  't-pin-input': field(
+    'Enter a PIN or one-time code.',
+    { label: 'Verification code', name: 'code', length: 6, value: '', required: true },
+    [
+      'Set length for the digit count. Pasting keeps digits and leading zeros. Use masked to hide a PIN. Avoid logging codes.',
+    ],
+    { event: undefined },
+  ),
+  't-duration-input': field(
+    'Enter a duration down to milliseconds.',
+    { label: 'Run time', name: 'duration', value: '01:30:00.250' },
+    [
+      'Use hours:minutes:seconds with an optional fraction of up to three digits. Hours may exceed 23. Read milliseconds for a numeric total.',
+    ],
+  ),
+  't-unit-input': field(
+    'Pair a numeric quantity with a measurement unit.',
+    { label: 'Distance', name: 'distance', value: '12', unit: 'km', units: ['m', 'km', 'mi'] },
+    [
+      'Set units and the initial unit. Changing the unit keeps the number. Listen for t-unit to convert it in your app. The form submits distance and distance-unit in this example.',
+    ],
+  ),
+  't-inline-edit': {
+    purpose: 'Edit a text value in place.',
+    usage: [
+      'Activate Edit to open a draft. Save commits the new value. Listen for t-cancel when a draft is discarded.',
+    ],
+    accessibility: ['Press Enter to save or Escape to cancel. Focus returns to Edit.'],
+    example: { props: { label: 'Preset', value: 'Night shift', required: true } },
+    event: { name: 't-save', read: 'detail', description: 'Store the new string in value.' },
+  },
+  't-drag-drop': {
+    purpose: 'Reorder items with a pointer or keyboard.',
+    usage: [
+      'Supply stable IDs. Drag the grip onto another row and release. Dropping outside cancels the move.',
+    ],
+    accessibility: [
+      'Use the named Up and Down buttons without dragging. A status message announces the new position.',
+    ],
+    example: {
+      props: {
+        label: 'Signal chain',
+        items: [
+          { id: 'in', label: 'Input' },
+          { id: 'eq', label: 'Equalizer' },
+          { id: 'out', label: 'Output' },
+        ],
+      },
+    },
+    event: {
+      name: 't-change',
+      read: 'detail',
+      description: 'Read the moved ID, from and to indices, and reordered items.',
+    },
+  },
+  't-data-grid': {
+    purpose: 'Edit, sort and group a table of records.',
+    usage: [
+      'Give rows unique IDs and match column keys to record properties. Mark editable columns. The grid shows 25 rows per page. Pin a column in wide layouts.',
+    ],
+    accessibility: [
+      'Tab to the column button to sort. Use arrow keys on the width slider. Scroll the table on narrow screens.',
+    ],
+    example: {
+      props: {
+        label: 'Assignments',
+        columns: [
+          { key: 'task', label: 'Task', editable: true },
+          { key: 'team', label: 'Team' },
+          { key: 'hours', label: 'Hours', editable: true },
+        ],
+        rows: [
+          { id: 'A1', task: 'Map orbit', team: 'Ops', hours: 8 },
+          { id: 'B2', task: 'Check relay', team: 'Research', hours: 4 },
+          { id: 'C3', task: 'Link station', team: 'Ops', hours: 12 },
+        ],
+      },
+    },
+    event: {
+      name: 't-edit',
+      description: 'Save the changed row ID, column key and typed value.',
+      read: 'detail',
+    },
+  },
+  't-virtual-list': {
+    purpose: 'Read large text collections without mounting every row.',
+    usage: [
+      'Supply strings and replace the array for live updates. The window includes nearby rows.',
+    ],
+    accessibility: ['Use the row number to jump. Activate a row to read its full text.'],
+    example: {
+      props: {
+        label: 'Log entries',
+        items: [
+          'Packet 1 · relay online',
+          'Packet 2 · relay online',
+          'Packet 3 · relay online',
+          'Packet 4 · relay online',
+          'Packet 5 · relay online',
+          'Packet 6 · relay online',
+          'Packet 7 · relay online',
+          'Packet 8 · relay online',
+          'Packet 9 · relay online',
+          'Packet 10 · relay online',
+          'Packet 11 · relay online',
+          'Packet 12 · relay online',
+          'Packet 13 · relay online',
+          'Packet 14 · relay online',
+          'Packet 15 · relay online',
+          'Packet 16 · relay online',
+          'Packet 17 · relay online',
+          'Packet 18 · relay online',
+        ],
+      },
+    },
+    event: { name: 't-select', description: 'Read the zero-based index and text.', read: 'detail' },
+  },
+  't-file-explorer': {
+    purpose: 'Browse and rename files in an application directory.',
+    usage: [
+      'Give every entry a unique ID. A parent ID links it to a folder. Omit parent at the root. Select an entry to rename it.',
+    ],
+    accessibility: [
+      'Use Open and Up to navigate. Tile view changes the layout. Duplicate names trigger a message.',
+    ],
+    example: {
+      props: {
+        items: [
+          { id: 'ops', name: 'Operations', folder: true },
+          { id: 'log', name: 'report.log', parent: 'ops' },
+          { id: 'read', name: 'notes.txt' },
+        ],
+        view: 'list',
+      },
+    },
+    event: {
+      name: 't-rename',
+      description: 'Persist the new name by ID. Listen for t-select to open files.',
+      read: 'detail',
+    },
+  },
+  't-drop-zone': {
+    purpose: 'Collect files for an application upload.',
+    usage: [
+      'Use multiple to allow a batch. Start the upload in your application and set progress from 0 to 100.',
+    ],
+    accessibility: [
+      'Keep the native browse control available as a keyboard alternative to dropping files.',
+    ],
+    example: { props: { label: 'Add project files', multiple: true } },
+    event: {
+      name: 't-files',
+      description: 'Read the files array and handle the upload.',
+      read: 'detail',
+    },
+  },
+  't-kanban': {
+    purpose: 'Move work between project stages.',
+    usage: [
+      'Use unique IDs. Each card references a column. Listen for t-select to inspect a card.',
+    ],
+    accessibility: ['Choose a destination or use Up and Down. The board announces moves.'],
+    example: {
+      props: {
+        columns: [
+          { id: 'ready', label: 'Ready' },
+          { id: 'doing', label: 'In progress' },
+          { id: 'done', label: 'Complete' },
+        ],
+        cards: [
+          { id: 'A1', label: 'Map orbit', column: 'ready', description: 'Navigation' },
+          { id: 'B2', label: 'Check relay', column: 'ready', description: 'Telemetry' },
+          { id: 'C3', label: 'Link station', column: 'done' },
+        ],
+      },
+    },
+    event: {
+      name: 't-change',
+      description: 'Store the new cards array and moved card ID.',
+      read: 'detail',
+    },
+  },
+  't-scheduler': {
+    purpose: 'Plan activities by day, week or month.',
+    usage: [
+      'Set ISO dates and optional 24-hour times. Handle t-date to add work and t-select to edit an entry.',
+    ],
+    accessibility: [
+      'Each date button names the full date. The period is announced when you navigate.',
+    ],
+    example: {
+      props: {
+        date: '2026-12-15',
+        view: 'week',
+        entries: [
+          { id: 'A1', date: '2026-12-15', label: 'Map orbit', time: '09:30' },
+          { id: 'B2', date: '2026-12-17', label: 'Check relay', time: '11:00' },
+        ],
+      },
+    },
+    event: { name: 't-change', description: 'Read the new date and view.', read: 'detail' },
+  },
+  't-gantt': {
+    purpose: 'Compare task duration, completion and dependencies.',
+    usage: [
+      'Use inclusive ISO dates. Reference preceding tasks by ID. Set progress from 0 to 100.',
+    ],
+    accessibility: ['Dates, percentages and dependency names accompany the bars.'],
+    example: {
+      props: {
+        tasks: [
+          { id: 'A1', label: 'Map orbit', start: '2026-12-15', end: '2026-12-18', progress: 75 },
+          {
+            id: 'B2',
+            label: 'Check relay',
+            start: '2026-12-19',
+            end: '2026-12-21',
+            progress: 20,
+            dependencies: ['A1'],
+          },
+        ],
+      },
+    },
+    event: { name: 't-select', description: 'Open the selected task by ID.', read: 'detail' },
+  },
+  't-filter-builder': {
+    purpose: 'Group conditions and save filters for later use.',
+    usage: [
+      'Define field keys and allowed operators. Nest AND or OR groups. Listen for t-save and store saved filters in your application.',
+    ],
+    accessibility: [
+      'Use the named fieldsets and Remove buttons. Saving a name again replaces its filter.',
+    ],
+    example: {
+      props: {
+        fields: [
+          { key: 'team', label: 'Team', operators: ['is', 'contains'] },
+          { key: 'hours', label: 'Hours', operators: ['above', 'below'] },
+        ],
+        filter: {
+          match: 'AND',
+          rules: [
+            { field: 'team', operator: 'is', value: 'Ops' },
+            { match: 'OR', rules: [{ field: 'hours', operator: 'above', value: '4' }] },
+          ],
+        },
+      },
+    },
+    event: {
+      name: 't-apply',
+      description: 'Evaluate the filter tree in the application.',
+      read: 'detail',
+    },
+  },
+  't-property-grid': {
+    purpose: 'Edit typed properties in one panel.',
+    usage: [
+      'Use stable field keys. Supply text, numbers or booleans. Add options for a choice or min and max for a number.',
+    ],
+    accessibility: ['Each input uses its field label. Use readonly for locked values.'],
+    example: {
+      props: {
+        label: 'Mission settings',
+        fields: [
+          { key: 'name', label: 'Mission', value: 'Aurora' },
+          { key: 'hours', label: 'Hours', value: 8, min: 0 },
+          { key: 'team', label: 'Team', options: ['Ops', 'Research'], value: 'Ops' },
+          { key: 'active', label: 'Active', value: true },
+        ],
+      },
+    },
+    event: { name: 't-edit', description: 'Save the updated field by key.', read: 'detail' },
+  },
+  't-transfer-list': {
+    purpose: 'Move choices between available and selected lists.',
+    usage: [
+      'Supply unique item IDs. Set values to the initial selected IDs. Disabled entries stay in their list.',
+    ],
+    accessibility: [
+      'Mark entries with Space and activate Add selected or Remove selected. The control announces the count moved.',
+    ],
+    example: {
+      props: {
+        items: [
+          { id: 'A1', label: 'Map orbit' },
+          { id: 'B2', label: 'Check relay' },
+          { id: 'C3', label: 'Link station' },
+        ],
+        values: ['C3'],
+      },
+    },
+    event: { name: 't-change', description: 'Read the selected IDs from values.', read: 'detail' },
+  },
+  't-wizard': {
+    purpose: 'Collect answers one step at a time.',
+    usage: [
+      'Define a prompt for each step. Use required and pattern for validation. Back preserves earlier answers.',
+    ],
+    accessibility: ['Explain each pattern with a hint. Focus follows the active question.'],
+    example: {
+      props: {
+        steps: [
+          { label: 'Project', prompt: 'Project name', required: true },
+          {
+            label: 'Code',
+            prompt: 'Project code',
+            pattern: '[A-Z]{3}',
+            hint: 'Enter three capital letters.',
+            required: true,
+          },
+        ],
+      },
+    },
+    event: {
+      name: 't-finish',
+      description: 'Use the answers array in step order.',
+      read: 'detail',
+    },
+  },
+  't-query-builder': {
+    purpose: 'Build a structured query from application fields.',
+    usage: [
+      'List allowed operators for each key. Add conditions and validate the rules before running them in your app.',
+    ],
+    accessibility: ['Each condition has a numbered group and labeled controls.'],
+    example: {
+      props: {
+        fields: [
+          { key: 'team', label: 'Team', operators: ['is', 'contains'] },
+          { key: 'hours', label: 'Hours', operators: ['above', 'below'] },
+        ],
+        rules: [{ field: 'team', operator: 'is', value: 'Ops' }],
+      },
+    },
+    event: {
+      name: 't-query',
+      description: 'Read rules containing field, operator and value.',
+      read: 'detail',
+    },
+  },
+  't-inspector': {
+    purpose: 'Inspect grouped settings for the selected object.',
+    usage: ['Choose unique group labels. Give every property a stable key and a typed value.'],
+    accessibility: [
+      'Use short group names and meaningful labels. Keep the groups in reading order.',
+    ],
+    example: {
+      props: {
+        groups: [
+          {
+            label: 'Project',
+            fields: [
+              { key: 'name', label: 'Mission', value: 'Aurora' },
+              { key: 'hours', label: 'Hours', value: 8, min: 0 },
+            ],
+          },
+          {
+            label: 'Routing',
+            fields: [
+              { key: 'team', label: 'Team', options: ['Ops', 'Research'], value: 'Ops' },
+              { key: 'active', label: 'Active', value: true },
+            ],
+          },
+        ],
+      },
+    },
+    event: {
+      name: 't-change',
+      description: 'Apply the new value by group and key.',
+      read: 'detail',
+    },
+  },
+  't-terminal': {
+    purpose: 'Run application commands and read a transcript.',
+    usage: [
+      'Supply suggestions and output. Call write(text) to append a response or clear() to reset the transcript. The default limit is 500 entries. Listen for t-command and handle each command in your app.',
+    ],
+    accessibility: [
+      'Give the transcript a label. Output is announced politely. Keep high-volume traffic in a log viewer.',
+    ],
+    example: {
+      props: {
+        label: 'Relay console',
+        prompt: 'relay >',
+        suggestions: ['help', 'status', 'inspect node', 'inspect link', 'clear'],
+        output: ['Relay console ready.', 'Type ins to see suggestions.'],
+      },
+    },
+    event: {
+      name: 't-command',
+      read: 'detail.command',
+      description:
+        'Read the submitted value, command and args from event.detail. The console never executes shell commands.',
+    },
+  },
+  't-command-input': {
+    purpose: 'Edit a command with suggestions and history.',
+    usage: [
+      'Enter submits the line. Single or double quotes keep spaces in one argument. Replace history with up to 100 earlier lines, oldest first.',
+    ],
+    accessibility: [
+      'Use Up and Down for history. Right completes the first matching suggestion at the end of the line. Escape restores a draft or clears the line.',
+    ],
+    example: {
+      props: {
+        label: 'Command',
+        prompt: 'orbit $',
+        suggestions: ['inspect node', 'inspect link', 'status', 'help'],
+        history: ['help', 'status'],
+      },
+    },
+    event: {
+      name: 't-command',
+      read: 'detail.value',
+      description:
+        'Read value, command and args from event.detail. Handle the command in the application.',
+    },
+  },
+  't-log-viewer': {
+    purpose: 'Inspect a stream of timestamped messages.',
+    usage: [
+      'Replace entries with unique IDs in time order. Search messages or choose a severity. Follow moves to the newest entry. Choose Older entries to load 100 more rows.',
+    ],
+    accessibility: [
+      'Pause to hold the current snapshot while you search. The scroll area is keyboard accessible. New rows do not trigger speech.',
+    ],
+    example: {
+      props: {
+        label: 'Relay logs',
+        entries: [
+          { id: '1', time: '12:40:01', level: 'INFO', message: 'Relay ready' },
+          { id: '2', time: '12:40:03', level: 'WARN', message: 'High latency' },
+          { id: '3', time: '12:40:04', level: 'ERROR', message: 'Packet lost' },
+        ],
+        follow: true,
+      },
+    },
+  },
+  't-code-block': {
+    purpose: 'Read and copy a source listing.',
+    usage: [
+      'Use text for plain code or js, ts or json for basic token coloring. Set numbers and pass one-based line numbers in highlighted.',
+    ],
+    accessibility: [
+      'Highlighted lines have an edge marker and a spoken label. Copy code requires clipboard permission in a secure context.',
+    ],
+    example: {
+      props: {
+        label: 'relay.ts',
+        language: 'ts',
+        numbers: true,
+        highlighted: [2],
+        code: 'export function relay(id: string) {\n  return "Connected to " + id;\n}',
+      },
+    },
+  },
+  't-diff-viewer': {
+    purpose: 'Compare two versions of text.',
+    usage: [
+      'Pass original and modified strings. Use split for two columns. Large replacements may appear as one change.',
+    ],
+    accessibility: [
+      'Use Previous and Next to move between changes. Signs and text identify added and removed lines. Narrow panels use one column.',
+    ],
+    example: {
+      props: {
+        original: 'mode = standby\nrate = 20\nhost = relay\nretry = false',
+        modified: 'mode = active\nrate = 20\nhost = relay\nretry = true',
+        split: false,
+      },
+    },
+  },
+  't-json-viewer': {
+    purpose: 'Explore JSON values and copy a property path.',
+    usage: [
+      'Pass JSON data. Expand a branch or search paths, including collapsed branches. Select a key and use Copy path.',
+    ],
+    accessibility: [
+      'Use Toggle to expand or collapse a branch. The selected path is announced and stays visible when you filter.',
+    ],
+    example: {
+      props: {
+        data: { station: 'Vega', link: { state: 'ready', latency: 24 }, channels: ['A', 'B'] },
+      },
+    },
+  },
+  't-hex-viewer': {
+    purpose: 'Inspect bytes in hexadecimal and ASCII.',
+    usage: [
+      'Pass an array of bytes or a Uint8Array. The offset selects a 128-byte page. A dot represents a nonprintable byte.',
+    ],
+    accessibility: [
+      'Use Previous and Next for pages. Focus the region to scroll horizontally and keep byte columns aligned.',
+    ],
+    example: {
+      props: {
+        bytes: [72, 85, 76, 76, 70, 82, 65, 77, 69, 0, 18, 23, 241, 65, 66, 67, 10, 13],
+        offset: 0,
+      },
+    },
+  },
+  't-ascii-art': {
+    purpose: 'Display text artwork with a description.',
+    usage: ['Keep the spaces and line breaks in art. The font scales to fit the available width.'],
+    accessibility: [
+      'Provide a description that conveys the meaning of the picture. Wide art can scroll.',
+    ],
+    example: {
+      props: {
+        description: 'Mountain peaks under two stars',
+        art: '        *            +\n       /\\       /\\\n      /  \\  /\\/  \\\n ____/    \\/      \\____',
+      },
+    },
+  },
+  't-boot-sequence': {
+    purpose: 'Play a startup sequence with progress.',
+    usage: [
+      'Pass an ordered list of messages. Set interval in milliseconds. Zero shows the final result.',
+    ],
+    accessibility: [
+      'Pause, resume, skip or replay. Reduced motion shows the finished sequence immediately.',
+    ],
+    example: {
+      props: {
+        label: 'Initialize relay',
+        messages: ['Verify local configuration', 'Load channel map', 'Connect to relay', 'Ready'],
+        interval: 600,
+      },
+    },
+    event: {
+      name: 't-complete',
+      read: 'detail',
+      description: 'Playback ended or the user skipped it. No payload is required.',
+    },
+  },
+  't-typewriter': {
+    purpose: 'Reveal a message one character at a time.',
+    usage: ['Set speed in milliseconds per character. Set it to zero to show the full message.'],
+    accessibility: [
+      'The complete text is available to screen readers. Pause or finish at any time. Reduced motion displays the full text.',
+    ],
+    example: { props: { text: 'Telemetry restored. All stations are online.', speed: 55 } },
+    event: {
+      name: 't-complete',
+      read: 'detail',
+      description: 'Playback ended or the user finished it. No payload is required.',
+    },
+  },
+  't-keyboard-shortcut': {
+    purpose: 'Show a shortcut for the current platform.',
+    usage: [
+      'Use Mod for Command on Apple devices or Ctrl elsewhere. Set platform to auto, mac or pc.',
+    ],
+    accessibility: ['The shortcut has a plain text equivalent. Your app must handle the keys.'],
+    example: { props: { keys: ['Mod', 'Shift', 'P'], platform: 'auto' } },
+  },
+  't-connection-status': {
+    purpose: 'Show a connection state and request a retry.',
+    usage: [
+      'Set state to connecting, connected, degraded, disconnected or reconnecting. Update attempt as your app retries.',
+    ],
+    accessibility: [
+      'Status changes are announced politely. Retry is available for degraded or disconnected links.',
+    ],
+    example: { props: { label: 'Relay', state: 'disconnected', attempt: 2 } },
+    event: {
+      name: 't-retry',
+      read: 'detail',
+      description: 'Start a new connection attempt in the app. The event has no payload.',
+    },
+  },
   't-sparkline': {
     purpose: 'Compare recent samples against a limit.',
     usage: ['Set values in time order. The dashed line marks the threshold.'],

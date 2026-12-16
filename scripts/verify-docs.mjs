@@ -305,7 +305,11 @@ const server = createServer(async (request, response) => {
     const content = await readFile(file);
     response.setHeader(
       'Content-Type',
-      file.endsWith('.js') ? 'text/javascript' : file.endsWith('.css') ? 'text/css' : 'text/html',
+      file.endsWith('.js')
+        ? 'text/javascript'
+        : file.endsWith('.css')
+          ? 'text/css'
+          : 'text/html; charset=utf-8',
     );
     response.end(content);
   } catch {
@@ -453,7 +457,10 @@ async function verifyFormModel(page, base, framework, tag) {
       await host.getByRole('option', { name: option.label, exact: true }).click();
     }
     userValue = option.value;
-  } else if (tag === 't-range') {
+  } else if (tag === 't-hotkey-input') {
+    await host.locator('input').press('Shift+K');
+    userValue = 'Shift+K';
+  } else if (['t-range', 't-dial', 't-fader', 't-knob'].includes(tag)) {
     await host.locator('input').press('ArrowRight');
     userValue = String(Number(initial) + Number(props.step ?? 1));
   } else if (tag === 't-tags-input') {
@@ -466,6 +473,10 @@ async function verifyFormModel(page, base, framework, tag) {
     userValue = '2026-09-25/2026-10-02';
   } else {
     const textValues = {
+      't-pin-input': '012345',
+      't-duration-input': '12:15:00.123',
+      't-unit-input': '24',
+      't-stepper': '6',
       't-input': 'DOCUMENTED MODEL',
       't-textarea': 'The framework model receives edited mission notes.',
       't-password-input': 'documentation-password',
@@ -637,6 +648,17 @@ try {
       if (tag === 't-input') {
         await page.getByRole('textbox', { name: 'Callsign', exact: false }).fill('DOCUMENTED');
         assert.equal(await page.locator(tag).evaluate((el) => el.value), 'DOCUMENTED');
+      }
+      if (tag === 't-terminal' || tag === 't-command-input') {
+        const field = page.locator(tag).getByRole('textbox');
+        const logged = page.waitForEvent('console', {
+          predicate: (message) => message.text() === 'status',
+          timeout: 5000,
+        });
+        await field.fill('status');
+        await field.press('Enter');
+        await logged;
+        assert.equal(await field.inputValue(), '');
       }
       if (tag === 't-radar') {
         const logged = page.waitForEvent('console', {

@@ -64,32 +64,24 @@ const rewrite = (value) => {
   }
 };
 rewrite(manifest);
-await writeFile('dist/custom-elements.json', JSON.stringify(manifest, null, 2) + '\n');
+await writeFile('dist/custom-elements.json', JSON.stringify(manifest) + '\n');
 await writeFile(
   'dist/catalog.json',
-  JSON.stringify(
-    elements.map(({ name, tagName, path }) => ({ name, tagName, path })),
-    null,
-    2,
-  ) + '\n',
+  JSON.stringify(elements.map(({ name, tagName, path }) => ({ name, tagName, path }))) + '\n',
 );
 await writeFile(
   'dist/vscode.html-custom-data.json',
-  JSON.stringify(
-    {
-      version: 1.1,
-      tags: elements.map((element) => ({
-        name: element.tagName,
-        description: element.description ?? '',
-        attributes: (element.attributes ?? []).map((attribute) => ({
-          name: attribute.name,
-          description: attribute.description ?? attribute.type?.text ?? '',
-        })),
+  JSON.stringify({
+    version: 1.1,
+    tags: elements.map((element) => ({
+      name: element.tagName,
+      description: element.description ?? '',
+      attributes: (element.attributes ?? []).map((attribute) => ({
+        name: attribute.name,
+        description: attribute.description ?? attribute.type?.text ?? '',
       })),
-    },
-    null,
-    2,
-  ) + '\n',
+    })),
+  }) + '\n',
 );
 
 await mkdir('src/adapters/react', { recursive: true });

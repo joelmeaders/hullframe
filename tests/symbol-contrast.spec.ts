@@ -30,12 +30,18 @@ test('axe-incomplete symbols retain rendered contrast in every palette', async (
       <t-alert variant="success">Saved</t-alert>
       <t-alert variant="warning">Check this</t-alert>
       <t-alert variant="danger">Stop</t-alert>
+      <t-stepper label="Count" value="4"></t-stepper>
+      <t-toggle-group label="Modes"></t-toggle-group>
       <t-steps label="Mission steps"></t-steps>
       <t-menu label="Actions"></t-menu>
       <t-tree label="Files"></t-tree>
       <t-calendar label="Mission date" value="2026-09-25" month="2026-09"></t-calendar>
       <t-table caption="Mission records"></t-table>
       <button class="t-native" type="button">Native action</button>`;
+    Object.assign(element.querySelector('t-toggle-group')!, {
+      options: [{ label: 'Scan', value: 'scan' }],
+      values: ['scan'],
+    });
     (element.querySelector('t-steps') as import('../src').TSteps).items = [
       { id: 'configure', label: 'Configure', status: 'complete' },
       { id: 'review', label: 'Review', status: 'pending' },
@@ -54,6 +60,13 @@ test('axe-incomplete symbols retain rendered contrast in every palette', async (
   await expect(page.locator('t-table td').first()).toBeVisible();
 
   const targets = [
+    { name: 'stepper decrease', host: 't-stepper', selector: 'button[part=decrease]', minimum: 3 },
+    {
+      name: 'selected toggle',
+      host: 't-toggle-group',
+      selector: '[aria-pressed=true] span',
+      minimum: 3,
+    },
     {
       name: 'number decrease',
       host: 't-number-input',

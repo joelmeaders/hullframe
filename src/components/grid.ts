@@ -1,5 +1,4 @@
 import { css, html } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
 import { baseStyles, HullframeElement } from '../internal/base';
 /**
  * Auto-fitting grid. Set columns for a fixed maximum; it collapses at narrow container widths.
@@ -45,7 +44,7 @@ export class TGrid extends HullframeElement {
     return html`<div
       class=${columns ? 'layout fixed' : 'layout'}
       part="layout"
-      style=${styleMap({ '--_columns': String(columns || 1) })}
+      style="--_columns: ${columns || 1}"
     >
       <slot></slot>
     </div>`;

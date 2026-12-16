@@ -1,6 +1,6 @@
 # Hullframe
 
-Hullframe is a library of 81 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
+Hullframe is a library of 121 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
 
 Storybook is the component guide. It shows how to use each component, lets you try its controls, and includes browser interaction tests. The package also includes typed framework adapters, editor metadata, and optional icon providers. You can install it from a local tarball.
 
@@ -11,6 +11,8 @@ Hullframe uses the [MIT License](LICENSE). The source is public on [GitHub](http
 Read the live [Storybook guide](https://joelmeaders.github.io/hullframe/). Changes to `main` deploy after the GitHub Actions checks pass.
 
 Try the [Operations Center](https://joelmeaders.github.io/hullframe/?path=/story/application-operations-center--dashboard). Select a station on the radar, then run the simulation or step through one second at a time. Use the chart slider to read a sample. Press Escape to return to the latest reading.
+
+In Storybook, open **Application > Developer Workbench**. Run `help` for commands, `ping` for a new packet or `inspect hex` to read its bytes. Run `stream` to receive samples and `stop` to pause them. Use `disconnect` to try the Retry button. The demo uses simulated data. The terminal sends a `t-command` event to your application. It has no shell access.
 
 ## Install from GitHub Packages
 
@@ -156,6 +158,46 @@ Import the optional [image effects stylesheet](docs/image-effects.md) for scanli
 | `t-command-palette`   | Modal command search                            | `commands`, `query`, `heading`, `loading`, `show()`, `close()`, `t-select`                  |
 | `t-steps`             | Ordered step navigation                         | `items`, `value`, `orientation`, `t-select`                                                 |
 | `t-timeline`          | Ordered event history                           | `items`, `label`, `emptyText`                                                               |
+| `t-terminal`          | Run application commands and read a transcript. | `label`, `prompt`, `suggestions`, `output`                                                  |
+| `t-command-input`     | Edit a command with suggestions and history.    | `label`, `prompt`, `suggestions`, `history`                                                 |
+| `t-log-viewer`        | Inspect a stream of timestamped messages.       | `label`, `entries`, `follow`                                                                |
+| `t-code-block`        | Read and copy a source listing.                 | `label`, `language`, `numbers`, `highlighted`, `code`                                       |
+| `t-diff-viewer`       | Compare two versions of text.                   | `original`, `modified`, `split`                                                             |
+| `t-json-viewer`       | Explore JSON values and copy a property path.   | `data`                                                                                      |
+| `t-hex-viewer`        | Inspect bytes in hexadecimal and ASCII.         | `bytes`, `offset`                                                                           |
+| `t-ascii-art`         | Display text artwork with a description.        | `description`, `art`                                                                        |
+| `t-boot-sequence`     | Play a startup sequence with progress.          | `label`, `messages`, `interval`                                                             |
+| `t-typewriter`        | Reveal a message one character at a time.       | `text`, `speed`                                                                             |
+| `t-keyboard-shortcut` | Show a shortcut for the current platform.       | `keys`, `platform`                                                                          |
+| `t-connection-status` | Show a connection state and request a retry.    | `label`, `state`, `attempt`                                                                 |
+| `t-dial`              | Set a numeric value with a rotary dial.         | `label`, `value`, `min`, `max`, `step`                                                      |
+| `t-knob`              | Adjust a compact rotary control.                | `label`, `value`, `min`, `max`, `step`                                                      |
+| `t-fader`             | Mix levels on either axis.                      | `label`, `value`, `vertical`                                                                |
+| `t-joystick`          | Steer two axes with optional spring return.     | `label`, `x`, `y`, `autoCenter`                                                             |
+| `t-xy-pad`            | Choose a pair of coordinates.                   | `label`, `x`, `y`                                                                           |
+| `t-toggle-button`     | Switch a persistent action on or off.           | `label`, `pressed`                                                                          |
+| `t-toggle-group`      | Select one or more independent modes.           | `label`, `multiple`, `options`, `values`                                                    |
+| `t-slide-confirm`     | Require a deliberate confirmation.              | `label`                                                                                     |
+| `t-stepper`           | Adjust a number with compact step buttons.      | `label`, `value`, `min`, `max`, `step`                                                      |
+| `t-hotkey-input`      | Record a keyboard shortcut.                     | `label`, `value`, `reserved`                                                                |
+| `t-pin-input`         | Enter a PIN or one-time code.                   | `label`, `length`, `value`, `required`                                                      |
+| `t-duration-input`    | Enter a duration down to milliseconds.          | `label`, `value`                                                                            |
+| `t-unit-input`        | Enter a number and select its unit.             | `label`, `value`, `unit`, `units`                                                           |
+| `t-inline-edit`       | Edit a text value in place.                     | `label`, `value`, `required`                                                                |
+| `t-drag-drop`         | Reorder items with a pointer or keyboard.       | `label`, `items`                                                                            |
+| `t-data-grid`         | Edit, sort and group a table of records.        | `label`, `columns`, `rows`                                                                  |
+| `t-virtual-list`      | Browse a large text list by row.                | `label`, `items`                                                                            |
+| `t-file-explorer`     | Browse folders and rename files.                | `items`, `view`                                                                             |
+| `t-drop-zone`         | Collect files for an application upload.        | `label`, `multiple`                                                                         |
+| `t-kanban`            | Move work between project stages.               | `columns`, `cards`                                                                          |
+| `t-scheduler`         | Plan activities by day, week or month.          | `date`, `view`, `entries`                                                                   |
+| `t-gantt`             | Compare task timelines and dependencies.        | `tasks`                                                                                     |
+| `t-filter-builder`    | Group conditions and save filters.              | `fields`, `filter`                                                                          |
+| `t-property-grid`     | Edit typed properties in one panel.             | `label`, `fields`                                                                           |
+| `t-transfer-list`     | Move choices between two lists.                 | `items`, `values`                                                                           |
+| `t-wizard`            | Collect answers one step at a time.             | `steps`                                                                                     |
+| `t-query-builder`     | Build a structured query.                       | `fields`, `rules`                                                                           |
+| `t-inspector`         | Edit settings by group.                         | `groups`                                                                                    |
 | `t-sparkline`         | Compare recent samples against a limit.         | `label`, `values`, `threshold`                                                              |
 | `t-line-chart`        | Compare time series at the same instant.        | `label`, `series`, `labels`                                                                 |
 | `t-bar-chart`         | Compare categories side by side or as totals.   | `label`, `series`, `labels`, `horizontal`, `stacked`                                        |
@@ -222,7 +264,7 @@ import '@joelmeaders/hullframe/components/button';
 import '@joelmeaders/hullframe/themes.css';
 ```
 
-To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 81 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
+To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 121 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
 
 The build also creates TypeScript declarations, a Custom Elements Manifest, a component catalog, and VS Code HTML metadata. Storybook reads the generated manifest. See [framework integration](docs/frameworks.md) for editor configuration and [release preparation](docs/releasing.md) for package verification and publication boundaries.
 
@@ -394,7 +436,7 @@ Controls use short state transitions. Overlays use finite entrance effects, whil
 
 Run `npm run size` to measure current gzip and Brotli sizes for individual imports and the full catalog. The measurements include Lit. Theme CSS and fonts are separate.
 
-A selective React button wrapper measures about 8.7 KB, excluding the shared React runtime. Import individual component subpaths to avoid registering the full catalog. Importing and using more exported APIs adds their code.
+A selective React button wrapper measures about 9.4 kB gzipped, excluding the shared React runtime. Import individual component subpaths to avoid registering the full catalog. Importing and using more exported APIs adds their code.
 
 The complete catalog size is reported without a fixed ceiling. Keep features and review growth for unnecessary complexity.
 
@@ -402,7 +444,11 @@ Import guards are 8,500 bytes for one native button and 10,500 for the original 
 
 ## Storybook and verification
 
-Storybook includes stories for all 81 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
+Open Application / Control Console to adjust a simulated signal and see the waveform and level change. The example makes no sound.
+
+Open Application / Project Manager to edit tasks, move cards, change dates and track progress. This example keeps changes in memory.
+
+Storybook includes stories for all 121 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
 
 ```sh
 npm run build

@@ -57,7 +57,9 @@ const escapeHtml = (value: unknown) =>
 export const className = (tag: string) => apiFor(tag)?.name ?? tag;
 const attribute = (tag: string, property: string) =>
   apiFor(tag)?.attributes.find((a) => a.fieldName === property)?.name ?? property;
-const isData = (value: unknown) => value !== null && typeof value === 'object';
+const isData = (value: unknown) =>
+  (value !== null && typeof value === 'object') ||
+  (typeof value === 'string' && value.includes('\n'));
 const componentImports = (node: ExampleNode): string[] => [
   ...new Set([
     ...(node.tag.startsWith('t-') ? [node.tag] : []),

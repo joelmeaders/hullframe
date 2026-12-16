@@ -1,5 +1,4 @@
 import { css, html, type PropertyValues } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
 import { baseStyles, HullframeElement } from '../internal/base';
 import { activeElement } from '../internal/floating';
 
@@ -304,7 +303,7 @@ export class TSplitPane extends HullframeElement {
       primaryLabel = this.primaryLabel?.trim() || 'Primary pane';
     return html`<div
       class="layout"
-      style=${styleMap({ gridTemplateColumns: horizontal ? tracks : 'minmax(0,1fr)', gridTemplateRows: horizontal ? 'minmax(0,1fr)' : tracks })}
+      style="grid-template-columns: ${horizontal ? tracks : 'minmax(0,1fr)'}; grid-template-rows: ${horizontal ? 'minmax(0,1fr)' : tracks}"
     >
       <section
         class="pane"

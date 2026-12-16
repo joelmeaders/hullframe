@@ -15,7 +15,8 @@ Treat one squash merge into main as one update. A source version does not publis
 2. Apply [Semantic Versioning](https://semver.org/). Use a major bump for breaking changes, even before 1.0. Use a minor bump for `feat`. Use a patch bump for `fix`, `perf`, `docs`, `test`, `ci`, `build`, `chore`, `refactor`, `style`, or `revert`. Lead with the largest bump.
 3. Run `npm version minor --no-git-tag-version` for a feature. Use `major` or `patch` for other changes. Commit both version files.
 4. Add a section such as `## 0.2.0` at the top of the [changelog](../CHANGELOG.md). Copy the title into the first bullet. Add one subject per extra bullet. Keep earlier sections intact.
-5. Update the branch if main advances. Check the version again. Squash with the PR title. CI checks the PR against its base and the merged commit against its parent. A failed check blocks deployment and publication.
+5. If a PR combines several updates, keep each version in its own section. CI checks each version in order from the base version. The newest section must start with the PR title.
+6. Update the branch if main advances. Check the version again. Squash with the PR title. CI checks the PR against its base and the merged commit against its parent. A failed check blocks deployment and publication.
 
 ## Local verification
 
@@ -30,7 +31,7 @@ The Angular build uses TypeScript 6.0 and Angular compiler 22.1.
 6. Run `npm pack` to create a local installable tarball.
 
 The external package test installs the tarball outside this repository. It verifies the license, all component exports, and strict NodeNext type resolution.
-It also verifies all 81 React wrapper subpaths, their compatibility with the existing barrel, and retained bundle modules and required dependency closures for every native and React component, including named imports from the React barrel. It tests optional adapter imports, compiles an Angular AOT consumer, and checks standalone browser registration.
+It also verifies all 121 React wrapper subpaths, their compatibility with the existing barrel, and retained bundle modules and required dependency closures for every native and React component, including named imports from the React barrel. It tests optional adapter imports, compiles an Angular AOT consumer, and checks standalone browser registration.
 The test preserves its temporary consumer path in the output for inspection.
 
 The runtime package depends only on Lit. Framework peers are optional and remain outside the core and standalone bundles.

@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.7.0
+
+- feat(hullframe): add terminal, productivity and interaction controls
+- feat(interaction): add 15 controls and a live Control Console
+- ci(release): validate each version in a combined pull request
+- docs(storybook): show how to use the controls in HTML, React, Vue and Angular
+- test(interaction): cover pointer cancellation, keyboard controls, form data and six palettes
+
+## 0.6.0
+
+- feat(productivity): add 13 productivity components and a Project Manager workspace
+- docs(storybook): add productivity guides and examples for HTML, React, Vue and Angular
+- fix(docs): serve example pages as UTF-8
+- test(productivity): cover keyboard workflows, large lists, typed events and six palettes
+
+## 0.5.1
+
+- perf(package): reduce component and package sizes
+- perf(components): bind layout sizes and optional attributes without extra Lit directives
+- build(package): compact static styles, JavaScript and metadata and exclude the build report
+
+## 0.5.0
+
+- feat(terminal): add terminal components and the Developer Workbench
+- perf(terminal): page large inputs and preserve JSON selection during live updates
+- fix(package): isolate the terminal React wrapper from other component imports
+- fix(docs): preserve whitespace in multiline framework examples
+- test(terminal): cover keyboard controls, motion preferences and live data
+
 ## 0.4.1
 
 - fix(a11y): keep text readable throughout entrance animations
