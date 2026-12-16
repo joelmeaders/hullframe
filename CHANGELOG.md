@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- feat(interaction): add 15 controls and a live Control Console
+- docs(storybook): show how to use the controls in HTML, React, Vue and Angular
+- test(interaction): cover pointer cancellation, keyboard controls, form data and six palettes
+
 ## 0.6.0
 
 - feat(productivity): add 13 productivity components and a Project Manager workspace

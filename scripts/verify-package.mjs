@@ -225,6 +225,10 @@ assert(
 );
 // Keep allowed dependencies explicit so an accidental import cannot redefine the expectation.
 const componentDependencies = {
+  dial: ['range'],
+  knob: ['range'],
+  fader: ['range'],
+  stepper: ['number-input', 'input'],
   inspector: ['property-grid'],
   terminal: ['command-input'],
   'code-block': ['copy-button', 'icon'],

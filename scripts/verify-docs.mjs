@@ -457,7 +457,10 @@ async function verifyFormModel(page, base, framework, tag) {
       await host.getByRole('option', { name: option.label, exact: true }).click();
     }
     userValue = option.value;
-  } else if (tag === 't-range') {
+  } else if (tag === 't-hotkey-input') {
+    await host.locator('input').press('Shift+K');
+    userValue = 'Shift+K';
+  } else if (['t-range', 't-dial', 't-fader', 't-knob'].includes(tag)) {
     await host.locator('input').press('ArrowRight');
     userValue = String(Number(initial) + Number(props.step ?? 1));
   } else if (tag === 't-tags-input') {
@@ -470,6 +473,10 @@ async function verifyFormModel(page, base, framework, tag) {
     userValue = '2026-09-25/2026-10-02';
   } else {
     const textValues = {
+      't-pin-input': '012345',
+      't-duration-input': '12:15:00.123',
+      't-unit-input': '24',
+      't-stepper': '6',
       't-input': 'DOCUMENTED MODEL',
       't-textarea': 'The framework model receives edited mission notes.',
       't-password-input': 'documentation-password',

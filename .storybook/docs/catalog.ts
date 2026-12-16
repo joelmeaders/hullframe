@@ -56,6 +56,156 @@ const field = (
   ...extra,
 });
 export const guides: Record<string, ComponentGuide> = {
+  't-dial': field(
+    'Set a numeric value with a rotary dial.',
+    { label: 'Frequency', name: 'frequency', value: '62', min: 0, max: 100, step: '1' },
+    ['Turn the pointer on the face or use the slider. Choose min, max and step to set limits.'],
+  ),
+  't-knob': field(
+    'Adjust a compact rotary control.',
+    { label: 'Gain', name: 'gain', value: '40', min: 0, max: 100, step: '5' },
+    ['Set step to any for continuous control. Use the slider for precise keyboard adjustment.'],
+  ),
+  't-fader': field(
+    'Mix levels with a horizontal or vertical slider.',
+    { label: 'Volume', name: 'volume', value: '70', vertical: false },
+    ['Use vertical for a bottom-to-top scale. Arrow keys adjust one step.'],
+  ),
+  't-joystick': {
+    purpose: 'Steer two axes with optional spring return.',
+    usage: ['Each axis ranges from -100 to 100. Set autoCenter to return to zero after release.'],
+    accessibility: ['Use the two named sliders or the Center button instead of dragging.'],
+    example: { props: { label: 'Pan', x: -24, y: 36, autoCenter: true } },
+    event: {
+      name: 't-input',
+      read: 'detail',
+      description: 'Use x and y for live movement. Listen for t-change when the user commits.',
+    },
+  },
+  't-xy-pad': {
+    purpose: 'Choose a pair of coordinates.',
+    usage: ['Press or drag within the pad. Positive X points right. Positive Y points up.'],
+    accessibility: ['Use the sliders to set each coordinate independently. Center resets both.'],
+    example: { props: { label: 'Focus', x: 28, y: -16 } },
+    event: {
+      name: 't-change',
+      read: 'detail',
+      description: 'Read x and y from -100 to 100. Listen for t-input for previews.',
+    },
+  },
+  't-toggle-button': {
+    purpose: 'Switch a persistent action on or off.',
+    usage: ['Set pressed for the initial state. Use the default slot to replace the text.'],
+    accessibility: ['Keep the action name stable. Space or Enter toggles the pressed state.'],
+    example: { props: { label: 'Monitor', pressed: true } },
+    event: { name: 't-change', read: 'detail', description: 'Read the pressed boolean.' },
+  },
+  't-toggle-group': {
+    purpose: 'Select one or more independent modes.',
+    usage: [
+      'Set multiple to allow several choices. Use unique option values. Activating a selected option clears it.',
+    ],
+    accessibility: ['Tab between enabled choices and use Space to toggle one.'],
+    example: {
+      props: {
+        label: 'Channels',
+        multiple: true,
+        options: [
+          { value: 'a', label: 'Alpha' },
+          { value: 'b', label: 'Bravo' },
+          { value: 'c', label: 'Charlie', disabled: true },
+        ],
+        values: ['a'],
+      },
+    },
+    event: {
+      name: 't-change',
+      read: 'detail',
+      description: 'Read the selected identifiers in values.',
+    },
+  },
+  't-slide-confirm': {
+    purpose: 'Require a deliberate confirmation.',
+    usage: [
+      'Drag the handle to the right edge and release. Only a completed gesture triggers the action.',
+    ],
+    accessibility: [
+      'Activate the button twice without dragging. Escape or Cancel stops confirmation.',
+    ],
+    example: { props: { label: 'Reset console' } },
+    event: {
+      name: 't-confirm',
+      read: 'detail',
+      description: 'Run the confirmed action. The event has no payload.',
+    },
+  },
+  't-stepper': field(
+    'Adjust a number with compact step buttons.',
+    { label: 'Channels', name: 'channels', value: '4', min: '1', max: '16', step: '1' },
+    ['Set min, max and step. Type a value, use arrow keys, or press a named step button.'],
+  ),
+  't-hotkey-input': field(
+    'Record a keyboard shortcut.',
+    { label: 'Open monitor', name: 'shortcut', value: 'Shift+M', reserved: ['Alt+P'] },
+    [
+      'Focus the field and press a combination. List shortcuts already in use in reserved. Tab leaves the field. Delete clears it. The application registers the shortcut.',
+    ],
+  ),
+  't-pin-input': field(
+    'Enter a PIN or one-time code.',
+    { label: 'Verification code', name: 'code', length: 6, value: '', required: true },
+    [
+      'Set length for the digit count. Pasting keeps digits and leading zeros. Use masked to hide a PIN. Avoid logging codes.',
+    ],
+    { event: undefined },
+  ),
+  't-duration-input': field(
+    'Enter a duration down to milliseconds.',
+    { label: 'Run time', name: 'duration', value: '01:30:00.250' },
+    [
+      'Use hours:minutes:seconds with an optional fraction of up to three digits. Hours may exceed 23. Read milliseconds for a numeric total.',
+    ],
+  ),
+  't-unit-input': field(
+    'Pair a numeric quantity with a measurement unit.',
+    { label: 'Distance', name: 'distance', value: '12', unit: 'km', units: ['m', 'km', 'mi'] },
+    [
+      'Set units and the initial unit. Changing the unit keeps the number. Listen for t-unit to convert it in your app. The form submits distance and distance-unit in this example.',
+    ],
+  ),
+  't-inline-edit': {
+    purpose: 'Edit a text value in place.',
+    usage: [
+      'Activate Edit to open a draft. Save commits the new value. Listen for t-cancel when a draft is discarded.',
+    ],
+    accessibility: ['Press Enter to save or Escape to cancel. Focus returns to Edit.'],
+    example: { props: { label: 'Preset', value: 'Night shift', required: true } },
+    event: { name: 't-save', read: 'detail', description: 'Store the new string in value.' },
+  },
+  't-drag-drop': {
+    purpose: 'Reorder items with a pointer or keyboard.',
+    usage: [
+      'Supply stable IDs. Drag the grip onto another row and release. Dropping outside cancels the move.',
+    ],
+    accessibility: [
+      'Use the named Up and Down buttons without dragging. A status message announces the new position.',
+    ],
+    example: {
+      props: {
+        label: 'Signal chain',
+        items: [
+          { id: 'in', label: 'Input' },
+          { id: 'eq', label: 'Equalizer' },
+          { id: 'out', label: 'Output' },
+        ],
+      },
+    },
+    event: {
+      name: 't-change',
+      read: 'detail',
+      description: 'Read the moved ID, from and to indices, and reordered items.',
+    },
+  },
   't-data-grid': {
     purpose: 'Edit, sort and group a table of records.',
     usage: [

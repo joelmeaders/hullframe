@@ -38,6 +38,25 @@ export const terminals = (
   ] as const
 ).map((tag) => ({ tag, props: guides[tag].example.props }));
 
+export const interactions = (
+  [
+    't-dial',
+    't-knob',
+    't-fader',
+    't-joystick',
+    't-xy-pad',
+    't-toggle-button',
+    't-toggle-group',
+    't-slide-confirm',
+    't-stepper',
+    't-hotkey-input',
+    't-pin-input',
+    't-duration-input',
+    't-unit-input',
+    't-inline-edit',
+    't-drag-drop',
+  ] as const
+).map((tag) => ({ tag, props: guides[tag].example.props }));
 export const productivity = (
   [
     't-data-grid',

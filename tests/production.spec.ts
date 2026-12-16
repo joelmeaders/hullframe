@@ -21,6 +21,23 @@ test('Project Manager shares tasks across the board, schedule, inspector and sta
   await expect(schedule.getByRole('button', { name: 'Review telemetry' })).toBeVisible();
   await expect(app.locator('t-stat[label="Progress"]')).toContainText('40');
 });
+test('Control Console updates the signal and restores output after a confirmed reset', async ({
+  page,
+}) => {
+  await page.goto(
+    '/storybook/iframe.html?id=application-control-console--workspace&viewMode=story',
+  );
+  const app = page.locator('control-console');
+  const slider = app.getByRole('slider', { name: /Frequency/ });
+  await slider.press('ArrowUp');
+  await expect(app.locator('t-segment-display')).toContainText('0445');
+  await app.getByRole('button', { name: /Mute/ }).click();
+  await expect(app).toContainText('RMS 0.0%');
+  await app.getByRole('button', { name: 'Reset console' }).click();
+  await app.getByRole('button', { name: /Confirm · Reset console/ }).click();
+  await expect(slider).toHaveValue('440');
+  await expect(app).toContainText(/RMS [1-9]/);
+});
 const componentTags: string[] = JSON.parse(
   readFileSync(new URL('../dist/catalog.json', import.meta.url), 'utf8'),
 ).map((component: { tagName: string }) => component.tagName);

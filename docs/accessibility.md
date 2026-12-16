@@ -1,6 +1,6 @@
 # Accessibility evaluation
 
-Hullframe targets WCAG 2.2 Level AA for all 106 browser components and shipped themes. This is an engineering target, not a conformance claim. Component checks cannot establish conformance for an application that uses the library. Application content, labels, navigation, validation, timing, and workflows also require evaluation. Use the [WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) as the normative reference.
+Hullframe targets WCAG 2.2 Level AA for all 121 browser components and shipped themes. This is an engineering target, not a conformance claim. Component checks cannot establish conformance for an application that uses the library. Application content, labels, navigation, validation, timing, and workflows also require evaluation. Use the [WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) as the normative reference.
 
 ## Productivity review, 2026-12-15
 
@@ -441,6 +441,14 @@ The library disables glow and texture under `prefers-contrast: more` and forced 
 Use a physical touch device to operate compact controls, menus, tabs, pagination, and dismiss actions. Check target size and spacing against the 24 by 24 CSS pixel requirement or an applicable exception. Confirm scrolling does not trigger an unintended action. See [Target Size Minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
 
 ## Manual evidence register
+
+### Advanced Interaction on 2026-12-16
+
+In Chromium on Windows, I reviewed the Control Console at 1360 and 320 CSS pixels. The panels stacked at 320 pixels without horizontal page scrolling. I checked that an arrow key changed the frequency display, Mute reduced the peak to zero and a confirmed reset restored 440 Hz.
+
+The controls include native sliders, move buttons and a two-press alternative to sliding. The catalog passed the automated 400% Chromium browser zoom check. Manual checks with screen readers, physical touch devices and 400% browser zoom in the console remain open.
+
+Axe could not assess the selected toggle check mark or the stepper minus sign in any palette. Separate checks of the rendered colors in Chromium, Firefox and WebKit measured minimum contrast ratios of 7.28:1 and 10.59:1, respectively.
 
 ### Terminal Experience on 2026-12-15
 
