@@ -37,3 +37,21 @@ export const terminals = (
     't-connection-status',
   ] as const
 ).map((tag) => ({ tag, props: guides[tag].example.props }));
+
+export const productivity = (
+  [
+    't-data-grid',
+    't-virtual-list',
+    't-file-explorer',
+    't-drop-zone',
+    't-kanban',
+    't-scheduler',
+    't-gantt',
+    't-filter-builder',
+    't-property-grid',
+    't-transfer-list',
+    't-wizard',
+    't-query-builder',
+    't-inspector',
+  ] as const
+).map((tag) => ({ tag, props: guides[tag].example.props }));

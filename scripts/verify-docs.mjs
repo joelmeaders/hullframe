@@ -305,7 +305,11 @@ const server = createServer(async (request, response) => {
     const content = await readFile(file);
     response.setHeader(
       'Content-Type',
-      file.endsWith('.js') ? 'text/javascript' : file.endsWith('.css') ? 'text/css' : 'text/html',
+      file.endsWith('.js')
+        ? 'text/javascript'
+        : file.endsWith('.css')
+          ? 'text/css'
+          : 'text/html; charset=utf-8',
     );
     response.end(content);
   } catch {

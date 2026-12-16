@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises';
 import { readdirSync } from 'node:fs';
 import { launchBrowserZoom } from './helpers/browser-zoom';
 
-import { instruments, terminals } from './helpers/instrumentation';
+import { instruments, terminals, productivity } from './helpers/instrumentation';
 const tags = readdirSync(new URL('../src/components/', import.meta.url))
   .filter((file) => file.endsWith('.ts'))
   .map((file) => file.slice(0, -3));
@@ -151,12 +151,12 @@ async function catalog(page: Page) {
   await page.evaluate(
     (items) => {
       const section = document.createElement('section');
-      section.innerHTML = '<h2>Instrumentation and terminal tools</h2>';
+      section.innerHTML = '<h2>Instrumentation, terminal and productivity tools</h2>';
       for (const { tag, props } of items)
         section.append(Object.assign(document.createElement(tag), props));
       document.querySelector('#fixture')!.append(section);
     },
-    [...instruments, ...terminals],
+    [...instruments, ...terminals, ...productivity],
   );
   await expect(page.locator('t-tree [role=treeitem]')).toHaveCount(3);
   const present = await page

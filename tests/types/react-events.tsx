@@ -40,6 +40,31 @@ type HandlerEvent<Props, Name extends keyof Props> =
 export type CustomEventContracts = [
   Assert<
     Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TDataGrid>, 'onTEdit'>,
+      CustomEvent<{ id: string; key: string; value: string | number }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TQueryBuilder>, 'onTQuery'>,
+      CustomEvent<{ rules: { field: string; operator: string; value: string }[] }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TDropZone>, 'onTFiles'>,
+      CustomEvent<{ files: File[] }>
+    >
+  >,
+  Assert<
+    Equal<
+      HandlerEvent<ComponentProps<typeof Barrel.TInspector>, 'onTChange'>,
+      CustomEvent<{ group: string; key: string; value: string | boolean | number }>
+    >
+  >,
+
+  Assert<
+    Equal<
       HandlerEvent<ComponentProps<typeof Barrel.TTerminal>, 'onTCommand'>,
       CustomEvent<{ value: string; command: string; args: string[] }>
     >

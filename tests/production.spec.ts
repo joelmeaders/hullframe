@@ -1,5 +1,26 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+test('Project Manager shares tasks across the board, schedule, inspector and statistics', async ({
+  page,
+}) => {
+  await page.goto(
+    '/storybook/iframe.html?id=application-project-manager--workspace&viewMode=story',
+  );
+  const app = page.locator('project-manager');
+  const board = app.locator('t-kanban');
+  const schedule = app.locator('t-scheduler');
+  await board.getByRole('combobox', { name: 'Move Verify ground link' }).selectOption('done');
+  await expect(app.locator('t-stat[label="Complete"]')).toContainText('2');
+  await expect(app.getByLabel('Task name')).toHaveValue('Verify ground link');
+  await schedule.getByRole('button', { name: /Add on 2026-12-16/ }).click();
+  const name = app.getByLabel('Task name');
+  await expect(name).toBeFocused();
+  await name.fill('Review telemetry');
+  await name.press('Tab');
+  await expect(board.getByRole('button', { name: 'Review telemetry', exact: true })).toBeVisible();
+  await expect(schedule.getByRole('button', { name: 'Review telemetry' })).toBeVisible();
+  await expect(app.locator('t-stat[label="Progress"]')).toContainText('40');
+});
 const componentTags: string[] = JSON.parse(
   readFileSync(new URL('../dist/catalog.json', import.meta.url), 'utf8'),
 ).map((component: { tagName: string }) => component.tagName);

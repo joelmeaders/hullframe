@@ -1,6 +1,14 @@
 # Accessibility evaluation
 
-Hullframe targets WCAG 2.2 Level AA for all 93 browser components and shipped themes. This is an engineering target, not a conformance claim. Component checks cannot establish conformance for an application that uses the library. Application content, labels, navigation, validation, timing, and workflows also require evaluation. Use the [WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) as the normative reference.
+Hullframe targets WCAG 2.2 Level AA for all 106 browser components and shipped themes. This is an engineering target, not a conformance claim. Component checks cannot establish conformance for an application that uses the library. Application content, labels, navigation, validation, timing, and workflows also require evaluation. Use the [WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) as the normative reference.
+
+## Productivity review, 2026-12-15
+
+In Chromium 153 on Windows, a visual review of Project Manager at 1440 and 320 CSS pixels showed the board, inspector, schedule and statistics without page overflow. At 320 pixels the columns stacked. A browser check moved a task to Complete, added one from the schedule and edited its name. Focus reached the new task name and both views reflected the edit.
+
+Chromium, Firefox and WebKit checks covered card focus, wizard errors, list navigation across 50,000 rows, and narrow layouts. The catalog passed actual 400% zoom in Chromium after virtual list rows gained room to wrap. Chromium also checked the 13 example components in all six palettes with axe. These checks used no screen reader. Manual NVDA and VoiceOver checks remain pending.
+
+## Earlier reviews
 
 On 2026-12-15, a visual review of the installed 0.5.1 bundle in Chromium 153 on Windows checked a 320 CSS pixel viewport. The grid stacked the fields, the dock fit the page, and the split pane kept its full focus outline after an arrow key resize. Automated checks confirmed that clearing field limits and capture hints removed the native attributes. Escape cleared the combobox's active option. The browser parsed equivalent source and packaged style rules for all 93 components in Chromium, Firefox and WebKit. This review used no screen reader. NVDA and VoiceOver checks remain pending.
 

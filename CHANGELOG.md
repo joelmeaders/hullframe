@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+
+- feat(productivity): add 13 productivity components and a Project Manager workspace
+- docs(storybook): add productivity guides and examples for HTML, React, Vue and Angular
+- fix(docs): serve example pages as UTF-8
+- test(productivity): cover keyboard workflows, large lists, typed events and six palettes
+
 ## 0.5.1
 
 - perf(package): reduce component and package sizes

@@ -56,6 +56,323 @@ const field = (
   ...extra,
 });
 export const guides: Record<string, ComponentGuide> = {
+  't-data-grid': {
+    purpose: 'Edit, sort and group a table of records.',
+    usage: [
+      'Give rows unique IDs and match column keys to record properties. Mark editable columns. The grid shows 25 rows per page. Pin a column in wide layouts.',
+    ],
+    accessibility: [
+      'Tab to the column button to sort. Use arrow keys on the width slider. Scroll the table on narrow screens.',
+    ],
+    example: {
+      props: {
+        label: 'Assignments',
+        columns: [
+          { key: 'task', label: 'Task', editable: true },
+          { key: 'team', label: 'Team' },
+          { key: 'hours', label: 'Hours', editable: true },
+        ],
+        rows: [
+          { id: 'A1', task: 'Map orbit', team: 'Ops', hours: 8 },
+          { id: 'B2', task: 'Check relay', team: 'Research', hours: 4 },
+          { id: 'C3', task: 'Link station', team: 'Ops', hours: 12 },
+        ],
+      },
+    },
+    event: {
+      name: 't-edit',
+      description: 'Save the changed row ID, column key and typed value.',
+      read: 'detail',
+    },
+  },
+  't-virtual-list': {
+    purpose: 'Read large text collections without mounting every row.',
+    usage: [
+      'Supply strings and replace the array for live updates. The window includes nearby rows.',
+    ],
+    accessibility: ['Use the row number to jump. Activate a row to read its full text.'],
+    example: {
+      props: {
+        label: 'Log entries',
+        items: [
+          'Packet 1 · relay online',
+          'Packet 2 · relay online',
+          'Packet 3 · relay online',
+          'Packet 4 · relay online',
+          'Packet 5 · relay online',
+          'Packet 6 · relay online',
+          'Packet 7 · relay online',
+          'Packet 8 · relay online',
+          'Packet 9 · relay online',
+          'Packet 10 · relay online',
+          'Packet 11 · relay online',
+          'Packet 12 · relay online',
+          'Packet 13 · relay online',
+          'Packet 14 · relay online',
+          'Packet 15 · relay online',
+          'Packet 16 · relay online',
+          'Packet 17 · relay online',
+          'Packet 18 · relay online',
+        ],
+      },
+    },
+    event: { name: 't-select', description: 'Read the zero-based index and text.', read: 'detail' },
+  },
+  't-file-explorer': {
+    purpose: 'Browse and rename files in an application directory.',
+    usage: [
+      'Give every entry a unique ID. A parent ID links it to a folder. Omit parent at the root. Select an entry to rename it.',
+    ],
+    accessibility: [
+      'Use Open and Up to navigate. Tile view changes the layout. Duplicate names trigger a message.',
+    ],
+    example: {
+      props: {
+        items: [
+          { id: 'ops', name: 'Operations', folder: true },
+          { id: 'log', name: 'report.log', parent: 'ops' },
+          { id: 'read', name: 'notes.txt' },
+        ],
+        view: 'list',
+      },
+    },
+    event: {
+      name: 't-rename',
+      description: 'Persist the new name by ID. Listen for t-select to open files.',
+      read: 'detail',
+    },
+  },
+  't-drop-zone': {
+    purpose: 'Collect files for an application upload.',
+    usage: [
+      'Use multiple to allow a batch. Start the upload in your application and set progress from 0 to 100.',
+    ],
+    accessibility: [
+      'Keep the native browse control available as a keyboard alternative to dropping files.',
+    ],
+    example: { props: { label: 'Add project files', multiple: true } },
+    event: {
+      name: 't-files',
+      description: 'Read the files array and handle the upload.',
+      read: 'detail',
+    },
+  },
+  't-kanban': {
+    purpose: 'Move work between project stages.',
+    usage: [
+      'Use unique IDs. Each card references a column. Listen for t-select to inspect a card.',
+    ],
+    accessibility: ['Choose a destination or use Up and Down. The board announces moves.'],
+    example: {
+      props: {
+        columns: [
+          { id: 'ready', label: 'Ready' },
+          { id: 'doing', label: 'In progress' },
+          { id: 'done', label: 'Complete' },
+        ],
+        cards: [
+          { id: 'A1', label: 'Map orbit', column: 'ready', description: 'Navigation' },
+          { id: 'B2', label: 'Check relay', column: 'ready', description: 'Telemetry' },
+          { id: 'C3', label: 'Link station', column: 'done' },
+        ],
+      },
+    },
+    event: {
+      name: 't-change',
+      description: 'Store the new cards array and moved card ID.',
+      read: 'detail',
+    },
+  },
+  't-scheduler': {
+    purpose: 'Plan activities by day, week or month.',
+    usage: [
+      'Set ISO dates and optional 24-hour times. Handle t-date to add work and t-select to edit an entry.',
+    ],
+    accessibility: [
+      'Each date button names the full date. The period is announced when you navigate.',
+    ],
+    example: {
+      props: {
+        date: '2026-12-15',
+        view: 'week',
+        entries: [
+          { id: 'A1', date: '2026-12-15', label: 'Map orbit', time: '09:30' },
+          { id: 'B2', date: '2026-12-17', label: 'Check relay', time: '11:00' },
+        ],
+      },
+    },
+    event: { name: 't-change', description: 'Read the new date and view.', read: 'detail' },
+  },
+  't-gantt': {
+    purpose: 'Compare task duration, completion and dependencies.',
+    usage: [
+      'Use inclusive ISO dates. Reference preceding tasks by ID. Set progress from 0 to 100.',
+    ],
+    accessibility: ['Dates, percentages and dependency names accompany the bars.'],
+    example: {
+      props: {
+        tasks: [
+          { id: 'A1', label: 'Map orbit', start: '2026-12-15', end: '2026-12-18', progress: 75 },
+          {
+            id: 'B2',
+            label: 'Check relay',
+            start: '2026-12-19',
+            end: '2026-12-21',
+            progress: 20,
+            dependencies: ['A1'],
+          },
+        ],
+      },
+    },
+    event: { name: 't-select', description: 'Open the selected task by ID.', read: 'detail' },
+  },
+  't-filter-builder': {
+    purpose: 'Group conditions and save filters for later use.',
+    usage: [
+      'Define field keys and allowed operators. Nest AND or OR groups. Listen for t-save and store saved filters in your application.',
+    ],
+    accessibility: [
+      'Use the named fieldsets and Remove buttons. Saving a name again replaces its filter.',
+    ],
+    example: {
+      props: {
+        fields: [
+          { key: 'team', label: 'Team', operators: ['is', 'contains'] },
+          { key: 'hours', label: 'Hours', operators: ['above', 'below'] },
+        ],
+        filter: {
+          match: 'AND',
+          rules: [
+            { field: 'team', operator: 'is', value: 'Ops' },
+            { match: 'OR', rules: [{ field: 'hours', operator: 'above', value: '4' }] },
+          ],
+        },
+      },
+    },
+    event: {
+      name: 't-apply',
+      description: 'Evaluate the filter tree in the application.',
+      read: 'detail',
+    },
+  },
+  't-property-grid': {
+    purpose: 'Edit typed properties in one panel.',
+    usage: [
+      'Use stable field keys. Supply text, numbers or booleans. Add options for a choice or min and max for a number.',
+    ],
+    accessibility: ['Each input uses its field label. Use readonly for locked values.'],
+    example: {
+      props: {
+        label: 'Mission settings',
+        fields: [
+          { key: 'name', label: 'Mission', value: 'Aurora' },
+          { key: 'hours', label: 'Hours', value: 8, min: 0 },
+          { key: 'team', label: 'Team', options: ['Ops', 'Research'], value: 'Ops' },
+          { key: 'active', label: 'Active', value: true },
+        ],
+      },
+    },
+    event: { name: 't-edit', description: 'Save the updated field by key.', read: 'detail' },
+  },
+  't-transfer-list': {
+    purpose: 'Move choices between available and selected lists.',
+    usage: [
+      'Supply unique item IDs. Set values to the initial selected IDs. Disabled entries stay in their list.',
+    ],
+    accessibility: [
+      'Mark entries with Space and activate Add selected or Remove selected. The control announces the count moved.',
+    ],
+    example: {
+      props: {
+        items: [
+          { id: 'A1', label: 'Map orbit' },
+          { id: 'B2', label: 'Check relay' },
+          { id: 'C3', label: 'Link station' },
+        ],
+        values: ['C3'],
+      },
+    },
+    event: { name: 't-change', description: 'Read the selected IDs from values.', read: 'detail' },
+  },
+  't-wizard': {
+    purpose: 'Collect answers one step at a time.',
+    usage: [
+      'Define a prompt for each step. Use required and pattern for validation. Back preserves earlier answers.',
+    ],
+    accessibility: ['Explain each pattern with a hint. Focus follows the active question.'],
+    example: {
+      props: {
+        steps: [
+          { label: 'Project', prompt: 'Project name', required: true },
+          {
+            label: 'Code',
+            prompt: 'Project code',
+            pattern: '[A-Z]{3}',
+            hint: 'Enter three capital letters.',
+            required: true,
+          },
+        ],
+      },
+    },
+    event: {
+      name: 't-finish',
+      description: 'Use the answers array in step order.',
+      read: 'detail',
+    },
+  },
+  't-query-builder': {
+    purpose: 'Build a structured query from application fields.',
+    usage: [
+      'List allowed operators for each key. Add conditions and validate the rules before running them in your app.',
+    ],
+    accessibility: ['Each condition has a numbered group and labeled controls.'],
+    example: {
+      props: {
+        fields: [
+          { key: 'team', label: 'Team', operators: ['is', 'contains'] },
+          { key: 'hours', label: 'Hours', operators: ['above', 'below'] },
+        ],
+        rules: [{ field: 'team', operator: 'is', value: 'Ops' }],
+      },
+    },
+    event: {
+      name: 't-query',
+      description: 'Read rules containing field, operator and value.',
+      read: 'detail',
+    },
+  },
+  't-inspector': {
+    purpose: 'Inspect grouped settings for the selected object.',
+    usage: ['Choose unique group labels. Give every property a stable key and a typed value.'],
+    accessibility: [
+      'Use short group names and meaningful labels. Keep the groups in reading order.',
+    ],
+    example: {
+      props: {
+        groups: [
+          {
+            label: 'Project',
+            fields: [
+              { key: 'name', label: 'Mission', value: 'Aurora' },
+              { key: 'hours', label: 'Hours', value: 8, min: 0 },
+            ],
+          },
+          {
+            label: 'Routing',
+            fields: [
+              { key: 'team', label: 'Team', options: ['Ops', 'Research'], value: 'Ops' },
+              { key: 'active', label: 'Active', value: true },
+            ],
+          },
+        ],
+      },
+    },
+    event: {
+      name: 't-change',
+      description: 'Apply the new value by group and key.',
+      read: 'detail',
+    },
+  },
   't-terminal': {
     purpose: 'Run application commands and read a transcript.',
     usage: [

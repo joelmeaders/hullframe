@@ -30,7 +30,7 @@ The Angular build uses TypeScript 6.0 and Angular compiler 22.1.
 6. Run `npm pack` to create a local installable tarball.
 
 The external package test installs the tarball outside this repository. It verifies the license, all component exports, and strict NodeNext type resolution.
-It also verifies all 93 React wrapper subpaths, their compatibility with the existing barrel, and retained bundle modules and required dependency closures for every native and React component, including named imports from the React barrel. It tests optional adapter imports, compiles an Angular AOT consumer, and checks standalone browser registration.
+It also verifies all 106 React wrapper subpaths, their compatibility with the existing barrel, and retained bundle modules and required dependency closures for every native and React component, including named imports from the React barrel. It tests optional adapter imports, compiles an Angular AOT consumer, and checks standalone browser registration.
 The test preserves its temporary consumer path in the output for inspection.
 
 The runtime package depends only on Lit. Framework peers are optional and remain outside the core and standalone bundles.

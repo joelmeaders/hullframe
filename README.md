@@ -1,6 +1,6 @@
 # Hullframe
 
-Hullframe is a library of 93 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
+Hullframe is a library of 106 browser components built with Lit. They share six terminal-inspired color palettes. Use them with plain HTML, React, Vue, or Angular.
 
 Storybook is the component guide. It shows how to use each component, lets you try its controls, and includes browser interaction tests. The package also includes typed framework adapters, editor metadata, and optional icon providers. You can install it from a local tarball.
 
@@ -170,6 +170,19 @@ Import the optional [image effects stylesheet](docs/image-effects.md) for scanli
 | `t-typewriter`        | Reveal a message one character at a time.       | `text`, `speed`                                                                             |
 | `t-keyboard-shortcut` | Show a shortcut for the current platform.       | `keys`, `platform`                                                                          |
 | `t-connection-status` | Show a connection state and request a retry.    | `label`, `state`, `attempt`                                                                 |
+| `t-data-grid`         | Edit, sort and group a table of records.        | `label`, `columns`, `rows`                                                                  |
+| `t-virtual-list`      | Browse a large text list by row.                | `label`, `items`                                                                            |
+| `t-file-explorer`     | Browse folders and rename files.                | `items`, `view`                                                                             |
+| `t-drop-zone`         | Collect files for an application upload.        | `label`, `multiple`                                                                         |
+| `t-kanban`            | Move work between project stages.               | `columns`, `cards`                                                                          |
+| `t-scheduler`         | Plan activities by day, week or month.          | `date`, `view`, `entries`                                                                   |
+| `t-gantt`             | Compare task timelines and dependencies.        | `tasks`                                                                                     |
+| `t-filter-builder`    | Group conditions and save filters.              | `fields`, `filter`                                                                          |
+| `t-property-grid`     | Edit typed properties in one panel.             | `label`, `fields`                                                                           |
+| `t-transfer-list`     | Move choices between two lists.                 | `items`, `values`                                                                           |
+| `t-wizard`            | Collect answers one step at a time.             | `steps`                                                                                     |
+| `t-query-builder`     | Build a structured query.                       | `fields`, `rules`                                                                           |
+| `t-inspector`         | Edit settings by group.                         | `groups`                                                                                    |
 | `t-sparkline`         | Compare recent samples against a limit.         | `label`, `values`, `threshold`                                                              |
 | `t-line-chart`        | Compare time series at the same instant.        | `label`, `series`, `labels`                                                                 |
 | `t-bar-chart`         | Compare categories side by side or as totals.   | `label`, `series`, `labels`, `horizontal`, `stacked`                                        |
@@ -236,7 +249,7 @@ import '@joelmeaders/hullframe/components/button';
 import '@joelmeaders/hullframe/themes.css';
 ```
 
-To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 93 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
+To install a local copy in another repository, run `npm pack` here. This creates a tarball, an archive of the package. Then run `npm install /path/to/joelmeaders-hullframe-VERSION.tgz` in the other repository. Replace VERSION with the version printed by npm. Importing the package root registers all 106 elements. Individual imports include only their component dependencies. Use one distribution path per page. Do not load the standalone bundle and ESM package together.
 
 The build also creates TypeScript declarations, a Custom Elements Manifest, a component catalog, and VS Code HTML metadata. Storybook reads the generated manifest. See [framework integration](docs/frameworks.md) for editor configuration and [release preparation](docs/releasing.md) for package verification and publication boundaries.
 
@@ -416,7 +429,9 @@ Import guards are 8,500 bytes for one native button and 10,500 for the original 
 
 ## Storybook and verification
 
-Storybook includes stories for all 93 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
+Open Application / Project Manager to edit tasks, move cards, change dates and track progress. This example keeps changes in memory.
+
+Storybook includes stories for all 106 components, introductions, appearance examples, and application patterns. Its toolbar changes palette, density, line weight, glow, screen scanlines, and motion. Appearance stories also demonstrate local overrides and the CRT preset. Docs describe slots, events, CSS parts, and form behavior. Stories include interaction checks, and the accessibility addon is configured to fail tests on detected violations.
 
 ```sh
 npm run build
