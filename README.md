@@ -408,7 +408,7 @@ Controls use short state transitions. Overlays use finite entrance effects, whil
 
 Run `npm run size` to measure current gzip and Brotli sizes for individual imports and the full catalog. The measurements include Lit. Theme CSS and fonts are separate.
 
-A selective React button wrapper measures about 8.7 KB, excluding the shared React runtime. Import individual component subpaths to avoid registering the full catalog. Importing and using more exported APIs adds their code.
+A selective React button wrapper measures about 9.4 kB gzipped, excluding the shared React runtime. Import individual component subpaths to avoid registering the full catalog. Importing and using more exported APIs adds their code.
 
 The complete catalog size is reported without a fixed ceiling. Keep features and review growth for unnecessary complexity.
 

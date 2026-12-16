@@ -1,5 +1,4 @@
 import { css, html, nothing } from 'lit';
-import { ifDefined } from 'lit/directives/if-defined.js';
 import { FormControl, fieldStyles } from '../internal/form-control';
 
 /**
@@ -78,7 +77,7 @@ export class TFileInput extends FormControl {
           part="input"
           type="file"
           accept=${this.accept}
-          capture=${ifDefined(this.capture)}
+          capture=${this.capture ?? nothing}
           ?multiple=${this.multiple}
           ?disabled=${this.isDisabled}
           ?required=${this.required}

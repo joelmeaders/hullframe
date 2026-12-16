@@ -1,5 +1,4 @@
 import { css, html, nothing } from 'lit';
-import { ifDefined } from 'lit/directives/if-defined.js';
 import { FormControl, fieldStyles } from '../internal/form-control';
 
 /**
@@ -53,8 +52,8 @@ export class TTextarea extends FormControl {
           rows=${Math.max(1, this.rows)}
           placeholder=${this.placeholder}
           autocomplete=${this.autocomplete}
-          minlength=${ifDefined(this.minlength)}
-          maxlength=${ifDefined(this.maxlength)}
+          minlength=${this.minlength ?? nothing}
+          maxlength=${this.maxlength ?? nothing}
           ?disabled=${this.isDisabled}
           ?readonly=${this.readonly}
           ?required=${this.required}

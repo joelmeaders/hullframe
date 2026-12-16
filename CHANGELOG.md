@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+- perf(package): reduce component and package sizes
+- perf(components): bind layout sizes and optional attributes without extra Lit directives
+- build(package): compact static styles, JavaScript and metadata and exclude the build report
+
 ## 0.5.0
 
 - feat(terminal): add terminal components and the Developer Workbench

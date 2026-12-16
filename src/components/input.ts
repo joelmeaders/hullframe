@@ -1,5 +1,4 @@
 import { html, nothing, type PropertyValues } from 'lit';
-import { ifDefined } from 'lit/directives/if-defined.js';
 import { FormControl, fieldStyles } from '../internal/form-control';
 import { submitOnEnter } from '../internal/implicit-submit';
 import { fieldSlotStyles, optionalSlotStyles, syncSlot } from '../internal/slots';
@@ -81,12 +80,12 @@ export class TInput extends FormControl {
           type=${type}
           placeholder=${this.placeholder}
           autocomplete=${this.autocomplete}
-          min=${ifDefined(this.min)}
-          max=${ifDefined(this.max)}
-          step=${ifDefined(this.step)}
-          pattern=${ifDefined(this.pattern)}
-          minlength=${ifDefined(this.minlength)}
-          maxlength=${ifDefined(this.maxlength)}
+          min=${this.min ?? nothing}
+          max=${this.max ?? nothing}
+          step=${this.step ?? nothing}
+          pattern=${this.pattern ?? nothing}
+          minlength=${this.minlength ?? nothing}
+          maxlength=${this.maxlength ?? nothing}
           ?multiple=${this.multiple}
           ?disabled=${this.isDisabled}
           ?required=${this.required}
