@@ -14,18 +14,15 @@ Try the [Operations Center](https://joelmeaders.github.io/hullframe/?path=/story
 
 In Storybook, open **Application > Developer Workbench**. Run `help` for commands, `ping` for a new packet or `inspect hex` to read its bytes. Run `stream` to receive samples and `stop` to pause them. Use `disconnect` to try the Retry button. The demo uses simulated data. The terminal sends a `t-command` event to your application. It has no shell access.
 
-## Install from GitHub Packages
+## Install from npm
 
 The package name is `@joelmeaders/hullframe`. See the [changelog](CHANGELOG.md) for version history.
 
-GitHub Packages requires authentication even for public packages. Use your GitHub username and a classic personal access token with `read:packages` permission when npm asks you to sign in:
-
 ```sh
-npm login --scope=@joelmeaders --auth-type=legacy --registry=https://npm.pkg.github.com
 npm install @joelmeaders/hullframe
 ```
 
-Keep tokens out of project files and Git commits. You can also install a local package archive as described below.
+You can also install a local package archive as described below.
 
 ## Migrating to Hullframe
 
@@ -483,4 +480,4 @@ Accessibility requirements are part of [AGENTS.md](AGENTS.md). The [accessibilit
 - Tooltips provide short, noninteractive help. Tooltips and popovers use viewport-aware placement with flipping and bounds adjustment during scrolling and resizing. Use a popover for interactive content.
 - Tables support local sorting, filtering, paging, loading, empty states, and row selection. The library does not provide a virtualized data grid, cell editing, or a rich-text editor.
 - The theme choice in the demo persists locally. The component package itself does not write to storage.
-- GitHub Actions publishes version tags to GitHub Packages after the checks pass. See [release preparation](docs/releasing.md).
+- GitHub Actions publishes version tags to npm after the checks pass. See [release preparation](docs/releasing.md).

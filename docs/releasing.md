@@ -1,7 +1,7 @@
 # Release preparation
 
 The [GitHub repository](https://github.com/joelmeaders/hullframe) is public. Hullframe uses the [MIT License](../LICENSE). Third-party assets retain their own terms in [icon credits](icons.md).
-The package name is `@joelmeaders/hullframe`. Version tags publish to GitHub Packages after CI passes.
+The package name is `@joelmeaders/hullframe`. Version tags publish to npm after CI passes.
 
 ## Hullframe publication
 
@@ -9,7 +9,7 @@ Hullframe replaces the Terminal Kit and Terminal UI product names. The package n
 
 ## Record each update
 
-Treat one squash merge into main as one update. A source version does not publish a package. Only a version tag starts publication.
+Treat one squash merge into main as one update. A source version does not publish a package. After the first npm release, a version tag starts publication.
 
 1. Write a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) subject for the PR title and squash commit. Use `type(scope): summary`. The scope is optional. Mark breaking changes with `!` before the colon.
 2. Apply [Semantic Versioning](https://semver.org/). Use a major bump for breaking changes, even before 1.0. Use a minor bump for `feat`. Use a patch bump for `fix`, `perf`, `docs`, `test`, `ci`, `build`, `chore`, `refactor`, `style`, or `revert`. Lead with the largest bump.
@@ -46,13 +46,15 @@ Windows CI runs component visual checks in all three browsers and production scr
 Do not regenerate baselines to hide a defect. Review intended visual changes before accepting new images.
 On `main`, all browser jobs and the Windows job must pass before the built Storybook deploys to [GitHub Pages](https://joelmeaders.github.io/hullframe/). Pull requests run the checks without publishing.
 
-## Publish a version
+## Publish a version with GitHub Actions
 
 1. Follow the update steps above.
 2. Run `npm run check` and inspect `npm pack --dry-run`.
 3. Commit the version change and merge it into `main`.
 4. Create and push a new tag named `v<version>` that matches the package version.
 
-The tag workflow runs all checks again. The publish job checks that the tag matches the package version and belongs to `main` history. It then builds and publishes with the repository's `GITHUB_TOKEN`. No stored npm publishing token is needed.
+The tag workflow runs all checks again. The publish job checks that the tag matches the package version and belongs to `main` history. It then builds and publishes to npm with OpenID Connect (OIDC).
 
-Publish each version only once. To release another change, increase the version and create a new tag. GitHub Packages requires a GitHub login and `read:packages` token for installation, even when the package is public. See [framework setup](frameworks.md).
+For the first release, run `npm publish --ignore-scripts` from the verified build with an npm account that owns the scope. Before the first tag release, configure a [trusted publisher](https://docs.npmjs.com/trusted-publishers/) in the npm package settings. Select GitHub Actions, owner `joelmeaders`, repository `hullframe`, and workflow `check.yml`. Allow `npm publish`. Use a new version for the next tag.
+
+Publish each version only once. To release another change, increase the version and create a new tag. See [framework setup](frameworks.md).

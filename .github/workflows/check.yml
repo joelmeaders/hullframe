@@ -90,7 +90,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      packages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -99,8 +99,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: '@joelmeaders'
+          registry-url: https://registry.npmjs.org
       - name: Verify release tag and main history
         run: |
           node --input-type=module -e "import fs from 'node:fs'; import assert from 'node:assert/strict'; const pkg = JSON.parse(fs.readFileSync('package.json')); assert.equal(process.env.GITHUB_REF_NAME, 'v' + pkg.version);"
@@ -112,8 +111,6 @@ jobs:
           npm publish --ignore-scripts
           npm view "@joelmeaders/hullframe@${GITHUB_REF_NAME#v}" version
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/hullframe-install" "@joelmeaders/hullframe@${GITHUB_REF_NAME#v}"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   windows-visual:
     runs-on: windows-latest
     timeout-minutes: 30

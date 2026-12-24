@@ -1,6 +1,6 @@
 {
   "name": "@joelmeaders/hullframe",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "type": "module",
   "description": "Terminal-inspired Lit components for the everyday web.",
   "repository": {
@@ -10,7 +10,7 @@
   "homepage": "https://joelmeaders.github.io/hullframe/",
   "bugs": "https://github.com/joelmeaders/hullframe/issues",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
+    "registry": "https://registry.npmjs.org",
     "access": "public"
   },
   "files": [
