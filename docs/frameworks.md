@@ -1,10 +1,9 @@
 # Framework integration
 
 The core uses Lit and browser custom elements. The package also offers optional adapters for frameworks.
-Install `@joelmeaders/hullframe` from GitHub Packages. First sign in with your GitHub username and a classic personal access token with `read:packages` permission:
+Install `@joelmeaders/hullframe` from npm.
 
 ```sh
-npm login --scope=@joelmeaders --auth-type=legacy --registry=https://npm.pkg.github.com
 npm install @joelmeaders/hullframe
 ```
 

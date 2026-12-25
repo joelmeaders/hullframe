@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- ci(release): publish Hullframe to npm
+
 ## 0.7.0
 
 - feat(hullframe): add terminal, productivity and interaction controls
