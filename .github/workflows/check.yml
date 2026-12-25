@@ -87,7 +87,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [changelog, behavior, windows-visual]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write
@@ -106,11 +106,22 @@ jobs:
           git merge-base --is-ancestor HEAD origin/main
       - run: npm ci
       - run: npm run build
-      - name: Publish and verify the package version
+      - name: Publish to npm
+        run: npm publish --ignore-scripts
+      - name: Verify the published package
         run: |
-          npm publish --ignore-scripts
-          npm view "@joelmeaders/hullframe@${GITHUB_REF_NAME#v}" version
-          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/hullframe-install" "@joelmeaders/hullframe@${GITHUB_REF_NAME#v}"
+          package="@joelmeaders/hullframe@${GITHUB_REF_NAME#v}"
+          for attempt in {1..25}; do
+            if npm install --ignore-scripts --no-audit --no-fund --prefer-online --fetch-retries=0 --prefix "$RUNNER_TEMP/hullframe-install" "$package"; then
+              exit 0
+            fi
+            if (( attempt < 25 )); then
+              echo "Install attempt $attempt failed. Retrying in 30 seconds."
+              sleep 30
+            fi
+          done
+          echo "::error::Could not install $package after 25 attempts."
+          exit 1
   windows-visual:
     runs-on: windows-latest
     timeout-minutes: 30
