@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+
+- chore(release): test automatic npm publishing
+
 ## 0.7.1
 
 - ci(release): publish Hullframe to npm
