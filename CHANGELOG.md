@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3
+
+- ci(release): retry npm verification after publishing
+
 ## 0.7.2
 
 - chore(release): test automatic npm publishing
